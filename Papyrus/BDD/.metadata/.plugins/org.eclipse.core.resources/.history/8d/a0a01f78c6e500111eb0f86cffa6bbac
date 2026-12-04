@@ -1,0 +1,20 @@
+#Sat Nov 21 16:46:43 CET 2026
+_label_ChangeEvent1=sad
+_label_OpaqueBehavior1=TMR0_enable, USARTRX_enable
+_label_OpaqueBehavior2=enable_GIE
+_label_OpaqueBehavior3=reset_interrupt_flag
+_label_SMA-LAMP_SysML__ChangeEvent1=USARTRX_enable
+_label_SMA-LAMP_SysML__SMA-LAMP_stm__Region_main=Region_main
+_label_SMA-LAMP_SysML__SMA-LAMP_stm__region_TMR0=region_TMR0
+_label_SMA-LAMP_SysML__SMA-LAMP_stm__region_USART_RX=region_USART_RX
+_label_SMA-LAMP_SysML__SMA-LAMP_stm__region_USART_RX__Idle=Idle
+_label_SMA-LAMP_SysML__Signal1=TMR0_enable
+_label_SMA-LAMP_SysML__Signal2=evTMR0_Overflow
+_label_SMA-LAMP_SysML__Signal3=evUSART_RX
+_label_SMA-LAMP_SysML__Signal4=USARTRX_enable
+_label_SMA-LAMP_SysML__SignalEvent1=TMR0_initialized
+_label_SMA-LAMP_SysML__SignalEvent2=evTMR0_Overflow
+_label_SMA-LAMP_SysML__SignalEvent3=evUSART_RX
+_label_SMA-LAMP_SysML__SignalEvent4=USARTRX_enable
+_label_Trigger1=USARTRX_enable
+_label_null=GIE

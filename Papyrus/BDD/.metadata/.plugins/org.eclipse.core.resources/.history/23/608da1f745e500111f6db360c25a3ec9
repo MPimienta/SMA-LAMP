@@ -1,0 +1,8 @@
+#Sat Nov 21 01:47:55 CET 2026
+_label_OpaqueBehavior1=reset_TMR0_reg
+_label_OpaqueBehavior2=update_sensor_flags
+_label_OpaqueBehavior3=reset_interrupt_flag
+_label_SMA-LAMP_SysML__SMA-LAMP__Region1=main
+_label_SMA-LAMP_SysML__SMA-LAMP__Region2=TMR0
+_label_SMA-LAMP_SysML__SMA-LAMP__Region3=USART_RX
+_label_null=xzcszxc

@@ -1,0 +1,9 @@
+#Sat Nov 21 01:53:29 CET 2026
+_label_OpaqueBehavior1=read_packet_and_update_flags
+_label_OpaqueBehavior2=reset_interrupt_flag
+_label_OpaqueBehavior3=reset_interrupt_flag
+_label_SMA-LAMP_SysML__SMA-LAMP__Region1=main
+_label_SMA-LAMP_SysML__SMA-LAMP__Region2=TMR0
+_label_SMA-LAMP_SysML__SMA-LAMP__Region3=USART_RX
+_label_SMA-LAMP_SysML__SMA-LAMP__Region3__Idle=Idle
+_label_null=xzcszxc

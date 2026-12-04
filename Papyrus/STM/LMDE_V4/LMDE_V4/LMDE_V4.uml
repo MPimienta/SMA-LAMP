@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uml:Model xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="_qPct0OEKEfGdkqv3URJssg" name="LMDE_SMA-LAMP">
+  <packageImport xmi:type="uml:PackageImport" xmi:id="_qUJnoOEKEfGdkqv3URJssg">
+    <importedPackage xmi:type="uml:Model" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#_0"/>
+  </packageImport>
+  <packagedElement xmi:type="uml:StateMachine" xmi:id="_qS6RgOEKEfGdkqv3URJssg" name="LMDE_SMA-LAMP">
+    <region xmi:type="uml:Region" xmi:id="_qTT6IOEKEfGdkqv3URJssg" name="Region1">
+      <transition xmi:type="uml:Transition" xmi:id="_Ncr3oOELEfGdkqv3URJssg" name="Inicializar" source="_6tAscOEKEfGdkqv3URJssg" target="_9D4dMOEKEfGdkqv3URJssg">
+        <effect xmi:type="uml:OpaqueBehavior" xmi:id="_NbOYsOXlEfGYvaKt_myFig" name="establecerUSART(); configurarTMR0_reg();"/>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="_OyS_sOELEfGdkqv3URJssg" name="CargarConfiguracion" source="_9D4dMOEKEfGdkqv3URJssg" target="_BENfEOELEfGdkqv3URJssg">
+        <effect xmi:type="uml:OpaqueBehavior" xmi:id="_VLVfAOXlEfGYvaKt_myFig" name="configurarGIE(); configurarPIE();"/>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="_gqOqkOELEfGdkqv3URJssg" name="SiConfiguracion" guard="_9GWF4OELEfGdkqv3URJssg" source="_Ry7fIOELEfGdkqv3URJssg" target="_KGTxsOELEfGdkqv3URJssg">
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_9GWF4OELEfGdkqv3URJssg" name="Constraint1">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_9GXUAOELEfGdkqv3URJssg" name="constraintSpec">
+            <language>text</language>
+            <body>config == true</body>
+          </specification>
+        </ownedRule>
+        <effect xmi:type="uml:OpaqueBehavior" xmi:id="_ES7oYOEMEfGdkqv3URJssg" name="aplicarConfiguracion();"/>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="_kJJogOELEfGdkqv3URJssg" name="NoConfiguracion" guard="_KVirEOEMEfGdkqv3URJssg" source="_Ry7fIOELEfGdkqv3URJssg" target="_KGTxsOELEfGdkqv3URJssg">
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_KVirEOEMEfGdkqv3URJssg" name="Constraint1">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_KVjSIOEMEfGdkqv3URJssg" name="constraintSpec">
+            <language>text</language>
+            <body>config == false</body>
+          </specification>
+        </ownedRule>
+        <effect xmi:type="uml:OpaqueBehavior" xmi:id="_TXqL0OEMEfGdkqv3URJssg" name="configuracionInicial();"/>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="_YF0tcOXVEfGv0Mcj2_s8Vw" source="_BENfEOELEfGdkqv3URJssg" target="_Ry7fIOELEfGdkqv3URJssg"/>
+      <subvertex xmi:type="uml:Pseudostate" xmi:id="_6tAscOEKEfGdkqv3URJssg" name="Initial"/>
+      <subvertex xmi:type="uml:State" xmi:id="_9D4dMOEKEfGdkqv3URJssg" name="Inicializando">
+        <entry xmi:type="uml:OpaqueBehavior" xmi:id="_WuHtIOETEfGdkqv3URJssg" name="inicializarHardware();"/>
+      </subvertex>
+      <subvertex xmi:type="uml:State" xmi:id="_BENfEOELEfGdkqv3URJssg" name="CargandoConfiguracion">
+        <entry xmi:type="uml:OpaqueBehavior" xmi:id="_wAaQwOETEfGdkqv3URJssg" name="leerConfiguracion();"/>
+      </subvertex>
+      <subvertex xmi:type="uml:State" xmi:id="_KGTxsOELEfGdkqv3URJssg" name="EnEjecucion">
+        <region xmi:type="uml:Region" xmi:id="_M5udEOYEEfGYvaKt_myFig" name="Monitorización">
+          <transition xmi:type="uml:Transition" xmi:id="_8qyQcOXbEfGv0Mcj2_s8Vw" name="" guard="_akOokOXgEfGv0Mcj2_s8Vw" source="_fQWyoOdjEfGNM73Zvz0SQw" target="_3X4MYOXbEfGv0Mcj2_s8Vw">
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_akOokOXgEfGv0Mcj2_s8Vw" name="Constraint1">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="_akPPoOXgEfGv0Mcj2_s8Vw" name="constraintSpec">
+                <language>text</language>
+                <body>cmd == LED &amp;&amp;
+(0 &lt;= R &lt;= 255) &amp;&amp;
+(0 &lt;= G &lt;= 255) &amp;&amp;
+(0 &lt;= B &lt;= 255) &amp;&amp;
+(0 &lt;= Brillo &lt;= 31)</body>
+              </specification>
+            </ownedRule>
+            <effect xmi:type="uml:OpaqueBehavior" xmi:id="_Tgyo8OYKEfGYvaKt_myFig" name="configurarLED(R, G, B, brillo);"/>
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="_SZ4vQOXeEfGv0Mcj2_s8Vw" name="" guard="_A6FJIOXhEfGv0Mcj2_s8Vw" source="_fQWyoOdjEfGNM73Zvz0SQw" target="_3X4MYOXbEfGv0Mcj2_s8Vw">
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_A6FJIOXhEfGv0Mcj2_s8Vw" name="Constraint1">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="_A6FwMOXhEfGv0Mcj2_s8Vw" name="constraintSpec">
+                <language>text</language>
+                <body>cmd==Ventilador &amp;&amp; potecia >= 0 &amp;&amp; potencia &lt;= 100</body>
+              </specification>
+            </ownedRule>
+            <effect xmi:type="uml:OpaqueBehavior" xmi:id="_d8yGsOYKEfGYvaKt_myFig" name="configurarVentilador(potencia);"/>
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="_ZbNOYOYJEfGYvaKt_myFig" source="_3X4MYOXbEfGv0Mcj2_s8Vw" target="_EyFOQOYJEfGYvaKt_myFig"/>
+          <transition xmi:type="uml:Transition" xmi:id="_czgm8OYJEfGYvaKt_myFig" source="_oQ8s4OYEEfGYvaKt_myFig" target="_EyFOQOYJEfGYvaKt_myFig"/>
+          <transition xmi:type="uml:Transition" xmi:id="_YDf4cOdlEfGLd4w5xioOmQ" guard="__Wg28OeIEfG7bIuHtt1fQA" source="_EyFOQOYJEfGYvaKt_myFig" target="_fQWyoOdjEfGNM73Zvz0SQw">
+            <ownedRule xmi:type="uml:Constraint" xmi:id="__Wg28OeIEfG7bIuHtt1fQA" name="flag_cmd">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="__WheAOeIEfG7bIuHtt1fQA" name="constraintSpec">
+                <language>Natural language</language>
+                <body>flag_cmd == true</body>
+              </specification>
+            </ownedRule>
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="_VN7EkOeIEfG7bIuHtt1fQA" source="_fQWyoOdjEfGNM73Zvz0SQw" target="_EyFOQOYJEfGYvaKt_myFig">
+            <trigger xmi:type="uml:Trigger" xmi:id="_IjY2MOeJEfG7bIuHtt1fQA" name="CMD_invalido" event="_Lr-XwOeJEfG7bIuHtt1fQA"/>
+          </transition>
+          <subvertex xmi:type="uml:Pseudostate" xmi:id="_oQ8s4OYEEfGYvaKt_myFig" name="ComandosInitial"/>
+          <subvertex xmi:type="uml:State" xmi:id="_3X4MYOXbEfGv0Mcj2_s8Vw" name="GuardarEEPROM"/>
+          <subvertex xmi:type="uml:State" xmi:id="_EyFOQOYJEfGYvaKt_myFig" name="EsperandoComandos"/>
+          <subvertex xmi:type="uml:State" xmi:id="_fQWyoOdjEfGNM73Zvz0SQw" name="DecodificandoComando">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="_n4-1UOdjEfGNM73Zvz0SQw" name="decodificarTrama();"/>
+            <exit xmi:type="uml:OpaqueBehavior" xmi:id="_1uy5UOeJEfG7bIuHtt1fQA" name="flag_cmd = false"/>
+          </subvertex>
+        </region>
+        <region xmi:type="uml:Region" xmi:id="_QHsN4OYEEfGYvaKt_myFig" name="Comandos">
+          <transition xmi:type="uml:Transition" xmi:id="_NDVaIOYGEfGYvaKt_myFig" source="_rUcTEOYEEfGYvaKt_myFig" target="_Gjr2IOYGEfGYvaKt_myFig"/>
+          <transition xmi:type="uml:Transition" xmi:id="_RFRa4OeNEfG7bIuHtt1fQA" guard="_kauMoOeNEfG7bIuHtt1fQA" source="_Gjr2IOYGEfGYvaKt_myFig" target="_m9tHsOXVEfGv0Mcj2_s8Vw">
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_kauMoOeNEfG7bIuHtt1fQA" name="Constraint1">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="_kauMoeeNEfG7bIuHtt1fQA" name="constraintSpec">
+                <language>Natural language</language>
+                <body>flag_10ms==TRUE</body>
+              </specification>
+            </ownedRule>
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="_yml1cOeNEfG7bIuHtt1fQA" guard="_1NRj0OeNEfG7bIuHtt1fQA" source="_m9tHsOXVEfGv0Mcj2_s8Vw" target="_Gjr2IOYGEfGYvaKt_myFig">
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_1NRj0OeNEfG7bIuHtt1fQA" name="Constraint1">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="_1NSK4OeNEfG7bIuHtt1fQA" name="constraintSpec">
+                <language>Natural language</language>
+                <body>flag_1s==FALSE &amp;&amp;
+flag_5s==FALSE</body>
+              </specification>
+            </ownedRule>
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="_AiIjQOeOEfG7bIuHtt1fQA" guard="_EGTNkOeOEfG7bIuHtt1fQA" source="_m9tHsOXVEfGv0Mcj2_s8Vw" target="_8x2vkOeNEfG7bIuHtt1fQA">
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_EGTNkOeOEfG7bIuHtt1fQA" name="Constraint1">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="_EGUbsOeOEfG7bIuHtt1fQA" name="constraintSpec">
+                <language>Natural language</language>
+                <body>flag_1s==TRUE</body>
+              </specification>
+            </ownedRule>
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="_K_YlQOeOEfG7bIuHtt1fQA" guard="_RUlz0OeOEfG7bIuHtt1fQA" source="_8x2vkOeNEfG7bIuHtt1fQA" target="_Gjr2IOYGEfGYvaKt_myFig">
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_RUlz0OeOEfG7bIuHtt1fQA" name="Constraint1">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="_RUma4OeOEfG7bIuHtt1fQA" name="constraintSpec">
+                <language>Natural language</language>
+                <body>flag_5s==FALSE</body>
+              </specification>
+            </ownedRule>
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="_ol6lQOeOEfG7bIuHtt1fQA" guard="_s7oBQOeOEfG7bIuHtt1fQA" source="_8x2vkOeNEfG7bIuHtt1fQA" target="_kMwzsOeOEfG7bIuHtt1fQA">
+            <ownedRule xmi:type="uml:Constraint" xmi:id="_s7oBQOeOEfG7bIuHtt1fQA" name="Constraint1">
+              <specification xmi:type="uml:OpaqueExpression" xmi:id="_s7ooUOeOEfG7bIuHtt1fQA" name="constraintSpec">
+                <language>Natural language</language>
+                <body>flag_5s==TRUE</body>
+              </specification>
+            </ownedRule>
+          </transition>
+          <transition xmi:type="uml:Transition" xmi:id="_GJafYOePEfG7bIuHtt1fQA" source="_kMwzsOeOEfG7bIuHtt1fQA" target="_Gjr2IOYGEfGYvaKt_myFig"/>
+          <subvertex xmi:type="uml:Pseudostate" xmi:id="_rUcTEOYEEfGYvaKt_myFig" name="MuestreoInitial"/>
+          <subvertex xmi:type="uml:State" xmi:id="_Gjr2IOYGEfGYvaKt_myFig" name="EsperandoMuestreo"/>
+          <subvertex xmi:type="uml:State" xmi:id="_m9tHsOXVEfGv0Mcj2_s8Vw" name="MedirRuido">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="_M6H0kOXWEfGv0Mcj2_s8Vw" name="leerRuidoYActualizarMaximo()；"/>
+            <exit xmi:type="uml:OpaqueBehavior" xmi:id="_sxx-MOeNEfG7bIuHtt1fQA" name="flag_10ms=FALSE;"/>
+          </subvertex>
+          <subvertex xmi:type="uml:State" xmi:id="_8x2vkOeNEfG7bIuHtt1fQA" name="EnviarRuido">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="_Z5socOeOEfG7bIuHtt1fQA" name="EnviarMaxRuidoUSART()"/>
+            <exit xmi:type="uml:OpaqueBehavior" xmi:id="_c6uJcOeOEfG7bIuHtt1fQA" name="MaxRuido = NOISE_LOW; flag_1s = FALSE;"/>
+          </subvertex>
+          <subvertex xmi:type="uml:State" xmi:id="_kMwzsOeOEfG7bIuHtt1fQA" name="MedirSensores">
+            <doActivity xmi:type="uml:OpaqueBehavior" xmi:id="_0yaXUOeOEfG7bIuHtt1fQA" name="LeerCO2-Humedad-Temperatura-Iluminacion()"/>
+            <exit xmi:type="uml:OpaqueBehavior" xmi:id="_9ZbQcOeOEfG7bIuHtt1fQA" name="flag5_s=FALSE; EnviarMedicionesUSART();"/>
+          </subvertex>
+        </region>
+      </subvertex>
+      <subvertex xmi:type="uml:Pseudostate" xmi:id="_Ry7fIOELEfGdkqv3URJssg" name="Choice1" kind="choice"/>
+    </region>
+    <region xmi:type="uml:Region" xmi:id="_IWohsOeLEfG7bIuHtt1fQA" name="Region2">
+      <transition xmi:type="uml:Transition" xmi:id="_7Gl1sOePEfG7bIuHtt1fQA" source="_5bN5AOePEfG7bIuHtt1fQA" target="_wcx-YOePEfG7bIuHtt1fQA"/>
+      <transition xmi:type="uml:Transition" xmi:id="_RPmUMOeQEfG7bIuHtt1fQA" source="_wcx-YOePEfG7bIuHtt1fQA" target="_0eDbcOePEfG7bIuHtt1fQA">
+        <trigger xmi:type="uml:Trigger" xmi:id="_SZWxkOeQEfG7bIuHtt1fQA" name="Trigger1" event="_UKtacOeQEfG7bIuHtt1fQA"/>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="_hA4boOeQEfG7bIuHtt1fQA" guard="_qBh8wOeQEfG7bIuHtt1fQA" source="_0eDbcOePEfG7bIuHtt1fQA" target="_2pEhgOePEfG7bIuHtt1fQA">
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_qBh8wOeQEfG7bIuHtt1fQA" name="Constraint1">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_qBh8weeQEfG7bIuHtt1fQA" name="constraintSpec">
+            <language>Natural language</language>
+            <body>GIE==TRUE</body>
+          </specification>
+        </ownedRule>
+        <trigger xmi:type="uml:Trigger" xmi:id="_jo94MOeQEfG7bIuHtt1fQA" name="Trigger1" event="_ljH3wOeQEfG7bIuHtt1fQA"/>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="_BE-DMOeREfG7bIuHtt1fQA" source="_2pEhgOePEfG7bIuHtt1fQA" target="_0eDbcOePEfG7bIuHtt1fQA"/>
+      <subvertex xmi:type="uml:State" xmi:id="_wcx-YOePEfG7bIuHtt1fQA" name="Inhabilitado">
+        <doActivity xmi:type="uml:OpaqueBehavior" xmi:id="_LoLYsOeQEfG7bIuHtt1fQA" name="EsperarActivacion"/>
+      </subvertex>
+      <subvertex xmi:type="uml:State" xmi:id="_0eDbcOePEfG7bIuHtt1fQA" name="Contador">
+        <doActivity xmi:type="uml:OpaqueBehavior" xmi:id="_Za798OeQEfG7bIuHtt1fQA" name="contar()"/>
+      </subvertex>
+      <subvertex xmi:type="uml:State" xmi:id="_2pEhgOePEfG7bIuHtt1fQA" name="ActualizandoFlags">
+        <doActivity xmi:type="uml:OpaqueBehavior" xmi:id="_03Ns4OeQEfG7bIuHtt1fQA" name="ActualizarFlagsSensores"/>
+        <entry xmi:type="uml:OpaqueBehavior" xmi:id="_wInPwOeQEfG7bIuHtt1fQA" name="ResetTMR0()"/>
+        <exit xmi:type="uml:OpaqueBehavior" xmi:id="_8dTUgOeQEfG7bIuHtt1fQA" name="T0IF = 0"/>
+      </subvertex>
+      <subvertex xmi:type="uml:Pseudostate" xmi:id="_5bN5AOePEfG7bIuHtt1fQA" name="Initial4"/>
+    </region>
+    <region xmi:type="uml:Region" xmi:id="_xmL2cOePEfG7bIuHtt1fQA" name="Region3">
+      <transition xmi:type="uml:Transition" xmi:id="_NEGusOeREfG7bIuHtt1fQA" source="_L5QsMOeREfG7bIuHtt1fQA" target="_FF3FwOeREfG7bIuHtt1fQA"/>
+      <transition xmi:type="uml:Transition" xmi:id="_VM-6UOeREfG7bIuHtt1fQA" source="_FF3FwOeREfG7bIuHtt1fQA" target="_O1IAYOeREfG7bIuHtt1fQA">
+        <trigger xmi:type="uml:Trigger" xmi:id="_XJdOEOeREfG7bIuHtt1fQA" name="Trigger1" event="_YeEQkOeREfG7bIuHtt1fQA"/>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="_opq8gOeREfG7bIuHtt1fQA" guard="_G6qOwOeSEfG7bIuHtt1fQA" source="_O1IAYOeREfG7bIuHtt1fQA" target="_lfMkkOeREfG7bIuHtt1fQA">
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_G6qOwOeSEfG7bIuHtt1fQA" name="Constraint1">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_G6q10OeSEfG7bIuHtt1fQA" name="constraintSpec">
+            <language>Natural language</language>
+            <body>GIE==TRUE</body>
+          </specification>
+        </ownedRule>
+        <trigger xmi:type="uml:Trigger" xmi:id="_-wV4sOeREfG7bIuHtt1fQA" name="Trigger1" event="_ALEKQOeSEfG7bIuHtt1fQA"/>
+      </transition>
+      <transition xmi:type="uml:Transition" xmi:id="_M1ywcOeSEfG7bIuHtt1fQA" source="_lfMkkOeREfG7bIuHtt1fQA" target="_O1IAYOeREfG7bIuHtt1fQA"/>
+      <subvertex xmi:type="uml:State" xmi:id="_FF3FwOeREfG7bIuHtt1fQA" name="Inhabilitado">
+        <doActivity xmi:type="uml:OpaqueBehavior" xmi:id="_KEm3sOeREfG7bIuHtt1fQA" name="EsperarActivacion()"/>
+      </subvertex>
+      <subvertex xmi:type="uml:Pseudostate" xmi:id="_L5QsMOeREfG7bIuHtt1fQA" name="Initial2"/>
+      <subvertex xmi:type="uml:State" xmi:id="_O1IAYOeREfG7bIuHtt1fQA" name="EsperandoSeñal">
+        <doActivity xmi:type="uml:OpaqueBehavior" xmi:id="_dfMBEOeREfG7bIuHtt1fQA" name="EsperarSeñalRX"/>
+      </subvertex>
+      <subvertex xmi:type="uml:State" xmi:id="_lfMkkOeREfG7bIuHtt1fQA" name="Recibiendo">
+        <doActivity xmi:type="uml:OpaqueBehavior" xmi:id="_tY_LUOeREfG7bIuHtt1fQA" name="LeerTrama(); ActualizarFlagCMD"/>
+        <exit xmi:type="uml:FunctionBehavior" xmi:id="_2LhX8OeREfG7bIuHtt1fQA" name="ResetInterruptFlag"/>
+      </subvertex>
+    </region>
+  </packagedElement>
+  <packagedElement xmi:type="uml:SignalEvent" xmi:id="_5niAMOEMEfGdkqv3URJssg" name="10msEvent" signal="_9eiuAOEMEfGdkqv3URJssg"/>
+  <packagedElement xmi:type="uml:Signal" xmi:id="_9eiuAOEMEfGdkqv3URJssg" name="10msSignal"/>
+  <packagedElement xmi:type="uml:SignalEvent" xmi:id="_vPotYOEOEfGdkqv3URJssg" name="5sEvevt" signal="_0rHeoOEOEfGdkqv3URJssg"/>
+  <packagedElement xmi:type="uml:Signal" xmi:id="_0rHeoOEOEfGdkqv3URJssg" name="5sSignal"/>
+  <packagedElement xmi:type="uml:SignalEvent" xmi:id="_dJC0EOEREfGdkqv3URJssg" name="LEDCmdEvent" signal="_fx_MQOEREfGdkqv3URJssg"/>
+  <packagedElement xmi:type="uml:Signal" xmi:id="_fx_MQOEREfGdkqv3URJssg" name="LEDCmdSignal">
+    <ownedAttribute xmi:type="uml:Port" xmi:id="_SMXbMOXfEfGv0Mcj2_s8Vw" name="R" type="_f3vGYOXcEfGv0Mcj2_s8Vw" aggregation="composite"/>
+    <ownedAttribute xmi:type="uml:Port" xmi:id="_VeALEOXfEfGv0Mcj2_s8Vw" name="G" type="_f3vGYOXcEfGv0Mcj2_s8Vw" aggregation="composite"/>
+    <ownedAttribute xmi:type="uml:Port" xmi:id="_YuGC0OXfEfGv0Mcj2_s8Vw" name="B" type="_f3vGYOXcEfGv0Mcj2_s8Vw" aggregation="composite"/>
+    <ownedAttribute xmi:type="uml:Port" xmi:id="_cmBWoOXfEfGv0Mcj2_s8Vw" name="brillo" type="_xKu4MOXcEfGv0Mcj2_s8Vw" aggregation="composite"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:SignalEvent" xmi:id="_Uv_ZAOQzEfGtmOT1cCQ9Jw" name="1sEvent" signal="_Wr3P0OQzEfGtmOT1cCQ9Jw"/>
+  <packagedElement xmi:type="uml:Signal" xmi:id="_Wr3P0OQzEfGtmOT1cCQ9Jw" name="1sSignal"/>
+  <packagedElement xmi:type="uml:DataType" xmi:id="_f3vGYOXcEfGv0Mcj2_s8Vw" name="RGBType"/>
+  <packagedElement xmi:type="uml:DataType" xmi:id="_xKu4MOXcEfGv0Mcj2_s8Vw" name="brilloType"/>
+  <packagedElement xmi:type="uml:SignalEvent" xmi:id="_onuqcOXeEfGv0Mcj2_s8Vw" name="VentiladorCmdEvent" signal="_ra9nEOXeEfGv0Mcj2_s8Vw"/>
+  <packagedElement xmi:type="uml:Signal" xmi:id="_ra9nEOXeEfGv0Mcj2_s8Vw" name="VentiladorCmdSignal">
+    <ownedAttribute xmi:type="uml:Port" xmi:id="_HZGs8OXfEfGv0Mcj2_s8Vw" name="potencia" type="_xeX7AOXeEfGv0Mcj2_s8Vw" aggregation="composite"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:DataType" xmi:id="_xeX7AOXeEfGv0Mcj2_s8Vw" name="PotenciaType"/>
+  <packagedElement xmi:type="uml:AnyReceiveEvent" xmi:id="_vKfCIOdlEfGLd4w5xioOmQ" name="CMD_invalido"/>
+  <packagedElement xmi:type="uml:AnyReceiveEvent" xmi:id="_AGOxkOdmEfGLd4w5xioOmQ" name="CMD_invalid"/>
+  <packagedElement xmi:type="uml:AnyReceiveEvent" xmi:id="_akDbwOeIEfG7bIuHtt1fQA" name="CMDinvalid"/>
+  <packagedElement xmi:type="uml:AnyReceiveEvent" xmi:id="_o4qJ0OeIEfG7bIuHtt1fQA" name="flag_cmd"/>
+  <packagedElement xmi:type="uml:SignalEvent" xmi:id="_Lr-XwOeJEfG7bIuHtt1fQA" name="cmd_invalido" signal="_Olh-0OeJEfG7bIuHtt1fQA"/>
+  <packagedElement xmi:type="uml:Signal" xmi:id="_Olh-0OeJEfG7bIuHtt1fQA" name="cmd_invalido"/>
+  <packagedElement xmi:type="uml:ChangeEvent" xmi:id="_XZqKEOeNEfG7bIuHtt1fQA" name="ChangeEvent1">
+    <changeExpression xmi:type="uml:LiteralBoolean" xmi:id="_ZSkzgOeNEfG7bIuHtt1fQA" name="flag_10ms" value="true"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:SignalEvent" xmi:id="_UKtacOeQEfG7bIuHtt1fQA" name="SignalEvent1" signal="_V_ACkOeQEfG7bIuHtt1fQA"/>
+  <packagedElement xmi:type="uml:Signal" xmi:id="_V_ACkOeQEfG7bIuHtt1fQA" name="TMR0_enable"/>
+  <packagedElement xmi:type="uml:SignalEvent" xmi:id="_ljH3wOeQEfG7bIuHtt1fQA" name="SignalEvent2" signal="_m1YJ0OeQEfG7bIuHtt1fQA"/>
+  <packagedElement xmi:type="uml:Signal" xmi:id="_m1YJ0OeQEfG7bIuHtt1fQA" name="TMR0_Overflow"/>
+  <packagedElement xmi:type="uml:SignalEvent" xmi:id="_YeEQkOeREfG7bIuHtt1fQA" name="SignalEvent3" signal="_Zl3mIOeREfG7bIuHtt1fQA"/>
+  <packagedElement xmi:type="uml:Signal" xmi:id="_Zl3mIOeREfG7bIuHtt1fQA" name="USARTRX_enable"/>
+  <packagedElement xmi:type="uml:SignalEvent" xmi:id="_ALEKQOeSEfG7bIuHtt1fQA" name="SignalEvent4" signal="_BKKPwOeSEfG7bIuHtt1fQA"/>
+  <packagedElement xmi:type="uml:Signal" xmi:id="_BKKPwOeSEfG7bIuHtt1fQA" name="evUSART_RX"/>
+  <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_T5aGoOEPEfGdkqv3URJssg">
+    <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_T5atsOEPEfGdkqv3URJssg" source="http://www.eclipse.org/uml2/2.0.0/UML">
+      <references xmi:type="ecore:EPackage" href="pathmap://PAPYRUS_ACTIONLANGUAGE_PROFILE/ActionLanguage-Profile.profile.uml#_Kv8EIKFXEeS_KNX0nfvIVQ"/>
+    </eAnnotations>
+    <appliedProfile xmi:type="uml:Profile" href="pathmap://PAPYRUS_ACTIONLANGUAGE_PROFILE/ActionLanguage-Profile.profile.uml#ActionLanguage"/>
+  </profileApplication>
+</uml:Model>

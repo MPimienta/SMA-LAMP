@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Blocks="http://www.eclipse.org/papyrus/sysml/1.6/SysML/Blocks" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xsi:schemaLocation="http://www.eclipse.org/papyrus/sysml/1.6/SysML/Blocks http://www.eclipse.org/papyrus/sysml/1.6/SysML#//blocks">
+  <uml:Model xmi:id="_DU3jEOU9EfGEStNEnSe_qw" name="SMA-LAMP_SysML">
+    <packageImport xmi:type="uml:PackageImport" xmi:id="_DXZSoeU9EfGEStNEnSe_qw">
+      <importedPackage xmi:type="uml:Model" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#_0"/>
+    </packageImport>
+    <packageImport xmi:type="uml:PackageImport" xmi:id="_DXgAUOU9EfGEStNEnSe_qw">
+      <importedPackage xmi:type="uml:Package" href="pathmap://SysML16_LIBRARIES/SysML-Standard-Library.uml#SysML.package_packagedElement_Libraries"/>
+    </packageImport>
+    <packagedElement xmi:type="uml:Class" xmi:id="_DYSqgOU9EfGEStNEnSe_qw" name="Block13"/>
+    <packagedElement xmi:type="uml:StateMachine" xmi:id="_DZdIIOU9EfGEStNEnSe_qw" name="SMA-LAMP">
+      <region xmi:type="uml:Region" xmi:id="_DZiAoOU9EfGEStNEnSe_qw" name="Region1">
+        <ownedComment xmi:type="uml:Comment" xmi:id="_6Kd2wOVBEfGEStNEnSe_qw">
+          <body>El comportamiento de read_flags_and_act queda reflejado internamente de manera general</body>
+        </ownedComment>
+        <transition xmi:type="uml:Transition" xmi:id="_XNn2MOU9EfGEStNEnSe_qw" source="_IfOvIOU9EfGEStNEnSe_qw" target="_M8KNcOU9EfGEStNEnSe_qw"/>
+        <transition xmi:type="uml:Transition" xmi:id="_FnpokOU-EfGEStNEnSe_qw" source="_M8KNcOU9EfGEStNEnSe_qw" target="_7kIVMOU9EfGEStNEnSe_qw"/>
+        <transition xmi:type="uml:Transition" xmi:id="_MYBo0OVBEfGEStNEnSe_qw" source="_7kIVMOU9EfGEStNEnSe_qw" target="_aZGeQOU-EfGEStNEnSe_qw"/>
+        <subvertex xmi:type="uml:Pseudostate" xmi:id="_IfOvIOU9EfGEStNEnSe_qw" name="Initial"/>
+        <subvertex xmi:type="uml:State" xmi:id="_M8KNcOU9EfGEStNEnSe_qw" name="Configuration">
+          <entry xmi:type="uml:OpaqueBehavior" xmi:id="_c85tMOU9EfGEStNEnSe_qw" name="OpaqueBehavior1">
+            <language>C</language>
+            <body></body>
+          </entry>
+        </subvertex>
+        <subvertex xmi:type="uml:State" xmi:id="_7kIVMOU9EfGEStNEnSe_qw" name="LastConfiguration">
+          <entry xmi:type="uml:OpaqueBehavior" xmi:id="_KvJt4OU-EfGEStNEnSe_qw" name="OpaqueBehavior1"/>
+        </subvertex>
+        <subvertex xmi:type="uml:State" xmi:id="_aZGeQOU-EfGEStNEnSe_qw" name="BigLoop">
+          <doActivity xmi:type="uml:OpaqueBehavior" xmi:id="_vFHaUOU-EfGEStNEnSe_qw" name="OpaqueBehavior1" isReentrant="true">
+            <language>Natural language</language>
+            <body>while (1)
+{	if (flag_noise)
+	{	read_noise();
+		publish_highest_of_last_second();
+	}
+
+	if (flag_sensors)
+	{	read_sensors();
+		publish_sensors_data();
+	}
+
+	if (flag_PWM)
+	{	update_pwm_value();
+		update_pwm_EEPROM();
+	}
+
+	if (flag_LEDs)
+	{	update_LEDs();
+		update_LEDs_EEPROM();
+	}
+}
+
+	</body>
+          </doActivity>
+        </subvertex>
+      </region>
+      <region xmi:type="uml:Region" xmi:id="_RsogkOVCEfGEStNEnSe_qw" name="Region2">
+        <transition xmi:type="uml:Transition" xmi:id="_D45jkOVFEfGEStNEnSe_qw" source="_2KGjMOVCEfGEStNEnSe_qw" target="_zAIsIOVDEfGEStNEnSe_qw"/>
+        <transition xmi:type="uml:Transition" xmi:id="_EmzycOVFEfGEStNEnSe_qw" source="_zAIsIOVDEfGEStNEnSe_qw" target="_2KGjMOVCEfGEStNEnSe_qw"/>
+        <transition xmi:type="uml:Transition" xmi:id="_qPWEkOVGEfGEStNEnSe_qw" source="_rDPjgOVCEfGEStNEnSe_qw" target="_nk5QgOVGEfGEStNEnSe_qw"/>
+        <transition xmi:type="uml:Transition" xmi:id="_1NraYOVGEfGEStNEnSe_qw" source="_nk5QgOVGEfGEStNEnSe_qw" target="_2KGjMOVCEfGEStNEnSe_qw">
+          <trigger xmi:type="uml:Trigger" xmi:id="_VuKNkOVIEfGEStNEnSe_qw" name="Trigger1" event="_dBOLgOVIEfGEStNEnSe_qw"/>
+        </transition>
+        <subvertex xmi:type="uml:Pseudostate" xmi:id="_rDPjgOVCEfGEStNEnSe_qw" name="Initial"/>
+        <subvertex xmi:type="uml:State" xmi:id="_2KGjMOVCEfGEStNEnSe_qw" name="Counter">
+          <doActivity xmi:type="uml:OpaqueBehavior" xmi:id="_rUGNgOVDEfGEStNEnSe_qw" name="OpaqueBehavior1"/>
+        </subvertex>
+        <subvertex xmi:type="uml:State" xmi:id="_zAIsIOVDEfGEStNEnSe_qw" name="FlagUpdate">
+          <doActivity xmi:type="uml:OpaqueBehavior" xmi:id="_R2PdoOVEEfGEStNEnSe_qw" name="OpaqueBehavior2"/>
+          <entry xmi:type="uml:OpaqueBehavior" xmi:id="_MnXlAOVEEfGEStNEnSe_qw" name="OpaqueBehavior1"/>
+          <exit xmi:type="uml:OpaqueBehavior" xmi:id="_YUiWwOVEEfGEStNEnSe_qw" name="OpaqueBehavior3"/>
+        </subvertex>
+        <subvertex xmi:type="uml:State" xmi:id="_nk5QgOVGEfGEStNEnSe_qw" name="Disabled">
+          <doActivity xmi:type="uml:OpaqueBehavior" xmi:id="_s2H5kOVGEfGEStNEnSe_qw" name="OpaqueBehavior1"/>
+        </subvertex>
+      </region>
+      <region xmi:type="uml:Region" xmi:id="_rfAScOVCEfGEStNEnSe_qw" name="Region3">
+        <transition xmi:type="uml:Transition" xmi:id="_ZHXscOVFEfGEStNEnSe_qw" source="_r1mNgOVCEfGEStNEnSe_qw" target="_RH24MOVFEfGEStNEnSe_qw"/>
+        <transition xmi:type="uml:Transition" xmi:id="_7UA78OVFEfGEStNEnSe_qw" source="_RH24MOVFEfGEStNEnSe_qw" target="_mWCtMOVFEfGEStNEnSe_qw"/>
+        <transition xmi:type="uml:Transition" xmi:id="_9b2LIOVFEfGEStNEnSe_qw" source="_mWCtMOVFEfGEStNEnSe_qw" target="_RH24MOVFEfGEStNEnSe_qw"/>
+        <subvertex xmi:type="uml:Pseudostate" xmi:id="_r1mNgOVCEfGEStNEnSe_qw" name="Initial"/>
+        <subvertex xmi:type="uml:State" xmi:id="_RH24MOVFEfGEStNEnSe_qw" name="Idle">
+          <doActivity xmi:type="uml:OpaqueBehavior" xmi:id="_fXg00OVFEfGEStNEnSe_qw" name="OpaqueBehavior1"/>
+        </subvertex>
+        <subvertex xmi:type="uml:State" xmi:id="_mWCtMOVFEfGEStNEnSe_qw" name="Receiving">
+          <doActivity xmi:type="uml:OpaqueBehavior" xmi:id="_sEA8oOVFEfGEStNEnSe_qw" name="OpaqueBehavior1"/>
+          <exit xmi:type="uml:OpaqueBehavior" xmi:id="_4VU9QOVFEfGEStNEnSe_qw" name="OpaqueBehavior2"/>
+        </subvertex>
+      </region>
+    </packagedElement>
+    <packagedElement xmi:type="uml:SignalEvent" xmi:id="_dBOLgOVIEfGEStNEnSe_qw" name="SignalEvent1" signal="_iCRqkOVIEfGEStNEnSe_qw"/>
+    <packagedElement xmi:type="uml:Signal" xmi:id="_iCRqkOVIEfGEStNEnSe_qw" name="Signal1"/>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_DWQqMOU9EfGEStNEnSe_qw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_DWSfYOU9EfGEStNEnSe_qw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#/"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_DXVoQOU9EfGEStNEnSe_qw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_DXWPUOU9EfGEStNEnSe_qw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//activities"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Activities"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_DXXdcOU9EfGEStNEnSe_qw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_DXXdceU9EfGEStNEnSe_qw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//allocations"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Allocations"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_DXXdcuU9EfGEStNEnSe_qw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_DXYEgOU9EfGEStNEnSe_qw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//blocks"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Blocks"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_DXYEgeU9EfGEStNEnSe_qw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_DXYEguU9EfGEStNEnSe_qw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//constraintblocks"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_ConstraintBlocks"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_DXYEg-U9EfGEStNEnSe_qw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_DXYEhOU9EfGEStNEnSe_qw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//deprecatedelements"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_DeprecatedElements"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_DXYEheU9EfGEStNEnSe_qw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_DXYrkOU9EfGEStNEnSe_qw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//modelelements"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_ModelElements"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_DXYrkeU9EfGEStNEnSe_qw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_DXYrkuU9EfGEStNEnSe_qw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//portsandflows"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Ports_u0026Flows"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_DXYrk-U9EfGEStNEnSe_qw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_DXYrlOU9EfGEStNEnSe_qw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/papyrus/sysml/1.6/SysML#//requirements"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://SysML16_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Requirements"/>
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_DXYrleU9EfGEStNEnSe_qw">
+      <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_DXZSoOU9EfGEStNEnSe_qw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="http://www.eclipse.org/uml2/5.0.0/UML/Profile/Standard#/"/>
+      </eAnnotations>
+      <appliedProfile xmi:type="uml:Profile" href="pathmap://UML_PROFILES/Standard.profile.uml#_0"/>
+    </profileApplication>
+  </uml:Model>
+  <Blocks:Block xmi:id="_DYcbgOU9EfGEStNEnSe_qw" base_Class="_DYSqgOU9EfGEStNEnSe_qw"/>
+</xmi:XMI>

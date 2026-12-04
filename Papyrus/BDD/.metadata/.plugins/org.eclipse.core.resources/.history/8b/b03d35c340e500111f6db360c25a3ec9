@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:style="http://www.eclipse.org/papyrus/infra/gmfdiag/style">
+  <notation:Diagram xmi:id="_DZF7wOU9EfGEStNEnSe_qw" type="CompositeStructure" name="SysML 1.6 Internal Block Diagram" measurementUnit="Pixel">
+    <children xsi:type="notation:Shape" xmi:id="_DZN3kOU9EfGEStNEnSe_qw" type="Class_Shape">
+      <children xsi:type="notation:DecorationNode" xmi:id="_DZPFsOU9EfGEStNEnSe_qw" type="Class_NameLabel"/>
+      <children xsi:type="notation:DecorationNode" xmi:id="_DZPFseU9EfGEStNEnSe_qw" type="Class_FloatingNameLabel">
+        <layoutConstraint xsi:type="notation:Location" xmi:id="_DZPFsuU9EfGEStNEnSe_qw" y="15"/>
+      </children>
+      <children xsi:type="notation:BasicCompartment" xmi:id="_DZPFs-U9EfGEStNEnSe_qw" type="Class_StructureCompartment">
+        <styles xsi:type="notation:TitleStyle" xmi:id="_DZPFtOU9EfGEStNEnSe_qw"/>
+        <layoutConstraint xsi:type="notation:Bounds" xmi:id="_DZPFteU9EfGEStNEnSe_qw"/>
+      </children>
+      <element href="SMA-LAMP_SysML.uml#_DYSqgOU9EfGEStNEnSe_qw"/>
+      <layoutConstraint xsi:type="notation:Bounds" xmi:id="_DZOeoOU9EfGEStNEnSe_qw" x="40" y="40" width="500" height="250"/>
+    </children>
+    <styles xsi:type="notation:StringValueStyle" xmi:id="_DZGi0OU9EfGEStNEnSe_qw" name="diagram_compatibility_version" stringValue="1.4.0"/>
+    <styles xsi:type="notation:DiagramStyle" xmi:id="_DZGi0eU9EfGEStNEnSe_qw"/>
+    <styles xsi:type="style:PapyrusDiagramStyle" xmi:id="_DZGi0uU9EfGEStNEnSe_qw" diagramKindId="org.eclipse.papyrus.sysml16.diagram.internalblock">
+      <owner href="SMA-LAMP_SysML.uml#_DU3jEOU9EfGEStNEnSe_qw"/>
+    </styles>
+    <element href="SMA-LAMP_SysML.uml#_DYSqgOU9EfGEStNEnSe_qw"/>
+  </notation:Diagram>
+  <notation:Diagram xmi:id="_DZXokOU9EfGEStNEnSe_qw" type="PapyrusUMLClassDiagram" name="SysML 1.6 Block Definition Diagram" measurementUnit="Pixel">
+    <styles xsi:type="notation:StringValueStyle" xmi:id="_DZXokeU9EfGEStNEnSe_qw" name="diagram_compatibility_version" stringValue="1.4.0"/>
+    <styles xsi:type="notation:DiagramStyle" xmi:id="_DZXokuU9EfGEStNEnSe_qw"/>
+    <styles xsi:type="style:PapyrusDiagramStyle" xmi:id="_DZXok-U9EfGEStNEnSe_qw" diagramKindId="org.eclipse.papyrus.sysml16.diagram.blockdefinition">
+      <owner href="SMA-LAMP_SysML.uml#_DU3jEOU9EfGEStNEnSe_qw"/>
+    </styles>
+    <element href="SMA-LAMP_SysML.uml#_DU3jEOU9EfGEStNEnSe_qw"/>
+  </notation:Diagram>
+  <notation:Diagram xmi:id="_DZkc4OU9EfGEStNEnSe_qw" type="PapyrusUMLStateMachineDiagram" name="SysML 1.6 State Machine Diagram" measurementUnit="Pixel">
+    <children xsi:type="notation:Shape" xmi:id="_DZkc4eU9EfGEStNEnSe_qw" type="StateMachine_Shape">
+      <children xsi:type="notation:DecorationNode" xmi:id="_DZkc4uU9EfGEStNEnSe_qw" type="StateMachine_NameLabel">
+        <layoutConstraint xsi:type="notation:Bounds" xmi:id="_DZkc4-U9EfGEStNEnSe_qw" width="700" height="20"/>
+      </children>
+      <children xsi:type="notation:BasicCompartment" xmi:id="_DZkc5OU9EfGEStNEnSe_qw" type="StateMachine_RegionCompartment">
+        <children xsi:type="notation:Shape" xmi:id="_DZkc5eU9EfGEStNEnSe_qw" type="Region_Shape">
+          <eAnnotations xmi:id="_DZkc5uU9EfGEStNEnSe_qw" source="RegionAnnotationKey">
+            <details xmi:id="_DZkc5-U9EfGEStNEnSe_qw" key="RegionZoneKey" value=""/>
+          </eAnnotations>
+          <children xsi:type="notation:BasicCompartment" xmi:id="_DZkc6OU9EfGEStNEnSe_qw" type="Region_SubvertexCompartment">
+            <layoutConstraint xsi:type="notation:Bounds" xmi:id="_DZkc6eU9EfGEStNEnSe_qw"/>
+          </children>
+          <element href="SMA-LAMP_SysML.uml#_DZiAoOU9EfGEStNEnSe_qw"/>
+          <layoutConstraint xsi:type="notation:Bounds" xmi:id="_DZkc6uU9EfGEStNEnSe_qw" width="700" height="280"/>
+        </children>
+        <layoutConstraint xsi:type="notation:Bounds" xmi:id="_DZkc6-U9EfGEStNEnSe_qw" y="20" width="700" height="280"/>
+      </children>
+      <element href="SMA-LAMP_SysML.uml#_DZdIIOU9EfGEStNEnSe_qw"/>
+      <layoutConstraint xsi:type="notation:Bounds" xmi:id="_DZkc7OU9EfGEStNEnSe_qw" x="30" y="30" width="700" height="300"/>
+    </children>
+    <styles xsi:type="notation:StringValueStyle" xmi:id="_DZkc7eU9EfGEStNEnSe_qw" name="diagram_compatibility_version" stringValue="1.4.0"/>
+    <styles xsi:type="notation:DiagramStyle" xmi:id="_DZkc7uU9EfGEStNEnSe_qw"/>
+    <styles xsi:type="style:PapyrusDiagramStyle" xmi:id="_DZkc7-U9EfGEStNEnSe_qw" diagramKindId="org.eclipse.papyrus.sysml16.diagram.stateMachine">
+      <owner href="SMA-LAMP_SysML.uml#_DU3jEOU9EfGEStNEnSe_qw"/>
+    </styles>
+    <element href="SMA-LAMP_SysML.uml#_DZdIIOU9EfGEStNEnSe_qw"/>
+  </notation:Diagram>
+  <notation:Diagram xmi:id="_DZlrAOU9EfGEStNEnSe_qw" type="PapyrusUMLClassDiagram" name="SysML 1.6 Package Diagram" measurementUnit="Pixel">
+    <styles xsi:type="notation:StringValueStyle" xmi:id="_DZlrAeU9EfGEStNEnSe_qw" name="diagram_compatibility_version" stringValue="1.4.0"/>
+    <styles xsi:type="notation:DiagramStyle" xmi:id="_DZlrAuU9EfGEStNEnSe_qw"/>
+    <styles xsi:type="style:PapyrusDiagramStyle" xmi:id="_DZlrA-U9EfGEStNEnSe_qw" diagramKindId="org.eclipse.papyrus.sysml16.diagram.package">
+      <owner href="SMA-LAMP_SysML.uml#_DU3jEOU9EfGEStNEnSe_qw"/>
+    </styles>
+    <element href="SMA-LAMP_SysML.uml#_DU3jEOU9EfGEStNEnSe_qw"/>
+  </notation:Diagram>
+</xmi:XMI>

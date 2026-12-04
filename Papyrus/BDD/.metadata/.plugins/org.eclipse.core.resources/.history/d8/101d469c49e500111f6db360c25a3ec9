@@ -1,0 +1,13 @@
+#Sat Nov 21 02:16:01 CET 2026
+_label_ChangeEvent1=sad
+_label_OpaqueBehavior1=wait_enabling
+_label_OpaqueBehavior2=reset_interrupt_flag
+_label_OpaqueBehavior3=reset_interrupt_flag
+_label_SMA-LAMP_SysML__SMA-LAMP__Region1=main
+_label_SMA-LAMP_SysML__SMA-LAMP__Region2=TMR0
+_label_SMA-LAMP_SysML__SMA-LAMP__Region3=USART_RX
+_label_SMA-LAMP_SysML__SMA-LAMP__Region3__Idle=Idle
+_label_SMA-LAMP_SysML__Signal1=TMR0_enabled
+_label_SMA-LAMP_SysML__SignalEvent1=TMR0_initialized
+_label_Trigger1=TMR0_initialized
+_label_null=tmr0_initialized

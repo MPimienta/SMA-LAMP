@@ -1,0 +1,321 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F886 ]
+[d frameptr 0 ]
+"1177 /opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
+[v _vfpfcnvrt vfpfcnvrt `(v  1 s 1 vfpfcnvrt ]
+"1817
+[v _vfprintf vfprintf `(i  1 e 2 0 ]
+"5 /opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+[v ___lwmod __lwmod `(ui  1 e 2 0 ]
+"8 /opt/microchip/xc8/v4.00/pic/sources/c99/common/nf_fputc.c
+[v _fputc fputc `(i  1 e 2 0 ]
+"8 /opt/microchip/xc8/v4.00/pic/sources/c99/common/nf_fputs.c
+[v _fputs fputs `(i  1 e 2 0 ]
+"5 /opt/microchip/xc8/v4.00/pic/sources/c99/common/printf.c
+[v _printf printf `(i  1 e 2 0 ]
+"10 /opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"4 /opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"6 /opt/microchip/xc8/v4.00/pic/sources/c99/pic/__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"49 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP.X/sma_lamp.c
+[v _init_ports init_ports `(v  1 e 1 0 ]
+"53
+[v _init_USART init_USART `(v  1 e 1 0 ]
+"73
+[v _send_data send_data `(v  1 e 1 0 ]
+"80
+[v _putch putch `(v  1 e 1 0 ]
+"85
+[v _adc_init adc_init `(v  1 e 1 0 ]
+"108
+[v _adc_read adc_read `(ui  1 s 2 adc_read ]
+"135
+[v _init_TMR0 init_TMR0 `(v  1 e 1 0 ]
+"145
+[v _INT_TMR0 INT_TMR0 `II(v  1 e 1 0 ]
+"166
+[v _main main `(v  1 e 1 0 ]
+"59 /opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h
+[v _TMR0 TMR0 `VEuc  1 e 1 @1 ]
+[s S297 . 1 `uc 1 RBIF 1 0 :1:0 
+`uc 1 INTF 1 0 :1:1 
+`uc 1 T0IF 1 0 :1:2 
+`uc 1 RBIE 1 0 :1:3 
+`uc 1 INTE 1 0 :1:4 
+`uc 1 T0IE 1 0 :1:5 
+`uc 1 PEIE 1 0 :1:6 
+`uc 1 GIE 1 0 :1:7 
+]
+"403
+[s S306 . 1 `uc 1 . 1 0 :2:0 
+`uc 1 TMR0IF 1 0 :1:2 
+`uc 1 . 1 0 :2:3 
+`uc 1 TMR0IE 1 0 :1:5 
+]
+[u S311 . 1 `S297 1 . 1 0 `S306 1 . 1 0 ]
+[v _INTCONbits INTCONbits `VES311  1 e 1 @11 ]
+[s S243 . 1 `uc 1 TMR1IF 1 0 :1:0 
+`uc 1 TMR2IF 1 0 :1:1 
+`uc 1 CCP1IF 1 0 :1:2 
+`uc 1 SSPIF 1 0 :1:3 
+`uc 1 TXIF 1 0 :1:4 
+`uc 1 RCIF 1 0 :1:5 
+`uc 1 ADIF 1 0 :1:6 
+]
+"474
+[u S251 . 1 `S243 1 . 1 0 ]
+[v _PIR1bits PIR1bits `VES251  1 e 1 @12 ]
+[s S101 . 1 `uc 1 RX9D 1 0 :1:0 
+`uc 1 OERR 1 0 :1:1 
+`uc 1 FERR 1 0 :1:2 
+`uc 1 ADDEN 1 0 :1:3 
+`uc 1 CREN 1 0 :1:4 
+`uc 1 SREN 1 0 :1:5 
+`uc 1 RX9 1 0 :1:6 
+`uc 1 SPEN 1 0 :1:7 
+]
+"989
+[s S110 . 1 `uc 1 RCD8 1 0 :1:0 
+`uc 1 . 1 0 :5:1 
+`uc 1 RC9 1 0 :1:6 
+]
+[s S114 . 1 `uc 1 . 1 0 :6:0 
+`uc 1 nRC8 1 0 :1:6 
+]
+[s S117 . 1 `uc 1 . 1 0 :6:0 
+`uc 1 RC8_9 1 0 :1:6 
+]
+[u S120 . 1 `S101 1 . 1 0 `S110 1 . 1 0 `S114 1 . 1 0 `S117 1 . 1 0 ]
+[v _RCSTAbits RCSTAbits `VES120  1 e 1 @24 ]
+"1054
+[v _TXREG TXREG `VEuc  1 e 1 @25 ]
+"1159
+[v _ADRESH ADRESH `VEuc  1 e 1 @30 ]
+[s S182 . 1 `uc 1 ADON 1 0 :1:0 
+`uc 1 GO_nDONE 1 0 :1:1 
+`uc 1 CHS 1 0 :4:2 
+`uc 1 ADCS 1 0 :2:6 
+]
+"1197
+[s S187 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 GO 1 0 :1:1 
+`uc 1 CHS0 1 0 :1:2 
+`uc 1 CHS1 1 0 :1:3 
+`uc 1 CHS2 1 0 :1:4 
+`uc 1 CHS3 1 0 :1:5 
+`uc 1 ADCS0 1 0 :1:6 
+`uc 1 ADCS1 1 0 :1:7 
+]
+[s S196 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 nDONE 1 0 :1:1 
+]
+[s S199 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 GO_DONE 1 0 :1:1 
+]
+[u S202 . 1 `S182 1 . 1 0 `S187 1 . 1 0 `S196 1 . 1 0 `S199 1 . 1 0 ]
+[v _ADCON0bits ADCON0bits `VES202  1 e 1 @31 ]
+[s S270 . 1 `uc 1 PS 1 0 :3:0 
+`uc 1 PSA 1 0 :1:3 
+`uc 1 T0SE 1 0 :1:4 
+`uc 1 T0CS 1 0 :1:5 
+`uc 1 INTEDG 1 0 :1:6 
+`uc 1 nRBPU 1 0 :1:7 
+]
+"1287
+[s S277 . 1 `uc 1 PS0 1 0 :1:0 
+`uc 1 PS1 1 0 :1:1 
+`uc 1 PS2 1 0 :1:2 
+]
+[u S281 . 1 `S270 1 . 1 0 `S277 1 . 1 0 ]
+[v _OPTION_REGbits OPTION_REGbits `VES281  1 e 1 @129 ]
+[s S146 . 1 `uc 1 TRISA0 1 0 :1:0 
+`uc 1 TRISA1 1 0 :1:1 
+`uc 1 TRISA2 1 0 :1:2 
+`uc 1 TRISA3 1 0 :1:3 
+`uc 1 TRISA4 1 0 :1:4 
+`uc 1 TRISA5 1 0 :1:5 
+`uc 1 TRISA6 1 0 :1:6 
+`uc 1 TRISA7 1 0 :1:7 
+]
+"1354
+[u S155 . 1 `S146 1 . 1 0 ]
+[v _TRISAbits TRISAbits `VES155  1 e 1 @133 ]
+[s S82 . 1 `uc 1 TMR1IE 1 0 :1:0 
+`uc 1 TMR2IE 1 0 :1:1 
+`uc 1 CCP1IE 1 0 :1:2 
+`uc 1 SSPIE 1 0 :1:3 
+`uc 1 TXIE 1 0 :1:4 
+`uc 1 RCIE 1 0 :1:5 
+`uc 1 ADIE 1 0 :1:6 
+]
+"1560
+[u S90 . 1 `S82 1 . 1 0 ]
+[v _PIE1bits PIE1bits `VES90  1 e 1 @140 ]
+[s S22 . 1 `uc 1 TX9D 1 0 :1:0 
+`uc 1 TRMT 1 0 :1:1 
+`uc 1 BRGH 1 0 :1:2 
+`uc 1 SENDB 1 0 :1:3 
+`uc 1 SYNC 1 0 :1:4 
+`uc 1 TXEN 1 0 :1:5 
+`uc 1 TX9 1 0 :1:6 
+`uc 1 CSRC 1 0 :1:7 
+]
+"2424
+[s S31 . 1 `uc 1 TXD8 1 0 :1:0 
+`uc 1 . 1 0 :5:1 
+`uc 1 nTX8 1 0 :1:6 
+]
+[s S35 . 1 `uc 1 . 1 0 :6:0 
+`uc 1 TX8_9 1 0 :1:6 
+]
+[u S38 . 1 `S22 1 . 1 0 `S31 1 . 1 0 `S35 1 . 1 0 ]
+[v _TXSTAbits TXSTAbits `VES38  1 e 1 @152 ]
+"2484
+[v _SPBRG SPBRG `VEuc  1 e 1 @153 ]
+"2546
+[v _SPBRGH SPBRGH `VEuc  1 e 1 @154 ]
+"2812
+[v _ADRESL ADRESL `VEuc  1 e 1 @158 ]
+[s S228 . 1 `uc 1 . 1 0 :4:0 
+`uc 1 VCFG0 1 0 :1:4 
+`uc 1 VCFG1 1 0 :1:5 
+`uc 1 . 1 0 :1:6 
+`uc 1 ADFM 1 0 :1:7 
+]
+"2833
+[u S234 . 1 `S228 1 . 1 0 ]
+[v _ADCON1bits ADCON1bits `VES234  1 e 1 @159 ]
+[s S59 . 1 `uc 1 ABDEN 1 0 :1:0 
+`uc 1 WUE 1 0 :1:1 
+`uc 1 . 1 0 :1:2 
+`uc 1 BRG16 1 0 :1:3 
+`uc 1 SCKP 1 0 :1:4 
+`uc 1 . 1 0 :1:5 
+`uc 1 RCIDL 1 0 :1:6 
+`uc 1 ABDOVF 1 0 :1:7 
+]
+"3194
+[u S68 . 1 `S59 1 . 1 0 ]
+[v _BAUDCTLbits BAUDCTLbits `VES68  1 e 1 @391 ]
+[s S167 . 1 `uc 1 ANS0 1 0 :1:0 
+`uc 1 ANS1 1 0 :1:1 
+`uc 1 ANS2 1 0 :1:2 
+`uc 1 ANS3 1 0 :1:3 
+`uc 1 ANS4 1 0 :1:4 
+]
+"3243
+[u S173 . 1 `S167 1 . 1 0 ]
+[v _ANSELbits ANSELbits `VES173  1 e 1 @392 ]
+"153 /opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
+[v _prec prec `i  1 s 2 prec ]
+[v _width width `i  1 s 2 width ]
+"154
+[v _flags flags `uc  1 s 1 flags ]
+"44 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP.X/sma_lamp.c
+[v _flag_10ms flag_10ms `VEa  1 e 1 0 ]
+"45
+[v _flag_1s flag_1s `VEa  1 e 1 0 ]
+"46
+[v _flag_5s flag_5s `VEa  1 e 1 0 ]
+"47
+[v _counter_TMR0 counter_TMR0 `ui  1 e 2 0 ]
+"166
+[v _main main `(v  1 e 1 0 ]
+{
+"189
+} 0
+"5 /opt/microchip/xc8/v4.00/pic/sources/c99/common/printf.c
+[v _printf printf `(i  1 e 2 0 ]
+{
+[v printf@fmt fmt `*.24DCuc  1 p 1 19 ]
+"7
+"8
+[v printf@ap ap `[1]*.4v  1 a 1 20 ]
+"13
+} 0
+"1817 /opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
+[v _vfprintf vfprintf `(i  1 e 2 0 ]
+{
+[s S896 _IO_FILE 0 ]
+[v vfprintf@fp fp `*.1S896  1 p 1 15 ]
+[v vfprintf@fmt fmt `*.24DCuc  1 p 1 16 ]
+[v vfprintf@ap ap `*.4*.4v  1 p 1 17 ]
+"1820
+[v vfprintf@cfmt cfmt `*.24uc  1 a 1 18 ]
+"1840
+} 0
+"1177
+[v _vfpfcnvrt vfpfcnvrt `(v  1 s 1 vfpfcnvrt ]
+{
+[s S896 _IO_FILE 0 ]
+[v vfpfcnvrt@fp fp `*.1S896  1 p 1 10 ]
+[v vfpfcnvrt@fmt fmt `*.4*.24uc  1 p 1 11 ]
+[v vfpfcnvrt@ap ap `*.4*.4v  1 p 1 12 ]
+"1179
+"1180
+"1814
+} 0
+"8 /opt/microchip/xc8/v4.00/pic/sources/c99/common/nf_fputc.c
+[v _fputc fputc `(i  1 e 2 0 ]
+{
+[v fputc@c c `i  1 p 2 2 ]
+[u S874 . 1 `*.1uc 1 buffer 1 0 `*.1DCuc 1 source 1 0 ]
+[s S877 _IO_FILE 10 `S874 1 . 1 0 `i 1 count 2 1 `[3]uc 1 ungetbuf 3 3 `i 1 ungetcnt 2 6 `i 1 limit 2 8 ]
+[v fputc@fp fp `*.1S877  1 p 1 4 ]
+"24
+} 0
+"80 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP.X/sma_lamp.c
+[v _putch putch `(v  1 e 1 0 ]
+{
+[v putch@c c `uc  1 p 1 wreg ]
+"82
+[v putch@c c `uc  1 p 1 1 ]
+"83
+} 1
+"73
+[v _send_data send_data `(v  1 e 1 0 ]
+{
+[v send_data@data data `uc  1 p 1 wreg ]
+[v send_data@data data `uc  1 p 1 0 ]
+"77
+} 1
+"49
+[v _init_ports init_ports `(v  1 e 1 0 ]
+{
+"51
+} 0
+"53
+[v _init_USART init_USART `(v  1 e 1 0 ]
+{
+"71
+} 0
+"135
+[v _init_TMR0 init_TMR0 `(v  1 e 1 0 ]
+{
+"143
+} 0
+"85
+[v _adc_init adc_init `(v  1 e 1 0 ]
+{
+"106
+} 0
+"145
+[v _INT_TMR0 INT_TMR0 `II(v  1 e 1 0 ]
+{
+"164
+} 0
+"5 /opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+[v ___lwmod __lwmod `(ui  1 e 2 0 ]
+{
+[v ___lwmod@divisor divisor `ui  1 p 2 0 ]
+[v ___lwmod@dividend dividend `ui  1 p 2 2 ]
+"10
+[v ___lwmod@counter counter `uc  1 a 1 4 ]
+"25
+} 0
