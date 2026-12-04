@@ -1,155 +1,5 @@
 Version 4.0 HI-TECH Software Intermediate Code
-"2404 /opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2404:     struct {
-[s S99 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S99 . TX9D TRMT BRGH SENDB SYNC TXEN TX9 CSRC ]
-"2414
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2414:     struct {
-[s S100 :1 `uc 1 :5 `uc 1 :1 `uc 1 ]
-[n S100 . TXD8 . nTX8 ]
-"2419
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2419:     struct {
-[s S101 :6 `uc 1 :1 `uc 1 ]
-[n S101 . . TX8_9 ]
-"2403
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2403: typedef union {
-[u S98 `S99 1 `S100 1 `S101 1 ]
-[n S98 . . . . ]
-"2424
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2424: extern volatile TXSTAbits_t TXSTAbits __attribute__((address(0x098)));
-[v _TXSTAbits `VS98 ~T0 @X0 0 e@152 ]
-"3183
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3183:     struct {
-[s S131 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S131 . ABDEN WUE . BRG16 SCKP . RCIDL ABDOVF ]
-"3182
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3182: typedef union {
-[u S130 `S131 1 ]
-[n S130 . . ]
-"3194
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3194: extern volatile BAUDCTLbits_t BAUDCTLbits __attribute__((address(0x187)));
-[v _BAUDCTLbits `VS130 ~T0 @X0 0 e@391 ]
-"2546
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2546: extern volatile unsigned char SPBRGH __attribute__((address(0x09A)));
-[v _SPBRGH `Vuc ~T0 @X0 0 e@154 ]
-"2484
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2484: extern volatile unsigned char SPBRG __attribute__((address(0x099)));
-[v _SPBRG `Vuc ~T0 @X0 0 e@153 ]
-"1550
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1550:     struct {
-[s S63 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S63 . TMR1IE TMR2IE CCP1IE SSPIE TXIE RCIE ADIE ]
-"1549
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1549: typedef union {
-[u S62 `S63 1 ]
-[n S62 . . ]
-"1560
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1560: extern volatile PIE1bits_t PIE1bits __attribute__((address(0x08C)));
-[v _PIE1bits `VS62 ~T0 @X0 0 e@140 ]
-"965
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 965:     struct {
-[s S39 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S39 . RX9D OERR FERR ADDEN CREN SREN RX9 SPEN ]
-"975
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 975:     struct {
-[s S40 :1 `uc 1 :5 `uc 1 :1 `uc 1 ]
-[n S40 . RCD8 . RC9 ]
-"980
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 980:     struct {
-[s S41 :6 `uc 1 :1 `uc 1 ]
-[n S41 . . nRC8 ]
-"984
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 984:     struct {
-[s S42 :6 `uc 1 :1 `uc 1 ]
-[n S42 . . RC8_9 ]
-"964
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 964: typedef union {
-[u S38 `S39 1 `S40 1 `S41 1 `S42 1 ]
-[n S38 . . . . . ]
-"989
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 989: extern volatile RCSTAbits_t RCSTAbits __attribute__((address(0x018)));
-[v _RCSTAbits `VS38 ~T0 @X0 0 e@24 ]
-"1054
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1054: extern volatile unsigned char TXREG __attribute__((address(0x019)));
-[v _TXREG `Vuc ~T0 @X0 0 e@25 ]
-"1343
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1343:     struct {
-[s S55 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S55 . TRISA0 TRISA1 TRISA2 TRISA3 TRISA4 TRISA5 TRISA6 TRISA7 ]
-"1342
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1342: typedef union {
-[u S54 `S55 1 ]
-[n S54 . . ]
-"1354
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1354: extern volatile TRISAbits_t TRISAbits __attribute__((address(0x085)));
-[v _TRISAbits `VS54 ~T0 @X0 0 e@133 ]
-"3235
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3235:     struct {
-[s S133 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S133 . ANS0 ANS1 ANS2 ANS3 ANS4 ]
-"3234
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3234: typedef union {
-[u S132 `S133 1 ]
-[n S132 . . ]
-"3243
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3243: extern volatile ANSELbits_t ANSELbits __attribute__((address(0x188)));
-[v _ANSELbits `VS132 ~T0 @X0 0 e@392 ]
-"1172
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1172:     struct {
-[s S47 :1 `uc 1 :1 `uc 1 :4 `uc 1 :2 `uc 1 ]
-[n S47 . ADON GO_nDONE CHS ADCS ]
-"1178
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1178:     struct {
-[s S48 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S48 . . GO CHS0 CHS1 CHS2 CHS3 ADCS0 ADCS1 ]
-"1188
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1188:     struct {
-[s S49 :1 `uc 1 :1 `uc 1 ]
-[n S49 . . nDONE ]
-"1192
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1192:     struct {
-[s S50 :1 `uc 1 :1 `uc 1 ]
-[n S50 . . GO_DONE ]
-"1171
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1171: typedef union {
-[u S46 `S47 1 `S48 1 `S49 1 `S50 1 ]
-[n S46 . . . . . ]
-"1197
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1197: extern volatile ADCON0bits_t ADCON0bits __attribute__((address(0x01F)));
-[v _ADCON0bits `VS46 ~T0 @X0 0 e@31 ]
-"2825
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2825:     struct {
-[s S116 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S116 . . VCFG0 VCFG1 . ADFM ]
-"2824
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2824: typedef union {
-[u S115 `S116 1 ]
-[n S115 . . ]
-"2833
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2833: extern volatile ADCON1bits_t ADCON1bits __attribute__((address(0x09F)));
-[v _ADCON1bits `VS115 ~T0 @X0 0 e@159 ]
-"464
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 464:     struct {
-[s S21 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S21 . TMR1IF TMR2IF CCP1IF SSPIF TXIF RCIF ADIF ]
-"463
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 463: typedef union {
-[u S20 `S21 1 ]
-[n S20 . . ]
-"474
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 474: extern volatile PIR1bits_t PIR1bits __attribute__((address(0x00C)));
-[v _PIR1bits `VS20 ~T0 @X0 0 e@12 ]
-[v F164 `(v ~T0 @X0 1 tf1`ul ]
-"20 /opt/microchip/xc8/v4.00/pic/include/builtins.h
-[v __delay `JF164 ~T0 @X0 0 e ]
-[p i __delay ]
-"1159 /opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1159: extern volatile unsigned char ADRESH __attribute__((address(0x01E)));
-[v _ADRESH `Vuc ~T0 @X0 0 e@30 ]
-"2812
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2812: extern volatile unsigned char ADRESL __attribute__((address(0x09E)));
-[v _ADRESL `Vuc ~T0 @X0 0 e@158 ]
-"1273
+"1273 /opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h
 [; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1273:     struct {
 [s S52 :3 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
 [n S52 . PS PSA T0SE T0CS INTEDG nRBPU ]
@@ -185,32 +35,38 @@ Version 4.0 HI-TECH Software Intermediate Code
 [t ~ __interrupt . k ]
 [t T1 __interrupt ]
 [p mainexit ]
+"4 ./usart_manager.h
+[; ;./usart_manager.h: 4: void init_USART(void);
+[v _init_USART `(v ~T0 @X0 0 ef ]
+"4 ./adc_manager.h
+[; ;./adc_manager.h: 4: void adc_init(void);
+[v _adc_init `(v ~T0 @X0 0 ef ]
 "117 /opt/microchip/xc8/v4.00/pic/include/c99/stdio.h
 [; ;/opt/microchip/xc8/v4.00/pic/include/c99/stdio.h: 117: int printf(const char *restrict, ...);
 [v _printf `(i ~T0 @X0 0 ev`*Cuc ]
-"6 sma_lamp.c
+"8 sma_lamp.c
 [p x FOSC  =  HS         ]
-"7
-[p x WDTE  =  OFF        ]
-"8
-[p x PWRTE  =  ON        ]
 "9
-[p x MCLRE  =  ON        ]
+[p x WDTE  =  OFF        ]
 "10
-[p x CP  =  OFF          ]
+[p x PWRTE  =  ON        ]
 "11
-[p x CPD  =  OFF         ]
+[p x MCLRE  =  ON        ]
 "12
-[p x BOREN  =  OFF       ]
+[p x CP  =  OFF          ]
 "13
-[p x IESO  =  OFF        ]
+[p x CPD  =  OFF         ]
 "14
-[p x FCMEN  =  OFF       ]
+[p x BOREN  =  OFF       ]
 "15
+[p x IESO  =  OFF        ]
+"16
+[p x FCMEN  =  OFF       ]
+"17
 [p x LVP  =  OFF         ]
-"18
+"20
 [p x BOR4V  =  BOR21V    ]
-"19
+"21
 [p x WRT  =  OFF         ]
 "54 /opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h
 [; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 54: __asm("INDF equ 00h");
@@ -440,430 +296,199 @@ Version 4.0 HI-TECH Software Intermediate Code
 "3370
 [; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3370: __asm("EECON2 equ 018Dh");
 [; <" EECON2 equ 018Dh ;# ">
-"44 sma_lamp.c
-[; ;sma_lamp.c: 44: volatile _Bool flag_10ms = 0;
-[v _flag_10ms `Va ~T0 @X0 1 e ]
+"40 sma_lamp.c
+[; ;sma_lamp.c: 40: static volatile _Bool flag_10ms = 0;
+[v _flag_10ms `Va ~T0 @X0 1 s ]
 [i _flag_10ms
 -> -> 0 `i `a
 ]
-"45
-[; ;sma_lamp.c: 45: volatile _Bool flag_1s = 0;
-[v _flag_1s `Va ~T0 @X0 1 e ]
+"41
+[; ;sma_lamp.c: 41: static volatile _Bool flag_1s = 0;
+[v _flag_1s `Va ~T0 @X0 1 s ]
 [i _flag_1s
 -> -> 0 `i `a
 ]
-"46
-[; ;sma_lamp.c: 46: volatile _Bool flag_5s = 0;
-[v _flag_5s `Va ~T0 @X0 1 e ]
+"42
+[; ;sma_lamp.c: 42: static volatile _Bool flag_5s = 0;
+[v _flag_5s `Va ~T0 @X0 1 s ]
 [i _flag_5s
 -> -> 0 `i `a
 ]
-"47
-[; ;sma_lamp.c: 47: unsigned int counter_TMR0 = 0;
-[v _counter_TMR0 `ui ~T0 @X0 1 e ]
+"43
+[; ;sma_lamp.c: 43: static unsigned int counter_TMR0 = 0;
+[v _counter_TMR0 `ui ~T0 @X0 1 s ]
 [i _counter_TMR0
 -> -> 0 `i `ui
 ]
-"49
-[; ;sma_lamp.c: 49: void init_ports(void)
+"45
+[; ;sma_lamp.c: 45: void init_ports(void)
 [v _init_ports `(v ~T0 @X0 1 ef ]
-"50
-[; ;sma_lamp.c: 50: {
+"46
+[; ;sma_lamp.c: 46: {
 {
 [e :U _init_ports ]
 [f ]
-"51
-[; ;sma_lamp.c: 51: }
+"47
+[; ;sma_lamp.c: 47: }
 [e :UE 140 ]
 }
-"53
-[; ;sma_lamp.c: 53: void init_USART(void)
-[v _init_USART `(v ~T0 @X0 1 ef ]
-"54
-[; ;sma_lamp.c: 54: {
-{
-[e :U _init_USART ]
-[f ]
-"55
-[; ;sma_lamp.c: 55:     TXSTAbits.BRGH = 1;
-[e = . . _TXSTAbits 0 2 -> -> 1 `i `uc ]
-"56
-[; ;sma_lamp.c: 56:     BAUDCTLbits.BRG16 = 1;
-[e = . . _BAUDCTLbits 0 3 -> -> 1 `i `uc ]
-"59
-[; ;sma_lamp.c: 59:     SPBRGH = 0x02;
-[e = _SPBRGH -> -> 2 `i `uc ]
-"60
-[; ;sma_lamp.c: 60:     SPBRG = 0x08;
-[e = _SPBRG -> -> 8 `i `uc ]
-"62
-[; ;sma_lamp.c: 62:     TXSTAbits.SYNC = 0;
-[e = . . _TXSTAbits 0 4 -> -> 0 `i `uc ]
-"63
-[; ;sma_lamp.c: 63:     TXSTAbits.TX9 = 0;
-[e = . . _TXSTAbits 0 6 -> -> 0 `i `uc ]
-"65
-[; ;sma_lamp.c: 65:     PIE1bits.TXIE = 0;
-[e = . . _PIE1bits 0 4 -> -> 0 `i `uc ]
-"67
-[; ;sma_lamp.c: 67:     RCSTAbits.SPEN = 1;
-[e = . . _RCSTAbits 0 7 -> -> 1 `i `uc ]
-"69
-[; ;sma_lamp.c: 69:     TXSTAbits.TXEN = 0;
-[e = . . _TXSTAbits 0 5 -> -> 0 `i `uc ]
-"70
-[; ;sma_lamp.c: 70:     TXSTAbits.TXEN = 1;
-[e = . . _TXSTAbits 0 5 -> -> 1 `i `uc ]
-"71
-[; ;sma_lamp.c: 71: }
-[e :UE 141 ]
-}
-"73
-[; ;sma_lamp.c: 73: void send_data(unsigned char data)
-[v _send_data `(v ~T0 @X0 1 ef1`uc ]
-"74
-[; ;sma_lamp.c: 74: {
-{
-[e :U _send_data ]
-"73
-[; ;sma_lamp.c: 73: void send_data(unsigned char data)
-[v _data `uc ~T0 @X0 1 r1 ]
-"74
-[; ;sma_lamp.c: 74: {
-[f ]
-"75
-[; ;sma_lamp.c: 75:     while(!TXSTAbits.TRMT);
-[e $U 143  ]
-[e :U 144 ]
-[e :U 143 ]
-[e $ ! != -> . . _TXSTAbits 0 1 `i -> 0 `i 144  ]
-[e :U 145 ]
-"76
-[; ;sma_lamp.c: 76:     TXREG = data;
-[e = _TXREG _data ]
-"77
-[; ;sma_lamp.c: 77: }
-[e :UE 142 ]
-}
-"80
-[; ;sma_lamp.c: 80: void putch(char c)
-[v _putch `(v ~T0 @X0 1 ef1`uc ]
-"81
-[; ;sma_lamp.c: 81: {
-{
-[e :U _putch ]
-"80
-[; ;sma_lamp.c: 80: void putch(char c)
-[v _c `uc ~T0 @X0 1 r1 ]
-"81
-[; ;sma_lamp.c: 81: {
-[f ]
-"82
-[; ;sma_lamp.c: 82:     send_data(c);
-[e ( _send_data (1 -> _c `uc ]
-"83
-[; ;sma_lamp.c: 83: }
-[e :UE 146 ]
-}
-"85
-[; ;sma_lamp.c: 85: void adc_init(void)
-[v _adc_init `(v ~T0 @X0 1 ef ]
-"86
-[; ;sma_lamp.c: 86: {
-{
-[e :U _adc_init ]
-[f ]
-"87
-[; ;sma_lamp.c: 87:     TRISAbits.TRISA0 = 1;
-[e = . . _TRISAbits 0 0 -> -> 1 `i `uc ]
-"88
-[; ;sma_lamp.c: 88:     TRISAbits.TRISA1 = 1;
-[e = . . _TRISAbits 0 1 -> -> 1 `i `uc ]
-"89
-[; ;sma_lamp.c: 89:     TRISAbits.TRISA2 = 1;
-[e = . . _TRISAbits 0 2 -> -> 1 `i `uc ]
-"90
-[; ;sma_lamp.c: 90:     ANSELbits.ANS0 = 1;
-[e = . . _ANSELbits 0 0 -> -> 1 `i `uc ]
-"91
-[; ;sma_lamp.c: 91:     ANSELbits.ANS1 = 1;
-[e = . . _ANSELbits 0 1 -> -> 1 `i `uc ]
-"92
-[; ;sma_lamp.c: 92:     ANSELbits.ANS2 = 1;
-[e = . . _ANSELbits 0 2 -> -> 1 `i `uc ]
-"94
-[; ;sma_lamp.c: 94:     ADCON0bits.ADCS = 0b10;
-[e = . . _ADCON0bits 0 3 -> -> 2 `i `uc ]
-"96
-[; ;sma_lamp.c: 96:     ADCON1bits.VCFG1 = 0;
-[e = . . _ADCON1bits 0 2 -> -> 0 `i `uc ]
-"97
-[; ;sma_lamp.c: 97:     ADCON1bits.VCFG0 = 0;
-[e = . . _ADCON1bits 0 1 -> -> 0 `i `uc ]
-"99
-[; ;sma_lamp.c: 99:     ADCON1bits.ADFM = 1;
-[e = . . _ADCON1bits 0 4 -> -> 1 `i `uc ]
-"101
-[; ;sma_lamp.c: 101:     PIE1bits.ADIE = 0;
-[e = . . _PIE1bits 0 6 -> -> 0 `i `uc ]
-"102
-[; ;sma_lamp.c: 102:     PIR1bits.ADIF = 0;
-[e = . . _PIR1bits 0 6 -> -> 0 `i `uc ]
-"104
-[; ;sma_lamp.c: 104:     ADCON0bits.CHS = 0;
-[e = . . _ADCON0bits 0 2 -> -> 0 `i `uc ]
-"105
-[; ;sma_lamp.c: 105:     ADCON0bits.ADON = 1;
-[e = . . _ADCON0bits 0 0 -> -> 1 `i `uc ]
-"106
-[; ;sma_lamp.c: 106: }
-[e :UE 147 ]
-}
-"108
-[; ;sma_lamp.c: 108: static unsigned int adc_read(unsigned char channel)
-[v _adc_read `(ui ~T0 @X0 1 sf1`uc ]
-"109
-[; ;sma_lamp.c: 109: {
-{
-[e :U _adc_read ]
-"108
-[; ;sma_lamp.c: 108: static unsigned int adc_read(unsigned char channel)
-[v _channel `uc ~T0 @X0 1 r1 ]
-"109
-[; ;sma_lamp.c: 109: {
-[f ]
-"110
-[; ;sma_lamp.c: 110:     ADCON0bits.CHS = channel;
-[e = . . _ADCON0bits 0 2 _channel ]
-"111
-[; ;sma_lamp.c: 111:     _delay((unsigned long)((12)*(20000000/4000000.0)));
-[e ( __delay (1 -> * -> -> 12 `i `d / -> -> 20000000 `l `d .4000000.0 `ul ]
-"113
-[; ;sma_lamp.c: 113:     ADCON0bits.GO = 1;
-[e = . . _ADCON0bits 1 1 -> -> 1 `i `uc ]
-"114
-[; ;sma_lamp.c: 114:     while (ADCON0bits.GO);
-[e $U 149  ]
-[e :U 150 ]
-[e :U 149 ]
-[e $ != -> . . _ADCON0bits 1 1 `i -> 0 `i 150  ]
-[e :U 151 ]
-"115
-[; ;sma_lamp.c: 115:     PIR1bits.ADIF = 0;
-[e = . . _PIR1bits 0 6 -> -> 0 `i `uc ]
-"117
-[; ;sma_lamp.c: 117:     return ((unsigned int)ADRESH << 8) | ADRESL;
-[e ) | << -> _ADRESH `ui -> 8 `i -> _ADRESL `ui ]
-[e $UE 148  ]
-"118
-[; ;sma_lamp.c: 118: }
-[e :UE 148 ]
-}
-"120
-[; ;sma_lamp.c: 120: unsigned int adc_read_noise(void)
-[v _adc_read_noise `(ui ~T0 @X0 1 ef ]
-"121
-[; ;sma_lamp.c: 121: {
-{
-[e :U _adc_read_noise ]
-[f ]
-"122
-[; ;sma_lamp.c: 122:     return adc_read(0);
-[e ) ( _adc_read (1 -> -> 0 `i `uc ]
-[e $UE 152  ]
-"123
-[; ;sma_lamp.c: 123: }
-[e :UE 152 ]
-}
-"125
-[; ;sma_lamp.c: 125: unsigned int adc_read_temperature(void)
-[v _adc_read_temperature `(ui ~T0 @X0 1 ef ]
-"126
-[; ;sma_lamp.c: 126: {
-{
-[e :U _adc_read_temperature ]
-[f ]
-"127
-[; ;sma_lamp.c: 127:     return adc_read(1);
-[e ) ( _adc_read (1 -> -> 1 `i `uc ]
-[e $UE 153  ]
-"128
-[; ;sma_lamp.c: 128: }
-[e :UE 153 ]
-}
-"130
-[; ;sma_lamp.c: 130: unsigned int adc_read_humidity(void)
-[v _adc_read_humidity `(ui ~T0 @X0 1 ef ]
-"131
-[; ;sma_lamp.c: 131: {
-{
-[e :U _adc_read_humidity ]
-[f ]
-"132
-[; ;sma_lamp.c: 132:     return adc_read(2);
-[e ) ( _adc_read (1 -> -> 2 `i `uc ]
-[e $UE 154  ]
-"133
-[; ;sma_lamp.c: 133: }
-[e :UE 154 ]
-}
-"135
-[; ;sma_lamp.c: 135: void init_TMR0(void)
+"49
+[; ;sma_lamp.c: 49: void init_TMR0(void)
 [v _init_TMR0 `(v ~T0 @X0 1 ef ]
-"136
-[; ;sma_lamp.c: 136: {
+"50
+[; ;sma_lamp.c: 50: {
 {
 [e :U _init_TMR0 ]
 [f ]
-"137
-[; ;sma_lamp.c: 137:     OPTION_REGbits.T0CS = 0;
+"51
+[; ;sma_lamp.c: 51:     OPTION_REGbits.T0CS = 0;
 [e = . . _OPTION_REGbits 0 3 -> -> 0 `i `uc ]
-"138
-[; ;sma_lamp.c: 138:     OPTION_REGbits.PSA = 0;
+"52
+[; ;sma_lamp.c: 52:     OPTION_REGbits.PSA = 0;
 [e = . . _OPTION_REGbits 0 1 -> -> 0 `i `uc ]
-"139
-[; ;sma_lamp.c: 139:     OPTION_REGbits.PS = 0b111;
+"53
+[; ;sma_lamp.c: 53:     OPTION_REGbits.PS = 0b111;
 [e = . . _OPTION_REGbits 0 0 -> -> 7 `i `uc ]
-"140
-[; ;sma_lamp.c: 140:     TMR0 = 61;
+"54
+[; ;sma_lamp.c: 54:     TMR0 = 61;
 [e = _TMR0 -> -> 61 `i `uc ]
-"141
-[; ;sma_lamp.c: 141:     INTCONbits.T0IF = 0;
+"55
+[; ;sma_lamp.c: 55:     INTCONbits.T0IF = 0;
 [e = . . _INTCONbits 0 2 -> -> 0 `i `uc ]
-"142
-[; ;sma_lamp.c: 142:     INTCONbits.T0IE = 1;
+"56
+[; ;sma_lamp.c: 56:     INTCONbits.T0IE = 1;
 [e = . . _INTCONbits 0 5 -> -> 1 `i `uc ]
-"143
-[; ;sma_lamp.c: 143: }
-[e :UE 155 ]
+"57
+[; ;sma_lamp.c: 57: }
+[e :UE 141 ]
 }
 [v $root$_INT_TMR0 `(v ~T0 @X0 0 e ]
-"145
-[; ;sma_lamp.c: 145: void __attribute__((picinterrupt(("")))) INT_TMR0(void)
+"59
+[; ;sma_lamp.c: 59: void __attribute__((picinterrupt(("")))) INT_TMR0(void)
 [v _INT_TMR0 `(v ~T1 @X0 1 ef ]
-"146
-[; ;sma_lamp.c: 146: {
+"60
+[; ;sma_lamp.c: 60: {
 {
 [e :U _INT_TMR0 ]
 [f ]
-"147
-[; ;sma_lamp.c: 147:     TMR0 = 61;
+"61
+[; ;sma_lamp.c: 61:     TMR0 = 61;
 [e = _TMR0 -> -> 61 `i `uc ]
-"149
-[; ;sma_lamp.c: 149:     flag_10ms = 1;
+"63
+[; ;sma_lamp.c: 63:     flag_10ms = 1;
 [e = _flag_10ms -> -> 1 `i `a ]
-"150
-[; ;sma_lamp.c: 150:     counter_TMR0++;
+"64
+[; ;sma_lamp.c: 64:     counter_TMR0++;
 [e ++ _counter_TMR0 -> -> 1 `i `ui ]
-"152
-[; ;sma_lamp.c: 152:     if (counter_TMR0 % 100 == 0)
-[e $ ! == % _counter_TMR0 -> -> 100 `i `ui -> -> 0 `i `ui 157  ]
-"153
-[; ;sma_lamp.c: 153:     {
+"66
+[; ;sma_lamp.c: 66:     if (counter_TMR0 % 100 == 0)
+[e $ ! == % _counter_TMR0 -> -> 100 `i `ui -> -> 0 `i `ui 143  ]
+"67
+[; ;sma_lamp.c: 67:     {
 {
-"154
-[; ;sma_lamp.c: 154:         flag_1s = 1;
+"68
+[; ;sma_lamp.c: 68:         flag_1s = 1;
 [e = _flag_1s -> -> 1 `i `a ]
-"155
-[; ;sma_lamp.c: 155:     }
+"69
+[; ;sma_lamp.c: 69:     }
 }
-[e :U 157 ]
-"157
-[; ;sma_lamp.c: 157:     if (counter_TMR0 >= 500)
-[e $ ! >= _counter_TMR0 -> -> 500 `i `ui 158  ]
-"158
-[; ;sma_lamp.c: 158:     {
+[e :U 143 ]
+"71
+[; ;sma_lamp.c: 71:     if (counter_TMR0 >= 500)
+[e $ ! >= _counter_TMR0 -> -> 500 `i `ui 144  ]
+"72
+[; ;sma_lamp.c: 72:     {
 {
-"159
-[; ;sma_lamp.c: 159:         flag_5s = 1;
+"73
+[; ;sma_lamp.c: 73:         flag_5s = 1;
 [e = _flag_5s -> -> 1 `i `a ]
-"160
-[; ;sma_lamp.c: 160:         counter_TMR0 = 0;
+"74
+[; ;sma_lamp.c: 74:         counter_TMR0 = 0;
 [e = _counter_TMR0 -> -> 0 `i `ui ]
-"161
-[; ;sma_lamp.c: 161:     }
+"75
+[; ;sma_lamp.c: 75:     }
 }
-[e :U 158 ]
-"163
-[; ;sma_lamp.c: 163:     INTCONbits.T0IF = 0;
+[e :U 144 ]
+"77
+[; ;sma_lamp.c: 77:     INTCONbits.T0IF = 0;
 [e = . . _INTCONbits 0 2 -> -> 0 `i `uc ]
-"164
-[; ;sma_lamp.c: 164: }
-[e :UE 156 ]
+"78
+[; ;sma_lamp.c: 78: }
+[e :UE 142 ]
 }
 [v $root$_main `(v ~T0 @X0 0 e ]
-"166
-[; ;sma_lamp.c: 166: void main(void)
+"80
+[; ;sma_lamp.c: 80: void main(void)
 [v _main `(v ~T0 @X0 1 ef ]
-"167
-[; ;sma_lamp.c: 167: {
+"81
+[; ;sma_lamp.c: 81: {
 {
 [e :U _main ]
 [f ]
-"168
-[; ;sma_lamp.c: 168:     init_ports();
+"82
+[; ;sma_lamp.c: 82:     init_ports();
 [e ( _init_ports ..  ]
-"169
-[; ;sma_lamp.c: 169:     init_USART();
+"83
+[; ;sma_lamp.c: 83:     init_USART();
 [e ( _init_USART ..  ]
-"170
-[; ;sma_lamp.c: 170:     adc_init();
+"84
+[; ;sma_lamp.c: 84:     adc_init();
 [e ( _adc_init ..  ]
-"171
-[; ;sma_lamp.c: 171:     init_TMR0();
+"85
+[; ;sma_lamp.c: 85:     init_TMR0();
 [e ( _init_TMR0 ..  ]
-"173
-[; ;sma_lamp.c: 173:     INTCONbits.GIE = 1;
+"87
+[; ;sma_lamp.c: 87:     INTCONbits.GIE = 1;
 [e = . . _INTCONbits 0 7 -> -> 1 `i `uc ]
-"175
-[; ;sma_lamp.c: 175:     while(1)
-[e :U 161 ]
-"176
-[; ;sma_lamp.c: 176:     {
+"89
+[; ;sma_lamp.c: 89:     while(1)
+[e :U 147 ]
+"90
+[; ;sma_lamp.c: 90:     {
 {
-"177
-[; ;sma_lamp.c: 177:         if (flag_1s == 1)
-[e $ ! == -> _flag_1s `i -> 1 `i 163  ]
-"178
-[; ;sma_lamp.c: 178:         {
+"91
+[; ;sma_lamp.c: 91:         if (flag_1s == 1)
+[e $ ! == -> _flag_1s `i -> 1 `i 149  ]
+"92
+[; ;sma_lamp.c: 92:         {
 {
-"179
-[; ;sma_lamp.c: 179:             printf("Hola_1s\r\n");
+"93
+[; ;sma_lamp.c: 93:             printf("Hola_1s\r\n");
 [e ( _printf :s 1C ]
-"180
-[; ;sma_lamp.c: 180:             flag_1s = 0;
+"94
+[; ;sma_lamp.c: 94:             flag_1s = 0;
 [e = _flag_1s -> -> 0 `i `a ]
-"181
-[; ;sma_lamp.c: 181:         }
+"95
+[; ;sma_lamp.c: 95:         }
 }
-[e :U 163 ]
-"183
-[; ;sma_lamp.c: 183:         if(flag_5s == 1)
-[e $ ! == -> _flag_5s `i -> 1 `i 164  ]
-"184
-[; ;sma_lamp.c: 184:         {
+[e :U 149 ]
+"97
+[; ;sma_lamp.c: 97:         if(flag_5s == 1)
+[e $ ! == -> _flag_5s `i -> 1 `i 150  ]
+"98
+[; ;sma_lamp.c: 98:         {
 {
-"185
-[; ;sma_lamp.c: 185:             printf("HOLA_5S\r\n");
+"99
+[; ;sma_lamp.c: 99:             printf("HOLA_5S\r\n");
 [e ( _printf :s 2C ]
-"186
-[; ;sma_lamp.c: 186:             flag_5s = 0;
+"100
+[; ;sma_lamp.c: 100:             flag_5s = 0;
 [e = _flag_5s -> -> 0 `i `a ]
-"187
-[; ;sma_lamp.c: 187:         }
+"101
+[; ;sma_lamp.c: 101:         }
 }
-[e :U 164 ]
-"188
-[; ;sma_lamp.c: 188:     }
+[e :U 150 ]
+"102
+[; ;sma_lamp.c: 102:     }
 }
-[e :U 160 ]
-"175
-[; ;sma_lamp.c: 175:     while(1)
-[e $U 161  ]
-[e :U 162 ]
-"189
-[; ;sma_lamp.c: 189: }
-[e :UE 159 ]
+[e :U 146 ]
+"89
+[; ;sma_lamp.c: 89:     while(1)
+[e $U 147  ]
+[e :U 148 ]
+"103
+[; ;sma_lamp.c: 103: }
+[e :UE 145 ]
 }
 [p f _printf 8388608 ]
 [a 1C 72 111 108 97 95 49 115 13 10 0 ]

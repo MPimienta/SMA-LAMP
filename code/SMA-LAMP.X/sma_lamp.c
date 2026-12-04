@@ -1,3 +1,5 @@
+// Main-Control module
+
 // PIC16F886 Configuration Bit Settings
 
 // 'C' source line config statements
@@ -21,11 +23,21 @@
 // #pragma config statements should precede project file includes.
 // Use project enums instead of #define for ON and OFF
 
-#define _XTAL_FREQ 20000000 // necessary for __delay_us
-
-#include <xc.h>
+#include "system.h"
 #include <stdbool.h>
 #include <stdio.h>
+
+#include "usart_manager.h"
+#include "adc_manager.h"
+#include "i2c_control.h"
+#include "spi_manager.h"
+#include "pwm_manager.h"
+#include "eeprom_manager.h"
+
+// Noise categories (Main-Control constraints)
+#define NOISE_LOW   0       // 0 <= noise <= 400
+#define NOISE_MID   1       // 401 <= noise <= 900
+#define NOISE_HIGH  2       // 900 < noise
 
 // TMR0 tick = 10 ms: Fcy = 20 MHz / 4 = 5 MHz, prescaler 1:256 -> 195 counts * 256 = 49920 cycles = 9.984 ms
 #define TMR0_PRELOAD 61     // 256 - 195
@@ -33,103 +45,29 @@
 #define TICKS_1S  100       // 100 ticks of 10 ms = 1 s
 #define TICKS_5S  500       // 500 ticks of 10 ms = 5 s
 
-// ADC channels (according to the internal block diagram)
-#define ADC_CH_NOISE        0   // AN0 / RA0 - Noise sensor
-#define ADC_CH_TEMPERATURE  1   // AN1 / RA1 - LM35
-#define ADC_CH_HUMIDITY     2   // AN2 / RA2 - HIH4000
+// Main-Control attributes (only used inside this module)
+static volatile bool flag_10ms = false;
+static volatile bool flag_1s = false;
+static volatile bool flag_5s = false;
+static unsigned int counter_TMR0 = 0;
+static volatile bool flag_command_pwm = false;
+static volatile bool flag_command_LEDs = false;
 
-// Acquisition time after selecting a channel: datasheet min TACQ = 11.5 us (AD132)
-#define ADC_TACQ_US 12
+static unsigned char temperature = 0;   // ºC
+static unsigned int noise = 0;          // ADC reading
+static unsigned char max_noise_cat = NOISE_LOW;
+static unsigned int humidity = 0;       // %
+static unsigned int luminosity = 0;     // lx
+static unsigned int co2 = 0;            // ppm
 
-volatile bool flag_10ms = false;
-volatile bool flag_1s = false;
-volatile bool flag_5s = false;
-unsigned int counter_TMR0 = 0;
+static unsigned char last_pwm = 0;      // 0 - 100 %
+static unsigned char last_LED_red = 0;  // 0 - 255
+static unsigned char last_LED_green = 0;
+static unsigned char last_LED_blue = 0;
+static unsigned char last_LED_bright = 0; // 0 - 31
 
 void init_ports(void)
 {
-}
-
-void init_USART(void)
-{
-    TXSTAbits.BRGH = 1;
-    BAUDCTLbits.BRG16 = 1;
-
-    // SPBRGH:SPBRG = 520 -> FOSC / (4 * (520 + 1)) = 9597 baud (-0.03 % error)
-    SPBRGH = 0x02;
-    SPBRG = 0x08;           // 9600 baud rate with 20MHz Clock
-
-    TXSTAbits.SYNC = 0;     // Asynchronous
-    TXSTAbits.TX9 = 0;      // TX 8 data bit
-
-    PIE1bits.TXIE = 0;      // Disable TX interrupt
-
-    RCSTAbits.SPEN = 1;     // Serial port enable
-
-    TXSTAbits.TXEN = 0;     // Reset transmitter
-    TXSTAbits.TXEN = 1;     // Enable transmitter
-}
-
-void send_data(unsigned char data)
-{
-    while(!TXSTAbits.TRMT);
-    TXREG = data;
-}
-
-/* It is needed for printf */
-void putch(char c)
-{
-    send_data(c);
-}
-
-void adc_init(void)
-{
-    TRISAbits.TRISA0 = 1;   // RA0 input
-    TRISAbits.TRISA1 = 1;   // RA1 input
-    TRISAbits.TRISA2 = 1;   // RA2 input
-    ANSELbits.ANS0 = 1;     // RA0 analog
-    ANSELbits.ANS1 = 1;     // RA1 analog
-    ANSELbits.ANS2 = 1;     // RA2 analog
-
-    ADCON0bits.ADCS = 0b10; // FOSC/32 -> TAD = 1.6 us (datasheet min 1.6 us)
-
-    ADCON1bits.VCFG1 = 0;   // Vref- = Vss
-    ADCON1bits.VCFG0 = 0;   // Vref+ = Vdd
-
-    ADCON1bits.ADFM = 1;    // Result right justified
-
-    PIE1bits.ADIE = 0;      // Conversion end is polled, no ADC interrupt
-    PIR1bits.ADIF = 0;
-
-    ADCON0bits.CHS = ADC_CH_NOISE;
-    ADCON0bits.ADON = 1;    // Turn on the A/D module
-}
-
-static unsigned int adc_read(unsigned char channel)
-{
-    ADCON0bits.CHS = channel;
-    __delay_us(ADC_TACQ_US);        // Wait acquisition time before converting
-
-    ADCON0bits.GO = 1;              // Start conversion (11 TAD = 17.6 us)
-    while (ADCON0bits.GO);          // Wait until conversion ends
-    PIR1bits.ADIF = 0;
-
-    return ((unsigned int)ADRESH << 8) | ADRESL;
-}
-
-unsigned int adc_read_noise(void)
-{
-    return adc_read(ADC_CH_NOISE);
-}
-
-unsigned int adc_read_temperature(void)
-{
-    return adc_read(ADC_CH_TEMPERATURE);
-}
-
-unsigned int adc_read_humidity(void)
-{
-    return adc_read(ADC_CH_HUMIDITY);
 }
 
 void init_TMR0(void)
@@ -140,6 +78,39 @@ void init_TMR0(void)
     TMR0 = TMR0_PRELOAD;
     INTCONbits.T0IF = 0;
     INTCONbits.T0IE = 1;
+}
+
+void init_system(void)
+{
+    init_ports();
+    init_USART();
+    adc_init();
+    i2c_init();
+    spi_init();
+    pwm_init();
+    init_EEPROM();
+    init_TMR0();
+}
+
+// Returns the noise category (NOISE_LOW, NOISE_MID, NOISE_HIGH)
+unsigned char convert_noise(unsigned int adc_value)
+{
+    // TODO
+    return NOISE_LOW;
+}
+
+// Returns the relative humidity in %
+unsigned int convert_humidity(unsigned int adc_value)
+{
+    // TODO
+    return 0;
+}
+
+// Returns the temperature in ºC with no decimals
+unsigned char convert_temp(unsigned int adc_value)
+{
+    // TODO
+    return 0;
 }
 
 void __interrupt() INT_TMR0(void)
@@ -165,15 +136,18 @@ void __interrupt() INT_TMR0(void)
 
 void main(void)
 {
-    init_ports();
-    init_USART();
-    adc_init();
-    init_TMR0();
+    init_system();
 
     INTCONbits.GIE = 1;
 
+    // TODO: CargandoConfiguracion -> load_last_config(), apply it or use the initial configuration
+
     while(1)
     {
+        // TODO: Comandos -> flag_command_pwm / flag_command_LEDs
+
+        // TODO: MedirRuido -> on flag_10ms
+
         if (flag_1s == true)
         {
             printf("Hola_1s\r\n");

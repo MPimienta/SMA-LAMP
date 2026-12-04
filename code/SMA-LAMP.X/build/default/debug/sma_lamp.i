@@ -12,6 +12,8 @@
 
 
 
+
+
 #pragma config FOSC = HS
 #pragma config WDTE = OFF
 #pragma config PWRTE = ON
@@ -26,6 +28,12 @@
 
 #pragma config BOR4V = BOR21V
 #pragma config WRT = OFF
+
+
+
+
+# 1 "./system.h" 1
+
 
 
 
@@ -2571,6 +2579,7 @@ extern __bank0 unsigned char __resetbits;
 extern __bank0 __bit __powerdown;
 extern __bank0 __bit __timeout;
 # 29 "/opt/microchip/xc8/v4.00/pic/include/xc.h" 2 3
+# 9 "./system.h" 2
 # 27 "sma_lamp.c" 2
 # 1 "/opt/microchip/xc8/v4.00/pic/include/c99/stdbool.h" 1 3
 # 28 "sma_lamp.c" 2
@@ -2727,96 +2736,38 @@ char *ctermid(char *);
 
 char *tempnam(const char *, const char *);
 # 29 "sma_lamp.c" 2
-# 44 "sma_lamp.c"
-volatile _Bool flag_10ms = 0;
-volatile _Bool flag_1s = 0;
-volatile _Bool flag_5s = 0;
-unsigned int counter_TMR0 = 0;
+
+# 1 "./usart_manager.h" 1
+
+
+
+void init_USART(void);
+void send_data(unsigned char data);
+# 31 "sma_lamp.c" 2
+# 1 "./adc_manager.h" 1
+
+
+
+void adc_init(void);
+unsigned int adc_read_noise(void);
+unsigned int adc_read_temperature(void);
+unsigned int adc_read_humidity(void);
+# 32 "sma_lamp.c" 2
+
+
+
+
+
+
+
+
+static volatile _Bool flag_10ms = 0;
+static volatile _Bool flag_1s = 0;
+static volatile _Bool flag_5s = 0;
+static unsigned int counter_TMR0 = 0;
 
 void init_ports(void)
 {
-}
-
-void init_USART(void)
-{
-    TXSTAbits.BRGH = 1;
-    BAUDCTLbits.BRG16 = 1;
-
-
-    SPBRGH = 0x02;
-    SPBRG = 0x08;
-
-    TXSTAbits.SYNC = 0;
-    TXSTAbits.TX9 = 0;
-
-    PIE1bits.TXIE = 0;
-
-    RCSTAbits.SPEN = 1;
-
-    TXSTAbits.TXEN = 0;
-    TXSTAbits.TXEN = 1;
-}
-
-void send_data(unsigned char data)
-{
-    while(!TXSTAbits.TRMT);
-    TXREG = data;
-}
-
-
-void putch(char c)
-{
-    send_data(c);
-}
-
-void adc_init(void)
-{
-    TRISAbits.TRISA0 = 1;
-    TRISAbits.TRISA1 = 1;
-    TRISAbits.TRISA2 = 1;
-    ANSELbits.ANS0 = 1;
-    ANSELbits.ANS1 = 1;
-    ANSELbits.ANS2 = 1;
-
-    ADCON0bits.ADCS = 0b10;
-
-    ADCON1bits.VCFG1 = 0;
-    ADCON1bits.VCFG0 = 0;
-
-    ADCON1bits.ADFM = 1;
-
-    PIE1bits.ADIE = 0;
-    PIR1bits.ADIF = 0;
-
-    ADCON0bits.CHS = 0;
-    ADCON0bits.ADON = 1;
-}
-
-static unsigned int adc_read(unsigned char channel)
-{
-    ADCON0bits.CHS = channel;
-    _delay((unsigned long)((12)*(20000000/4000000.0)));
-
-    ADCON0bits.GO = 1;
-    while (ADCON0bits.GO);
-    PIR1bits.ADIF = 0;
-
-    return ((unsigned int)ADRESH << 8) | ADRESL;
-}
-
-unsigned int adc_read_noise(void)
-{
-    return adc_read(0);
-}
-
-unsigned int adc_read_temperature(void)
-{
-    return adc_read(1);
-}
-
-unsigned int adc_read_humidity(void)
-{
-    return adc_read(2);
 }
 
 void init_TMR0(void)
