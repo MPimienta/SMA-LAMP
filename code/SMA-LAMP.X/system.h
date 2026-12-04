@@ -3,7 +3,7 @@
 
 // System-wide hardware constants shared by every module
 
-#define _XTAL_FREQ 20000000 // 20 MHz crystal, necessary for __delay_us / __delay_ms
+#define _XTAL_FREQ 7372800  // 7.3728 MHz crystal, necessary for __delay_us / __delay_ms
 
 #include <xc.h>
 

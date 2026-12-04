@@ -39,8 +39,8 @@
 #define NOISE_MID   1       // 401 <= noise <= 900
 #define NOISE_HIGH  2       // 900 < noise
 
-// TMR0 tick = 10 ms: Fcy = 20 MHz / 4 = 5 MHz, prescaler 1:256 -> 195 counts * 256 = 49920 cycles = 9.984 ms
-#define TMR0_PRELOAD 61     // 256 - 195
+// TMR0 tick = 10 ms: Fcy = 7.3728 MHz / 4 = 1.8432 MHz, prescaler 1:128 -> 144 counts * 128 = 18432 cycles = 10 ms (exact)
+#define TMR0_PRELOAD 112    // 256 - 144
 
 #define TICKS_1S  100       // 100 ticks of 10 ms = 1 s
 #define TICKS_5S  500       // 500 ticks of 10 ms = 5 s
@@ -74,7 +74,7 @@ void init_TMR0(void)
 {
     OPTION_REGbits.T0CS = 0;        // Timer mode (FOSC/4)
     OPTION_REGbits.PSA = 0;         // Prescaler assigned to TMR0
-    OPTION_REGbits.PS = 0b111;      // Prescaler 1:256
+    OPTION_REGbits.PS = 0b110;      // Prescaler 1:128
     TMR0 = TMR0_PRELOAD;
     INTCONbits.T0IF = 0;
     INTCONbits.T0IE = 1;

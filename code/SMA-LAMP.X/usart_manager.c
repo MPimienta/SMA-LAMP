@@ -6,9 +6,9 @@ void init_USART(void)
     TXSTAbits.BRGH = 1;
     BAUDCTLbits.BRG16 = 1;
 
-    // SPBRGH:SPBRG = 520 -> FOSC / (4 * (520 + 1)) = 9597 baud (-0.03 % error)
-    SPBRGH = 0x02;
-    SPBRG = 0x08;           // 9600 baud rate with 20MHz Clock
+    // SPBRGH:SPBRG = 191 -> FOSC / (4 * (191 + 1)) = 7372800 / 768 = 9600 baud (0 % error)
+    SPBRGH = 0x00;
+    SPBRG = 0xBF;           // 9600 baud rate with 7.3728 MHz Clock
 
     TXSTAbits.SYNC = 0;     // Asynchronous
     TXSTAbits.TX9 = 0;      // TX 8 data bit

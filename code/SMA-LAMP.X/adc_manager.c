@@ -18,7 +18,7 @@ void adc_init(void)
     ANSELbits.ANS1 = 1;     // RA1 analog
     ANSELbits.ANS2 = 1;     // RA2 analog
 
-    ADCON0bits.ADCS = 0b10; // FOSC/32 -> TAD = 1.6 us (datasheet min 1.6 us)
+    ADCON0bits.ADCS = 0b10; // FOSC/32 -> TAD = 4.34 us (datasheet range 1.6 - 9 us)
 
     ADCON1bits.VCFG1 = 0;   // Vref- = Vss
     ADCON1bits.VCFG0 = 0;   // Vref+ = Vdd
@@ -37,7 +37,7 @@ static unsigned int adc_read(unsigned char channel)
     ADCON0bits.CHS = channel;
     __delay_us(ADC_TACQ_US);        // Wait acquisition time before converting
 
-    ADCON0bits.GO = 1;              // Start conversion (11 TAD = 17.6 us)
+    ADCON0bits.GO = 1;              // Start conversion (11 TAD = 47.7 us)
     while (ADCON0bits.GO);          // Wait until conversion ends
     PIR1bits.ADIF = 0;
 
