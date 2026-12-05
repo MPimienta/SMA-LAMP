@@ -9,6 +9,7 @@
 #define spi_dat_in  PORTAbits.RA5   // SDI (not connected: SK9822 does not send data back)
 
 void spi_init(void);
+// Transmit one byte to SK9822. Returns zero: the strip has no receive line.
 char spi_write_read(char one_byte);
 
 #endif // SPI_MANAGER_H
