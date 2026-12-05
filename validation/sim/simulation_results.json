@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "simulator": "gpsim 0.32.1",
+  "device": "PIC16F886",
+  "oscillator_hz": 7372800,
+  "production_cycles": 11059200,
+  "production_seconds": 6,
+  "production_uart_txreg_text": "Hola_1s\r\nHola_1s\r\nHola_1s\r\nHola_1s\r\nHola_1s\r\nHOLA_5S\r\n",
+  "production_uart_line_start_seconds": [
+    1.0015201822916666,
+    2.0023866102430556,
+    3.0032606336805556,
+    4.004123263888889,
+    5.004995659722222,
+    5.014328342013889
+  ],
+  "timer0_reload_count_including_initialization": 600,
+  "timer0_reload_period_cycles_min": 18448,
+  "timer0_reload_period_cycles_max": 18448,
+  "timer0_reload_period_ms_min": 10.008680555555555,
+  "timer0_reload_period_ms_max": 10.008680555555555,
+  "spi_cycles": 20000,
+  "spi_result_ram_0x70": 1,
+  "spi_rising_edges_rc0": 64,
+  "spi_decoded_rc5_bytes_hex": [
+    "00",
+    "FF",
+    "80",
+    "01",
+    "AA",
+    "55",
+    "3C",
+    "A5"
+  ],
+  "limitations": [
+    "Register-level CPU simulation; no physical board or external sensor models.",
+    "UART verification observes TXREG writes, not an external serial waveform.",
+    "Timer0 reload includes ISR latency and is slightly longer than the nominal 10 ms.",
+    "PWM function bodies and application TODOs remain unimplemented.",
+    "No complete SK9822 frame or LED hardware validation."
+  ]
+}

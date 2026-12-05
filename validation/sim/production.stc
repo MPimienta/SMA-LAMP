@@ -1,0 +1,19 @@
+load pic16f886 SMA-LAMP.hex
+frequency 7372800
+log on production_trace.log
+log w txreg
+log w tmr0
+break c 11059200
+run
+log off
+pc
+trisc
+spbrg
+spbrgh
+baudctl
+sspadd
+txsta
+rcsta
+tmr0
+intcon
+quit

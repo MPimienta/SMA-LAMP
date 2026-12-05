@@ -1,0 +1,16 @@
+load pic16f886 spi_smoke.hex
+frequency 7372800
+log on spi_trace.log
+log w portc
+break c 20000
+run
+log off
+pc
+portc
+trisc
+intcon
+ansel
+sspcon
+sspadd
+dump r
+quit
