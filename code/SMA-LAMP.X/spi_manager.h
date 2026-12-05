@@ -4,8 +4,8 @@
 // Based on spi-master-v1.h (norberto)
 // Software (bit-banged) SPI: the MSSP hardware is already used by I2C
 
-#define spi_clk     PORTCbits.RC5   // SCK -> SK9822 CI
-#define spi_dat_out PORTCbits.RC0   // SDO -> SK9822 DI
+#define spi_clk     PORTCbits.RC0   // U1 pin 11 -> J5 pin 2 -> SK9822 CI (clock)
+#define spi_dat_out PORTCbits.RC5   // U1 pin 16 -> J5 pin 1 -> SK9822 DI (data)
 #define spi_dat_in  PORTAbits.RA5   // SDI (not connected: SK9822 does not send data back)
 
 void spi_init(void);
