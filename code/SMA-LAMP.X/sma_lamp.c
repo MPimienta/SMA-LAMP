@@ -53,7 +53,7 @@ static unsigned int counter_TMR0 = 0;
 static volatile bool flag_command_pwm = false;
 static volatile bool flag_command_LEDs = false;
 
-static unsigned char temperature = 0;   // ºC
+static unsigned char temperature = 0;   // ÂºC
 static unsigned int noise = 0;          // ADC reading
 static unsigned char max_noise_cat = NOISE_LOW;
 static unsigned int humidity = 0;       // %
@@ -66,8 +66,16 @@ static unsigned char last_LED_green = 0;
 static unsigned char last_LED_blue = 0;
 static unsigned char last_LED_bright = 0; // 0 - 31
 
+// Inspect these flags in the debugger when checking startup persistence.
+volatile bool config_restored;
+volatile bool config_saved;
+volatile bool leds_applied;
+
 void init_ports(void)
 {
+    // Keep the fan off; full PWM control is a separate, unfinished module.
+    PORTCbits.RC2 = 0;
+    TRISCbits.TRISC2 = 0;
 }
 
 void init_TMR0(void)
@@ -82,6 +90,8 @@ void init_TMR0(void)
 
 void init_system(void)
 {
+    INTCONbits.GIE = 0;
+    INTCONbits.PEIE = 0;
     init_ports();
     init_USART();
     adc_init();
@@ -89,7 +99,7 @@ void init_system(void)
     spi_init();
     pwm_init();
     init_EEPROM();
-    init_TMR0();
+    // Timer0 starts after EEPROM restoration and the first LED frame.
 }
 
 // Returns the noise category (NOISE_LOW, NOISE_MID, NOISE_HIGH)
@@ -106,7 +116,7 @@ unsigned int convert_humidity(unsigned int adc_value)
     return 0;
 }
 
-// Returns the temperature in ºC with no decimals
+// Returns the temperature in ÂºC with no decimals
 unsigned char convert_temp(unsigned int adc_value)
 {
     // TODO
@@ -138,9 +148,33 @@ void main(void)
 {
     init_system();
 
-    INTCONbits.GIE = 1;
+    config_restored = load_last_config(&last_pwm, &last_LED_red,
+                                      &last_LED_green, &last_LED_blue,
+                                      &last_LED_bright);
+    config_saved = false;
+    if (!config_restored) {
+        last_pwm = EEPROM_DEFAULT_PWM;
+        last_LED_red = EEPROM_DEFAULT_RED;
+        last_LED_green = EEPROM_DEFAULT_GREEN;
+        last_LED_blue = EEPROM_DEFAULT_BLUE;
+        last_LED_bright = EEPROM_DEFAULT_BRIGHTNESS;
+        config_saved = save_config(last_pwm, last_LED_red, last_LED_green,
+                                   last_LED_blue, last_LED_bright);
+    }
+    leds_applied = spi_set_all_leds(last_LED_red, last_LED_green,
+                                   last_LED_blue, last_LED_bright);
+    // Strings only: avoid deep numeric printf calls on the eight-level stack.
+    if (config_restored)
+        printf("LEDs: restored EEPROM configuration\r\n");
+    else if (config_saved)
+        printf("LEDs: default white, brightness 16; saved to EEPROM\r\n");
+    else
+        printf("LEDs: default white, brightness 16; EEPROM save failed\r\n");
+    if (!leds_applied)
+        printf("LEDs: invalid brightness, frame not sent\r\n");
 
-    // TODO: CargandoConfiguracion -> load_last_config(), apply it or use the initial configuration
+    init_TMR0();
+    INTCONbits.GIE = 1;
 
     while(1)
     {
