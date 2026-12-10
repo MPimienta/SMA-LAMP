@@ -1,5 +1,10 @@
 # Prueba de compilacion y SPI
 
+Este documento conserva las pruebas historicas del 05/12/2026 sobre el
+firmware de master. No se han ejecutado simulaciones en la rama
+`feat/sensor-readings-printf`. Su compilacion y alcance se describen en
+[`SENSOR_READINGS_PRINTF.md`](../SENSOR_READINGS_PRINTF.md).
+
 `spi_smoke.c` es un ejecutable de prueba independiente para PIC16F886. No debe
 anadirse a la lista de fuentes de `code/SMA-LAMP.X`, ni enlazarse con
 `sma_lamp.c`: cada ejecutable tiene su propio `main()`.

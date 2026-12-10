@@ -3,8 +3,14 @@
 
 void init_USART(void)
 {
+    // Keep the existing serial console as the backend for printf.
+    TRISCbits.TRISC6 = 1; // EUSART controls TX when SPEN/TXEN are enabled.
+    TRISCbits.TRISC7 = 1;
     TXSTAbits.BRGH = 1;
     BAUDCTLbits.BRG16 = 1;
+    BAUDCTLbits.ABDEN = 0;
+    BAUDCTLbits.WUE = 0;
+    BAUDCTLbits.SCKP = 0;
 
     // SPBRGH:SPBRG = 191 -> FOSC / (4 * (191 + 1)) = 7372800 / 768 = 9600 baud (0 % error)
     SPBRGH = 0x00;
@@ -14,6 +20,8 @@ void init_USART(void)
     TXSTAbits.TX9 = 0;      // TX 8 data bit
 
     PIE1bits.TXIE = 0;      // Disable TX interrupt
+    PIE1bits.RCIE = 0;
+    RCSTAbits.CREN = 0;     // Console output only.
 
     RCSTAbits.SPEN = 1;     // Serial port enable
 
@@ -23,7 +31,7 @@ void init_USART(void)
 
 void send_data(unsigned char data)
 {
-    while(!TXSTAbits.TRMT);
+    while(!PIR1bits.TXIF);
     TXREG = data;
 }
 
@@ -36,5 +44,8 @@ unsigned char read_data(void)
 /* It is needed for printf */
 void putch(char c)
 {
-    send_data(c);
+    // Leaf function: printf and the ISR share the PIC's eight-level stack.
+    // Waiting for TXREG space leaves Timer0 interrupts enabled.
+    while(!PIR1bits.TXIF);
+    TXREG = (unsigned char)c;
 }

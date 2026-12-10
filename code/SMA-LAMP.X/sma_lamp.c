@@ -25,64 +25,58 @@
 
 #include "system.h"
 #include <stdbool.h>
+#include <stdint.h>
 #include <stdio.h>
 
 #include "usart_manager.h"
 #include "adc_manager.h"
+#include "sensor_values.h"
 #include "i2c_control.h"
+#include "i2c_sensors.h"
 #include "spi_manager.h"
 #include "pwm_manager.h"
 #include "eeprom_manager.h"
 
-// Noise categories (Main-Control constraints)
-#define NOISE_LOW   0       // 0 <= noise <= 400
-#define NOISE_MID   1       // 401 <= noise <= 900
-#define NOISE_HIGH  2       // 900 < noise
+// 144 * 128 instruction cycles = 10 ms nominal at Fosc = 7.3728 MHz.
+// Interrupt entry/reload latency adds a small measured timing error.
+#define TMR0_PRELOAD 112u
+#define TICKS_PER_SECOND 100u
 
-// TMR0 tick = 10 ms: Fcy = 7.3728 MHz / 4 = 1.8432 MHz, prescaler 1:128 -> 144 counts * 128 = 18432 cycles = 10 ms (exact)
-#define TMR0_PRELOAD 112    // 256 - 144
+static volatile bool noise_report_pending;
+static volatile bool sensors_report_pending;
+static volatile uint8_t noise_report_category;
+static volatile bool noise_report_valid;
+static uint8_t ticks_in_second;
+static uint8_t seconds_in_period;
+static uint8_t noise_window_max;
+static bool noise_window_valid;
 
-#define TICKS_1S  100       // 100 ticks of 10 ms = 1 s
-#define TICKS_5S  500       // 500 ticks of 10 ms = 5 s
+// Inspect these in the debugger; invalid readings are printed as unavailable.
+volatile uint16_t last_adc_noise;
+volatile uint16_t last_adc_temperature;
+volatile uint16_t last_adc_humidity;
+volatile uint8_t sensor_valid_mask;
+volatile uint16_t noise_adc_errors;
+volatile uint16_t noise_windows_merged;
+#define VALID_TEMPERATURE 0x01u
+#define VALID_HUMIDITY    0x02u
+#define VALID_LIGHT       0x04u
+#define VALID_AIR         0x08u
 
-// Main-Control attributes (only used inside this module)
-static volatile bool flag_10ms = false;
-static volatile bool flag_1s = false;
-static volatile bool flag_5s = false;
-static unsigned int counter_TMR0 = 0;
-static volatile bool flag_command_pwm = false;
-static volatile bool flag_command_LEDs = false;
-
-static unsigned char temperature = 0;   // ºC
-static unsigned int noise = 0;          // ADC reading
-static unsigned char max_noise_cat = NOISE_LOW;
-static unsigned int humidity = 0;       // %
-static unsigned int luminosity = 0;     // lx
-static unsigned int co2 = 0;            // ppm
-
-static unsigned char last_pwm = 0;      // 0 - 100 %
-static unsigned char last_LED_red = 0;  // 0 - 255
-static unsigned char last_LED_green = 0;
-static unsigned char last_LED_blue = 0;
-static unsigned char last_LED_bright = 0; // 0 - 31
-
-void init_ports(void)
+static void init_TMR0(void)
 {
-}
-
-void init_TMR0(void)
-{
-    OPTION_REGbits.T0CS = 0;        // Timer mode (FOSC/4)
-    OPTION_REGbits.PSA = 0;         // Prescaler assigned to TMR0
-    OPTION_REGbits.PS = 0b110;      // Prescaler 1:128
+    OPTION_REGbits.T0CS = 0;
+    OPTION_REGbits.PSA = 0;
+    OPTION_REGbits.PS = 0b110;
     TMR0 = TMR0_PRELOAD;
     INTCONbits.T0IF = 0;
     INTCONbits.T0IE = 1;
 }
 
-void init_system(void)
+static void init_system(void)
 {
-    init_ports();
+    INTCONbits.GIE = 0;
+    INTCONbits.PEIE = 0;
     init_USART();
     adc_init();
     i2c_init();
@@ -90,74 +84,177 @@ void init_system(void)
     pwm_init();
     init_EEPROM();
     init_TMR0();
-}
-
-// Returns the noise category (NOISE_LOW, NOISE_MID, NOISE_HIGH)
-unsigned char convert_noise(unsigned int adc_value)
-{
-    // TODO
-    return NOISE_LOW;
-}
-
-// Returns the relative humidity in %
-unsigned int convert_humidity(unsigned int adc_value)
-{
-    // TODO
-    return 0;
-}
-
-// Returns the temperature in ºC with no decimals
-unsigned char convert_temp(unsigned int adc_value)
-{
-    // TODO
-    return 0;
+    INTCONbits.GIE = 1;
+    // Timer0 continues sampling noise during the light sensor's integration wait.
+    sensors_i2c_init();
 }
 
 void __interrupt() INT_TMR0(void)
 {
+    uint16_t raw;
+    uint8_t category;
+    if (!INTCONbits.T0IE || !INTCONbits.T0IF)
+        return;
+
     TMR0 = TMR0_PRELOAD;
-
-    flag_10ms = true;
-    counter_TMR0++;
-
-    if (counter_TMR0 % TICKS_1S == 0)
-    {
-        flag_1s = true;
-    }
-
-    if (counter_TMR0 >= TICKS_5S)
-    {
-        flag_5s = true;
-        counter_TMR0 = 0;
-    }
-
     INTCONbits.T0IF = 0;
+
+    // Sampling here prevents USART traffic and I2C clock stretching from
+    // silently losing 10 ms samples. The main ADC reads protect the shared ADC.
+    ADC_READ_NOISE_ISR(raw);
+    last_adc_noise = raw;
+    if (raw != ADC_READ_ERROR) {
+        category = (raw <= 400u) ? 0u : ((raw <= 900u) ? 1u : 2u);
+        if (category > noise_window_max)
+            noise_window_max = category;
+        noise_window_valid = true;
+    } else {
+        noise_adc_errors++;
+    }
+
+    if (++ticks_in_second >= TICKS_PER_SECOND) {
+        ticks_in_second = 0;
+        if (noise_report_pending) {
+            // Should not occur with bounded I2C waits; retain the highest
+            // category and expose an overrun instead of silently losing it.
+            noise_windows_merged++;
+            if (noise_window_max > noise_report_category)
+                noise_report_category = noise_window_max;
+            noise_report_valid = noise_report_valid || noise_window_valid;
+        } else {
+            noise_report_category = noise_window_max;
+            noise_report_valid = noise_window_valid;
+        }
+        noise_report_pending = true;
+        noise_window_max = 0;
+        noise_window_valid = false;
+        if (++seconds_in_period >= 5u) {
+            seconds_in_period = 0;
+            sensors_report_pending = true;
+        }
+    }
+}
+
+/* Format integers before printf. The full numeric formatter in XC8's C99
+ * library exceeds this PIC's eight-level stack when interrupts are enabled.
+ * Passing only %s keeps the standard printf implementation and fits the stack.
+ * Buffers passed here must provide at least 8 bytes (including the terminator).
+ */
+static void format_unsigned(uint16_t value, char *text)
+{
+    char reversed[5];
+    uint8_t count = 0;
+    uint8_t pos = 0;
+    do {
+        reversed[count++] = (char)('0' + value % 10u);
+        value /= 10u;
+    } while (value != 0u);
+    while (count != 0u)
+        text[pos++] = reversed[--count];
+    text[pos] = '\0';
+}
+
+static void format_temperature(uint16_t centi_c, char *text)
+{
+    uint8_t pos = 0;
+    uint8_t fraction = (uint8_t)(centi_c % 100u);
+    format_unsigned(centi_c / 100u, text);
+    while (text[pos] != '\0')
+        ++pos;
+    text[pos++] = '.';
+    text[pos++] = (char)('0' + fraction / 10u);
+    text[pos++] = (char)('0' + fraction % 10u);
+    text[pos] = '\0';
+}
+
+static void report_sensors(void)
+{
+    uint16_t temp_centi;
+    uint16_t value;
+    char value_text[8];
+    sensor_valid_mask = 0;
+
+    last_adc_temperature = adc_read_temperature();
+    temp_centi = sensor_temperature_centi_c(last_adc_temperature);
+    if (temp_centi != SENSOR_VALUE_INVALID) {
+        format_temperature(temp_centi, value_text);
+        printf("temperature: %s C\r\n", value_text);
+        sensor_valid_mask |= VALID_TEMPERATURE;
+    } else {
+        printf("temperature: unavailable\r\n");
+    }
+
+    last_adc_humidity = adc_read_humidity();
+    value = SENSOR_VALUE_INVALID;
+    if (temp_centi != SENSOR_VALUE_INVALID)
+        value = sensor_humidity_percent(last_adc_humidity, temp_centi);
+    if (value != SENSOR_VALUE_INVALID) {
+        format_unsigned(value, value_text);
+        printf("humidity: %s %%RH\r\n", value_text);
+        sensor_valid_mask |= VALID_HUMIDITY;
+    } else {
+        printf("humidity: unavailable\r\n");
+    }
+
+    if (sensor_light_read(&value)) {
+        format_unsigned(value, value_text);
+        if (light_status == SENSOR_CLIPPED)
+            printf("luminosity: %s lx (clipped)\r\n", value_text);
+        else
+            printf("luminosity: %s lx\r\n", value_text);
+        sensor_valid_mask |= VALID_LIGHT;
+    } else {
+        format_unsigned(light_status, value_text);
+        printf("luminosity: unavailable (status=%s)\r\n", value_text);
+    }
+
+    if (sensor_air_read(&value)) {
+        format_unsigned(value, value_text);
+        printf("co2_eq: %s ppm\r\n", value_text);
+        sensor_valid_mask |= VALID_AIR;
+    } else if (air_status == SENSOR_NOT_READY && iaq_status == 0x10u) {
+        printf("co2_eq: warming up\r\n");
+    } else if (air_status == SENSOR_NOT_READY && iaq_status == 0x01u) {
+        printf("co2_eq: busy\r\n");
+    } else {
+        format_unsigned(air_status, value_text);
+        printf("co2_eq: unavailable (status=%s)\r\n", value_text);
+    }
 }
 
 void main(void)
 {
+    bool report_noise;
+    bool noise_valid;
+    bool report_slow;
+    uint8_t noise_category;
+    char noise_text[8];
+
     init_system();
+    report_sensors(); // Report available readings at startup, then every 5 s.
+    while (1) {
+        // Atomically consume ISR-produced flags; never clear a newly arrived
+        // timer event after a potentially slow I2C/UART operation.
+        INTCONbits.GIE = 0;
+        report_noise = noise_report_pending;
+        noise_valid = noise_report_valid;
+        noise_category = noise_report_category;
+        report_slow = sensors_report_pending;
+        noise_report_pending = false;
+        sensors_report_pending = false;
+        INTCONbits.GIE = 1;
 
-    INTCONbits.GIE = 1;
-
-    // TODO: CargandoConfiguracion -> load_last_config(), apply it or use the initial configuration
-
-    while(1)
-    {
-        // TODO: Comandos -> flag_command_pwm / flag_command_LEDs
-
-        // TODO: MedirRuido -> on flag_10ms
-
-        if (flag_1s == true)
-        {
-            printf("Hola_1s\r\n");
-            flag_1s = false;
+        if (report_noise) {
+            if (noise_valid) {
+                format_unsigned(noise_category, noise_text);
+                printf("noise: %s (category, max 1 s)\r\n", noise_text);
+            } else
+                printf("noise: unavailable\r\n");
         }
+        if (report_slow)
+            report_sensors();
 
-        if(flag_5s == true)
-        {
-            printf("HOLA_5S\r\n");
-            flag_5s = false;
-        }
+        // This branch prints readings for the serial monitor only.
+        // Actuator control and EEPROM remain outside this acquisition task.
     }
 }

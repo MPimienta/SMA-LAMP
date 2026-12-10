@@ -5,9 +5,11 @@
                    displayName="Header Files"
                    projectFiles="true">
       <itemPath>adc_manager.h</itemPath>
+      <itemPath>sensor_values.h</itemPath>
       <itemPath>usart_manager.h</itemPath>
       <itemPath>system.h</itemPath>
       <itemPath>i2c_control.h</itemPath>
+      <itemPath>i2c_sensors.h</itemPath>
       <itemPath>spi_manager.h</itemPath>
       <itemPath>pwm_manager.h</itemPath>
       <itemPath>eeprom_manager.h</itemPath>
@@ -27,7 +29,9 @@
       <itemPath>sma_lamp.c</itemPath>
       <itemPath>usart_manager.c</itemPath>
       <itemPath>adc_manager.c</itemPath>
+      <itemPath>sensor_values.c</itemPath>
       <itemPath>i2c_control.c</itemPath>
+      <itemPath>i2c_sensors.c</itemPath>
       <itemPath>spi_manager.c</itemPath>
       <itemPath>pwm_manager.c</itemPath>
       <itemPath>eeprom_manager.c</itemPath>
