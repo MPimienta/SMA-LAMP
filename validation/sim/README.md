@@ -1,5 +1,58 @@
 # Prueba de compilacion y SPI
 
+La seccion de resultados del 05/12/2026 y `production.stc` /
+`verify_gpsim.py` corresponden al firmware anterior con mensajes de texto.
+Para el firmware actual de sensores y tramas binarias, utilizar
+[`SENSOR_TELEMETRY.md`](../SENSOR_TELEMETRY.md) y las instrucciones siguientes.
+
+## Sensores y USART (10/12/2026)
+
+Desde la raiz del repositorio, con un directorio de salida fuera del arbol
+de fuentes y XC8 instalado:
+
+```powershell
+./validation/sim/build_sensor_tests.ps1 -OutputDirectory C:/Temp/SMA-LAMP-tests -Compiler 'C:/Program Files/Microchip/xc8/v2.50/bin/xc8-cc.exe'
+```
+
+El script compila tres ejecutables independientes y comprueba la profundidad
+de pila calculada por XC8. El proyecto MPLAB X conserva XC8 v4.00; la
+verificacion local usa v2.50. No se deben agregar los `main()` de pruebas
+al proyecto de produccion.
+
+En el directorio de salida, ejecutar gpsim en modo consola:
+
+```text
+gpsim -i -c sensors.stc > sensors.log 2>&1
+gpsim -i -c sensors_integration.stc > sensors_integration.log 2>&1
+python <repositorio>/validation/verify_sensor_telemetry.py . --unit-log sensors.log --output sensor_results.json
+```
+
+`sensors_smoke.c` sustituye el bus y la salida serie por mocks. Comprueba los
+valores analogicos, las tramas binarias, las transacciones VEML/iAQ y los
+errores. RAM 0x70 debe valer 1 y RAM 0x71 debe valer 0 (primer fallo, si existe).
+La prueba de produccion utiliza el firmware completo y mantiene Timer0 activo
+durante los fallos del bus. Consultar el comprobador
+`../verify_sensor_telemetry.py` para verificar las trazas de esa ejecucion.
+
+Resultado verificado el 10/12/2026, registrado en `sensor_results.json`:
+
+- Produccion: 6034 palabras de programa (73,7 %), 151 bytes de RAM (41,0 %),
+  profundidad maxima de pila calculada por XC8 de 6 niveles sobre 8.
+- Mocks de sensores: PASS tras 10.000.000 ciclos; RAM 0x70=1, 0x71=0.
+- Produccion durante 6 s, con AN0=3,0 V, AN1=0,25 V, AN2=2,35 V y SDA/SCL
+  bloqueadas a cero: 599 muestras de ruido, dos de temperatura y dos de
+  humedad. Nueve tramas: cinco de ruido (categoria 1), dos de 25 grados y
+  dos de 50 %RH. Ninguna trama de luz/CO2 invalida.
+- 600 recargas Timer0 incluyendo inicializacion; intervalos de 18457..18485
+  ciclos (aproximadamente 10,014..10,029 ms). El bus bloqueado no detiene
+  el muestreo. Son tiempos de simulacion, no medidas del prototipo.
+- Regresion SPI: PASS, 64 flancos y `00 FF 80 01 AA 55 3C A5`.
+
+gpsim no implementa breakpoints de pila para este modelo. La comprobacion
+de sus ocho niveles procede del analisis enlazado de XC8, no de una
+pretendida deteccion dinamica del simulador. Los datos I2C validos se prueban
+con mocks; quedan pendientes los sensores fisicos y el receptor SMA-COMP.
+
 `spi_smoke.c` es un ejecutable de prueba independiente para PIC16F886. No debe
 anadirse a la lista de fuentes de `code/SMA-LAMP.X`, ni enlazarse con
 `sma_lamp.c`: cada ejecutable tiene su propio `main()`.
@@ -13,7 +66,7 @@ con su ruta completa. El proyecto compartido mantiene su seleccion XC8 v4.00.
 Firmware de produccion:
 
 ```text
-xc8-cc -mcpu=16F886 -std=c99 -O0 -gdwarf-3 -o <salida>/SMA-LAMP.elf sma_lamp.c usart_manager.c adc_manager.c i2c_control.c spi_manager.c pwm_manager.c eeprom_manager.c
+xc8-cc -mcpu=16F886 -std=c99 -O0 -gdwarf-3 -o <salida>/SMA-LAMP.elf sma_lamp.c usart_manager.c adc_manager.c i2c_control.c i2c_sensors.c sensor_values.c sma_protocol.c spi_manager.c pwm_manager.c eeprom_manager.c
 ```
 
 Prueba independiente:

@@ -3,8 +3,14 @@
 
 void init_USART(void)
 {
+    // The EUSART takes control of TX when SPEN/TXEN are set (PIC16F886).
+    TRISCbits.TRISC6 = 1;
+    TRISCbits.TRISC7 = 1;
     TXSTAbits.BRGH = 1;
     BAUDCTLbits.BRG16 = 1;
+    BAUDCTLbits.ABDEN = 0;
+    BAUDCTLbits.WUE = 0;
+    BAUDCTLbits.SCKP = 0;
 
     // SPBRGH:SPBRG = 191 -> FOSC / (4 * (191 + 1)) = 7372800 / 768 = 9600 baud (0 % error)
     SPBRGH = 0x00;
@@ -14,6 +20,8 @@ void init_USART(void)
     TXSTAbits.TX9 = 0;      // TX 8 data bit
 
     PIE1bits.TXIE = 0;      // Disable TX interrupt
+    PIE1bits.RCIE = 0;
+    RCSTAbits.CREN = 0;    // Receiving actuator commands is a separate task
 
     RCSTAbits.SPEN = 1;     // Serial port enable
 
@@ -23,7 +31,8 @@ void init_USART(void)
 
 void send_data(unsigned char data)
 {
-    while(!TXSTAbits.TRMT);
+    // Wait for TXREG space, leaving Timer0 interrupts enabled while sending.
+    while(!PIR1bits.TXIF);
     TXREG = data;
 }
 

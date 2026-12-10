@@ -1,0 +1,7 @@
+load pic16f886 sensors_smoke.hex
+frequency 7372800
+break c 10000000
+run
+pc
+dump r
+quit

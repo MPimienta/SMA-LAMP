@@ -1,25 +1,29 @@
 #ifndef I2C_CONTROL_H
 #define I2C_CONTROL_H
 
-// Based on i2c-v2.h (norberto)
+#include <stdbool.h>
+#include <stdint.h>
 
-#define i2c_ack  1
-#define i2c_nack 0
+#define i2c_ack  1u
+#define i2c_nack 0u
+
+#define I2C_ERROR_NONE       0u
+#define I2C_ERROR_NACK       1u
+#define I2C_ERROR_TIMEOUT    2u
+#define I2C_ERROR_COLLISION  3u
+#define I2C_ERROR_OVERFLOW   4u
+#define I2C_ERROR_ARGUMENT   5u
 
 void i2c_init(void);
 
-void i2c_start(void);
+/* A new START clears the previous diagnostic. STOP preserves it on success. */
+uint8_t i2c_get_error(void);
+bool i2c_start(void);
+bool i2c_stop(void);
+bool i2c_rstart(void);
+bool i2c_write(uint8_t data);
 
-void i2c_stop(void);
-
-void i2c_rstart(void);
-
-// Returns 1 if the byte is acknowledged by the slave
-unsigned char i2c_write(unsigned char I2C_data);
-
-// master_ack = i2c_ack => acknowledge. master_ack = i2c_nack => not acknowledge
-// Master must start (or restart) comunications first and send
-// address with the lower bit set.
-unsigned char i2c_read(char master_ack);
+/* ACK intermediate bytes; NACK the last byte. Output is unchanged on failure. */
+bool i2c_read(uint8_t master_ack, uint8_t *data);
 
 #endif // I2C_CONTROL_H

@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=sma_lamp.c usart_manager.c adc_manager.c i2c_control.c spi_manager.c pwm_manager.c eeprom_manager.c
+SOURCEFILES_QUOTED_IF_SPACED=sma_lamp.c usart_manager.c adc_manager.c i2c_control.c spi_manager.c pwm_manager.c eeprom_manager.c sensor_values.c i2c_sensors.c sma_protocol.c
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/sma_lamp.p1 ${OBJECTDIR}/usart_manager.p1 ${OBJECTDIR}/adc_manager.p1 ${OBJECTDIR}/i2c_control.p1 ${OBJECTDIR}/spi_manager.p1 ${OBJECTDIR}/pwm_manager.p1 ${OBJECTDIR}/eeprom_manager.p1
-POSSIBLE_DEPFILES=${OBJECTDIR}/sma_lamp.p1.d ${OBJECTDIR}/usart_manager.p1.d ${OBJECTDIR}/adc_manager.p1.d ${OBJECTDIR}/i2c_control.p1.d ${OBJECTDIR}/spi_manager.p1.d ${OBJECTDIR}/pwm_manager.p1.d ${OBJECTDIR}/eeprom_manager.p1.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/sma_lamp.p1 ${OBJECTDIR}/usart_manager.p1 ${OBJECTDIR}/adc_manager.p1 ${OBJECTDIR}/i2c_control.p1 ${OBJECTDIR}/spi_manager.p1 ${OBJECTDIR}/pwm_manager.p1 ${OBJECTDIR}/eeprom_manager.p1 ${OBJECTDIR}/sensor_values.p1 ${OBJECTDIR}/i2c_sensors.p1 ${OBJECTDIR}/sma_protocol.p1
+POSSIBLE_DEPFILES=${OBJECTDIR}/sma_lamp.p1.d ${OBJECTDIR}/usart_manager.p1.d ${OBJECTDIR}/adc_manager.p1.d ${OBJECTDIR}/i2c_control.p1.d ${OBJECTDIR}/spi_manager.p1.d ${OBJECTDIR}/pwm_manager.p1.d ${OBJECTDIR}/eeprom_manager.p1.d ${OBJECTDIR}/sensor_values.p1.d ${OBJECTDIR}/i2c_sensors.p1.d ${OBJECTDIR}/sma_protocol.p1.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/sma_lamp.p1 ${OBJECTDIR}/usart_manager.p1 ${OBJECTDIR}/adc_manager.p1 ${OBJECTDIR}/i2c_control.p1 ${OBJECTDIR}/spi_manager.p1 ${OBJECTDIR}/pwm_manager.p1 ${OBJECTDIR}/eeprom_manager.p1
+OBJECTFILES=${OBJECTDIR}/sma_lamp.p1 ${OBJECTDIR}/usart_manager.p1 ${OBJECTDIR}/adc_manager.p1 ${OBJECTDIR}/i2c_control.p1 ${OBJECTDIR}/spi_manager.p1 ${OBJECTDIR}/pwm_manager.p1 ${OBJECTDIR}/eeprom_manager.p1 ${OBJECTDIR}/sensor_values.p1 ${OBJECTDIR}/i2c_sensors.p1 ${OBJECTDIR}/sma_protocol.p1
 
 # Source Files
-SOURCEFILES=sma_lamp.c usart_manager.c adc_manager.c i2c_control.c spi_manager.c pwm_manager.c eeprom_manager.c
+SOURCEFILES=sma_lamp.c usart_manager.c adc_manager.c i2c_control.c spi_manager.c pwm_manager.c eeprom_manager.c sensor_values.c i2c_sensors.c sma_protocol.c
 
 
 
@@ -144,6 +144,34 @@ ${OBJECTDIR}/eeprom_manager.p1: eeprom_manager.c  nbproject/Makefile-${CND_CONF}
 	@-${MV} ${OBJECTDIR}/eeprom_manager.d ${OBJECTDIR}/eeprom_manager.p1.d 
 	@${FIXDEPS} ${OBJECTDIR}/eeprom_manager.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
 	
+
+${OBJECTDIR}/sensor_values.p1: sensor_values.c  nbproject/Makefile-${CND_CONF}.mk
+	@${MKDIR} "${OBJECTDIR}"
+	@${RM} ${OBJECTDIR}/sensor_values.p1.d
+	@${RM} ${OBJECTDIR}/sensor_values.p1
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1  -mdebugger=none   -mdfp="${DFP_DIR}/xc8"  -fno-short-double -fno-short-float -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/sensor_values.p1 sensor_values.c
+	@-${MV} ${OBJECTDIR}/sensor_values.d ${OBJECTDIR}/sensor_values.p1.d
+	@${FIXDEPS} ${OBJECTDIR}/sensor_values.p1.d $(SILENT) -rsi ${MP_CC_DIR}../
+
+
+${OBJECTDIR}/i2c_sensors.p1: i2c_sensors.c  nbproject/Makefile-${CND_CONF}.mk
+	@${MKDIR} "${OBJECTDIR}"
+	@${RM} ${OBJECTDIR}/i2c_sensors.p1.d
+	@${RM} ${OBJECTDIR}/i2c_sensors.p1
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1  -mdebugger=none   -mdfp="${DFP_DIR}/xc8"  -fno-short-double -fno-short-float -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/i2c_sensors.p1 i2c_sensors.c
+	@-${MV} ${OBJECTDIR}/i2c_sensors.d ${OBJECTDIR}/i2c_sensors.p1.d
+	@${FIXDEPS} ${OBJECTDIR}/i2c_sensors.p1.d $(SILENT) -rsi ${MP_CC_DIR}../
+
+
+${OBJECTDIR}/sma_protocol.p1: sma_protocol.c  nbproject/Makefile-${CND_CONF}.mk
+	@${MKDIR} "${OBJECTDIR}"
+	@${RM} ${OBJECTDIR}/sma_protocol.p1.d
+	@${RM} ${OBJECTDIR}/sma_protocol.p1
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1  -mdebugger=none   -mdfp="${DFP_DIR}/xc8"  -fno-short-double -fno-short-float -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/sma_protocol.p1 sma_protocol.c
+	@-${MV} ${OBJECTDIR}/sma_protocol.d ${OBJECTDIR}/sma_protocol.p1.d
+	@${FIXDEPS} ${OBJECTDIR}/sma_protocol.p1.d $(SILENT) -rsi ${MP_CC_DIR}../
+
+
 else
 ${OBJECTDIR}/sma_lamp.p1: sma_lamp.c  nbproject/Makefile-${CND_CONF}.mk 
 	@${MKDIR} "${OBJECTDIR}" 
@@ -201,6 +229,34 @@ ${OBJECTDIR}/eeprom_manager.p1: eeprom_manager.c  nbproject/Makefile-${CND_CONF}
 	@-${MV} ${OBJECTDIR}/eeprom_manager.d ${OBJECTDIR}/eeprom_manager.p1.d 
 	@${FIXDEPS} ${OBJECTDIR}/eeprom_manager.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
 	
+
+${OBJECTDIR}/sensor_values.p1: sensor_values.c  nbproject/Makefile-${CND_CONF}.mk
+	@${MKDIR} "${OBJECTDIR}"
+	@${RM} ${OBJECTDIR}/sensor_values.p1.d
+	@${RM} ${OBJECTDIR}/sensor_values.p1
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -fno-short-double -fno-short-float -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/sensor_values.p1 sensor_values.c
+	@-${MV} ${OBJECTDIR}/sensor_values.d ${OBJECTDIR}/sensor_values.p1.d
+	@${FIXDEPS} ${OBJECTDIR}/sensor_values.p1.d $(SILENT) -rsi ${MP_CC_DIR}../
+
+
+${OBJECTDIR}/i2c_sensors.p1: i2c_sensors.c  nbproject/Makefile-${CND_CONF}.mk
+	@${MKDIR} "${OBJECTDIR}"
+	@${RM} ${OBJECTDIR}/i2c_sensors.p1.d
+	@${RM} ${OBJECTDIR}/i2c_sensors.p1
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -fno-short-double -fno-short-float -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/i2c_sensors.p1 i2c_sensors.c
+	@-${MV} ${OBJECTDIR}/i2c_sensors.d ${OBJECTDIR}/i2c_sensors.p1.d
+	@${FIXDEPS} ${OBJECTDIR}/i2c_sensors.p1.d $(SILENT) -rsi ${MP_CC_DIR}../
+
+
+${OBJECTDIR}/sma_protocol.p1: sma_protocol.c  nbproject/Makefile-${CND_CONF}.mk
+	@${MKDIR} "${OBJECTDIR}"
+	@${RM} ${OBJECTDIR}/sma_protocol.p1.d
+	@${RM} ${OBJECTDIR}/sma_protocol.p1
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -fno-short-double -fno-short-float -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/sma_protocol.p1 sma_protocol.c
+	@-${MV} ${OBJECTDIR}/sma_protocol.d ${OBJECTDIR}/sma_protocol.p1.d
+	@${FIXDEPS} ${OBJECTDIR}/sma_protocol.p1.d $(SILENT) -rsi ${MP_CC_DIR}../
+
+
 endif
 
 # ------------------------------------------------------------------------------------

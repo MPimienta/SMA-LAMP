@@ -1,0 +1,77 @@
+# Run the production HEX with ideal analog voltages and a stuck-low I2C bus.
+# Copy this script beside SMA-LAMP.hex before running gpsim -i -c <script>.
+load pic16f886 SMA-LAMP.hex
+frequency 7372800
+
+stimulus asynchronous_stimulus
+initial_state 3.0
+start_cycle 1
+period 0
+analog
+{
+ 1, 3.0
+}
+name noise_voltage
+end
+stimulus asynchronous_stimulus
+initial_state 0.25
+start_cycle 1
+period 0
+analog
+{
+ 1, 0.25
+}
+name temperature_voltage
+end
+stimulus asynchronous_stimulus
+initial_state 2.35
+start_cycle 1
+period 0
+analog
+{
+ 1, 2.35
+}
+name humidity_voltage
+end
+stimulus asynchronous_stimulus
+initial_state 0.0
+start_cycle 1
+period 0
+analog
+{
+ 1, 0.0
+}
+name i2c_fault_low
+end
+node noise_node temperature_node humidity_node scl_node sda_node
+attach noise_node noise_voltage porta0
+attach temperature_node temperature_voltage porta1
+attach humidity_node humidity_voltage porta2
+attach scl_node i2c_fault_low portc3
+attach sda_node i2c_fault_low portc4
+
+log on sensors_integration_trace.log
+log w txreg
+log w tmr0
+log w adcon0
+log r adresh
+log r adresl
+# This gpsim device model does not implement stack breakpoints. The XC8
+# linked call-depth check is therefore required separately for this PIC.
+break c 11059200
+run
+log off
+pc
+trisc
+portc
+spbrg
+spbrgh
+baudctl
+sspadd
+txsta
+rcsta
+adcon0
+adcon1
+tmr0
+intcon
+quit

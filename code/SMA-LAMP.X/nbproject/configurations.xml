@@ -7,6 +7,9 @@
       <itemPath>adc_manager.h</itemPath>
       <itemPath>usart_manager.h</itemPath>
       <itemPath>system.h</itemPath>
+      <itemPath>sensor_values.h</itemPath>
+      <itemPath>i2c_sensors.h</itemPath>
+      <itemPath>sma_protocol.h</itemPath>
       <itemPath>i2c_control.h</itemPath>
       <itemPath>spi_manager.h</itemPath>
       <itemPath>pwm_manager.h</itemPath>
@@ -25,6 +28,9 @@
                    displayName="Source Files"
                    projectFiles="true">
       <itemPath>sma_lamp.c</itemPath>
+      <itemPath>sensor_values.c</itemPath>
+      <itemPath>i2c_sensors.c</itemPath>
+      <itemPath>sma_protocol.c</itemPath>
       <itemPath>usart_manager.c</itemPath>
       <itemPath>adc_manager.c</itemPath>
       <itemPath>i2c_control.c</itemPath>

@@ -1,0 +1,160 @@
+{
+  "status": "PASS",
+  "simulator": "gpsim 0.32.1",
+  "device": "PIC16F886",
+  "oscillator_hz": 7372800,
+  "cycles": 11059200,
+  "seconds": 6.0,
+  "production_hex_sha256": "840be8b7e12b851d28fd41c05363d2df2864326f1d113443203e0da7a90f269b",
+  "scenario": "Ideal analog inputs; I2C SCL and SDA held at 0 V; no sensor models",
+  "analog_stimuli_volts": {
+    "AN0_noise": 3.0,
+    "AN1_LM35": 0.25,
+    "AN2_HIH4000": 2.35
+  },
+  "observed_adc_raw": {
+    "0": 614,
+    "1": 51,
+    "2": 481
+  },
+  "adc_result_counts": {
+    "0": 599,
+    "1": 2,
+    "2": 2
+  },
+  "timer0_reload_period": {
+    "count": 600,
+    "min_cycles": 18457,
+    "max_cycles": 18485,
+    "min_ms": 10.013563368055555,
+    "max_ms": 10.028754340277777
+  },
+  "noise_adc_start_period": {
+    "count": 599,
+    "min_cycles": 18457,
+    "max_cycles": 18485,
+    "min_ms": 10.013563368055555,
+    "max_ms": 10.028754340277777
+  },
+  "uart_txreg_byte_count": 56,
+  "uart_length_convention": "total frame",
+  "uart_frames": [
+    {
+      "command": 6,
+      "sensor": "temperature",
+      "value": 25,
+      "start_cycle": 112425,
+      "start_seconds": 0.060994466145833336,
+      "hex": "AA 06 06 19 00 00"
+    },
+    {
+      "command": 3,
+      "sensor": "humidity",
+      "value": 50,
+      "start_cycle": 126678,
+      "start_seconds": 0.06872721354166667,
+      "hex": "AA 07 03 00 32 00 00"
+    },
+    {
+      "command": 0,
+      "sensor": "noise",
+      "value": 1,
+      "start_cycle": 1846744,
+      "start_seconds": 1.0019227430555555,
+      "hex": "AA 06 00 01 00 00"
+    },
+    {
+      "command": 0,
+      "sensor": "noise",
+      "value": 1,
+      "start_cycle": 3692958,
+      "start_seconds": 2.0035579427083334,
+      "hex": "AA 06 00 01 00 00"
+    },
+    {
+      "command": 0,
+      "sensor": "noise",
+      "value": 1,
+      "start_cycle": 5539180,
+      "start_seconds": 3.0051974826388888,
+      "hex": "AA 06 00 01 00 00"
+    },
+    {
+      "command": 0,
+      "sensor": "noise",
+      "value": 1,
+      "start_cycle": 7385400,
+      "start_seconds": 4.0068359375,
+      "hex": "AA 06 00 01 00 00"
+    },
+    {
+      "command": 0,
+      "sensor": "noise",
+      "value": 1,
+      "start_cycle": 9231626,
+      "start_seconds": 5.008477647569444,
+      "hex": "AA 06 00 01 00 00"
+    },
+    {
+      "command": 6,
+      "sensor": "temperature",
+      "value": 25,
+      "start_cycle": 9241643,
+      "start_seconds": 5.013912217881945,
+      "hex": "AA 06 06 19 00 00"
+    },
+    {
+      "command": 3,
+      "sensor": "humidity",
+      "value": 50,
+      "start_cycle": 9257430,
+      "start_seconds": 5.022477213541666,
+      "hex": "AA 07 03 00 32 00 00"
+    }
+  ],
+  "limitations": [
+    "Register-level CPU simulation with ideal voltage sources, not physical measurements.",
+    "UART verification observes TXREG writes, not an external waveform or SMA-COMP parser.",
+    "The I2C scenario validates a bounded stuck-low timeout, not ACK/clock-stretching bus models.",
+    "Valid VEML7700/iAQ-Core results are covered by the separate mocked sensor unit harness.",
+    "The gpsim PIC16F886 model has no stack breakpoints; check the linked XC8 call depth separately.",
+    "Timer0 and ADC sampling include a small interrupt/reload latency beyond nominal 10 ms."
+  ],
+  "mocked_sensor_unit_harness": {
+    "status": "PASS",
+    "cycles": 10000000,
+    "result_ram_0x70": 1,
+    "failed_check_ram_0x71": 0,
+    "scope": "Analog conversions, mocked I2C transactions and binary USART encoding"
+  },
+  "verification_date": "2026-12-10",
+  "compiler": {
+    "name": "Microchip XC8",
+    "version": "2.50",
+    "standard": "c99",
+    "optimization": "O0",
+    "production_program_words": 6034,
+    "program_capacity_words": 8192,
+    "production_ram_bytes": 151,
+    "ram_capacity_bytes": 368,
+    "linked_maximum_stack_levels": 6,
+    "hardware_stack_capacity": 8
+  },
+  "mock_hex_sha256": "fec9de1e1135746097afff0fbcc452b5e8d30f4a3ee49ecea2e041f184045c06",
+  "spi_regression": {
+    "status": "PASS",
+    "cycles": 20000,
+    "rising_edges": 64,
+    "bytes_hex": [
+      "00",
+      "FF",
+      "80",
+      "01",
+      "AA",
+      "55",
+      "3C",
+      "A5"
+    ],
+    "hex_sha256": "b61421ff52a77586964e0c8c974e7c38b2a63e80a0ae7a368c5f7d6a8d7a99f5"
+  }
+}
