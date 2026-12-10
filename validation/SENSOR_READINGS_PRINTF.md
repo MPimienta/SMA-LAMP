@@ -76,8 +76,10 @@ pueden pertenecer a la ultima lectura correcta: comprobar siempre el estado.
 ## Validacion de esta rama
 
 Compilacion y enlace correctos con XC8 v2.50, C99 y -O0 el 10/12/2026:
-6953 palabras de programa (84,9 %), 203 bytes de RAM (55,2 %) y profundidad
-maxima calculada de 7 niveles, incluida la interrupcion, de los 8 del PIC.
+7918 palabras de programa (96,7 %), 212 bytes de RAM (57,6 %) y profundidad
+maxima calculada de 8 niveles, incluida la interrupcion, de los 8 del PIC.
+Estas cifras corresponden a la revision con diagnostico I2C. La pila esta
+en su limite: cualquier nueva llamada anidada necesita volver a comprobarse.
 No aparece el aviso de desbordamiento de pila. Quedan avisos de funciones
 no utilizadas de interfaces y modulos pendientes. El proyecto MPLAB X
 conserva su seleccion de XC8 v4.00; la compilacion comprobada es la v2.50.
@@ -111,3 +113,51 @@ ocupacion temporal del iAQ aparecen como `warming up` y `busy`.
 No se han ejecutado simulaciones en esta rama, por indicacion del equipo. Las pruebas o registros
 de otras ramas no acreditan esta version. Queda pendiente comprobar sobre
 el prototipo la salida del terminal, las alimentaciones y cada sensor real.
+
+## Diagnostico de unavailable (status=1)
+
+El estado 1 de un sensor es un error de transaccion I2C. No es el estado
+interno del iAQ-Core ni indica falta de luz. La revision de direcciones,
+registros y secuencias no ha identificado una causa confirmada del fallo
+observado en el prototipo. Esta revision agrega diagnostico; no acredita
+que el problema de comunicacion haya quedado resuelto.
+
+Tras el mensaje de cada sensor se imprime el primer fallo de su transaccion.
+Se captura antes de reiniciar MSSP y se conserva aunque el STOP posterior
+tambien falle. El siguiente START inicia un diagnostico nuevo. Ejemplo
+ilustrativo, no medido en vuestra placa:
+
+```text
+luminosity: unavailable (status=1)
+  I2C error=TIMEOUT op=START phase=LINES tx=0x00 SCL=0 SDA=1 SSPSTAT=0x80 SSPCON2=0x00
+```
+
+| Mensaje | Interpretacion |
+| --- | --- |
+| TIMEOUT, START, LINES | El PIC no ha observado ambas entradas en alto antes del START. Puede haber una linea retenida, falta de pull-up o niveles incompatibles. |
+| NACK, WRITE, ACK, tx=0x20 | El VEML7700 no ha confirmado su direccion de escritura. |
+| NACK, WRITE, ACK, tx=0x21 | El VEML7700 no ha confirmado su direccion de lectura. |
+| NACK, WRITE, ACK, tx=0xB5 | El iAQ-Core no ha confirmado su direccion de lectura. |
+| NACK con otro tx | No se ha confirmado un byte de registro o de datos. |
+| TIMEOUT, EVENT | No ha terminado una operacion MSSP dentro de la espera acotada; revisar tambien op y los registros. |
+| TIMEOUT, IDLE | MSSP seguia ocupado antes de comenzar la operacion indicada. |
+| COLLISION / OVERFLOW | MSSP ha indicado una colision o un desbordamiento de recepcion. |
+
+`tx` conserva el byte de la escritura actual o mas reciente; si el fallo
+ocurre en IDLE, ese byte puede no haber llegado a transmitirse. En START
+vale 0x00 y no representa una direccion. `SSPSTAT` y `SSPCON2` son capturas
+anteriores al reinicio de MSSP.
+
+SCL y SDA son lecturas digitales de RC3 y RC4, no medidas de tension. Solo
+START/LINES permite interpretarlas como comprobacion de bus libre; en una
+transaccion activa es normal que una linea este baja en algunos instantes.
+La captura ayuda a localizar el fallo sin multimetro, pero no determina la
+tension de las resistencias pull-up ni confirma la adaptacion de niveles de CA.
+
+Segun el conector CA del enunciado: CA.2 (SCL) corresponde a J4.2 y CA.3
+(SDA) a J4.1. No conectar J4.3 como masa: corresponde a PWM. No se ha
+cambiado el cableado, el reloj ni las conversiones en esta revision.
+
+Para probar: programar el HEX de esta revision, abrir el terminal a
+9600 8N1 y copiar el bloque completo de lecturas con sus dos lineas I2C.
+No se envia un barrido de direcciones ni una escritura al iAQ-Core.

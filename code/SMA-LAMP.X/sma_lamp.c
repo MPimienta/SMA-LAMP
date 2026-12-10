@@ -167,6 +167,55 @@ static void format_temperature(uint16_t centi_c, char *text)
     text[pos] = '\0';
 }
 
+static void format_hex_byte(uint8_t value, char *text)
+{
+    uint8_t high = value >> 4;
+    uint8_t low = value & 15u;
+    text[0] = (char)(high < 10u ? '0' + high : 'A' + high - 10u);
+    text[1] = (char)(low < 10u ? '0' + low : 'A' + low - 10u);
+    text[2] = '\0';
+}
+
+/* Print immediately after the failed sensor, before another START clears the
+ * snapshot. Keep printf on %s so its stack usage remains bounded. */
+static void print_i2c_fault(void)
+{
+    char text[8];
+    const char *name;
+    switch (i2c_get_error()) {
+    case I2C_ERROR_NACK:      name = "NACK"; break;
+    case I2C_ERROR_TIMEOUT:   name = "TIMEOUT"; break;
+    case I2C_ERROR_COLLISION: name = "COLLISION"; break;
+    case I2C_ERROR_OVERFLOW:  name = "OVERFLOW"; break;
+    default:                 name = "ARGUMENT"; break;
+    }
+    printf("  I2C error=%s", name);
+    switch (i2c_fault_operation) {
+    case I2C_OP_START:   name = "START"; break;
+    case I2C_OP_RESTART: name = "RESTART"; break;
+    case I2C_OP_WRITE:   name = "WRITE"; break;
+    case I2C_OP_RECEIVE: name = "READ"; break;
+    case I2C_OP_ACK:     name = "ACK"; break;
+    default:            name = "STOP"; break;
+    }
+    printf(" op=%s", name);
+    switch (i2c_fault_phase) {
+    case I2C_PHASE_IDLE:  name = "IDLE"; break;
+    case I2C_PHASE_LINES: name = "LINES"; break;
+    case I2C_PHASE_EVENT: name = "EVENT"; break;
+    default:             name = "ACK"; break;
+    }
+    printf(" phase=%s", name);
+    format_hex_byte(i2c_fault_tx, text);
+    printf(" tx=0x%s", text);
+    printf(" SCL=%s", (i2c_fault_portc & 8u) ? "1" : "0");
+    printf(" SDA=%s", (i2c_fault_portc & 16u) ? "1" : "0");
+    format_hex_byte(i2c_fault_sspstat, text);
+    printf(" SSPSTAT=0x%s", text);
+    format_hex_byte(i2c_fault_sspcon2, text);
+    printf(" SSPCON2=0x%s\r\n", text);
+}
+
 static void report_sensors(void)
 {
     uint16_t temp_centi;
@@ -206,6 +255,8 @@ static void report_sensors(void)
     } else {
         format_unsigned(light_status, value_text);
         printf("luminosity: unavailable (status=%s)\r\n", value_text);
+        if (light_status == SENSOR_BUS_ERROR)
+            print_i2c_fault();
     }
 
     if (sensor_air_read(&value)) {
@@ -219,6 +270,8 @@ static void report_sensors(void)
     } else {
         format_unsigned(air_status, value_text);
         printf("co2_eq: unavailable (status=%s)\r\n", value_text);
+        if (air_status == SENSOR_BUS_ERROR)
+            print_i2c_fault();
     }
 }
 
