@@ -7,16 +7,20 @@
 #define ADC_CH_HUMIDITY     2   // AN2 / RA2 - HIH4000
 
 // Acquisition time after selecting a channel: datasheet min TACQ = 11.5 us (AD132)
-#define ADC_TACQ_US 12
+
+/* A conversion normally finishes in about 48 us. The bounded wait prevents
+ * a disabled/stalled ADC from holding global interrupts off indefinitely.
+ * Loop overhead makes the fault-only limit somewhat longer than 200 us. */
 
 void adc_init(void)
 {
     TRISAbits.TRISA0 = 1;   // RA0 input
     TRISAbits.TRISA1 = 1;   // RA1 input
     TRISAbits.TRISA2 = 1;   // RA2 input
-    ANSELbits.ANS0 = 1;     // RA0 analog
-    ANSELbits.ANS1 = 1;     // RA1 analog
-    ANSELbits.ANS2 = 1;     // RA2 analog
+    ANSEL = 0x07;          // Only AN0, AN1 and AN2 are analog inputs
+    ANSELH = 0x00;
+    CM1CON0bits.C1ON = 0;  // Comparators must not take over sensor pins
+    CM2CON0bits.C2ON = 0;
 
     ADCON0bits.ADCS = 0b10; // FOSC/32 -> TAD = 4.34 us (datasheet range 1.6 - 9 us)
 
@@ -34,11 +38,23 @@ void adc_init(void)
 
 static unsigned int adc_read(unsigned char channel)
 {
+    unsigned char remaining = ADC_WAIT_POLLS;
+
     ADCON0bits.CHS = channel;
     __delay_us(ADC_TACQ_US);        // Wait acquisition time before converting
 
     ADCON0bits.GO = 1;              // Start conversion (11 TAD = 47.7 us)
-    while (ADCON0bits.GO);          // Wait until conversion ends
+    while (ADCON0bits.GO && remaining != 0u)
+    {
+        __delay_us(2);
+        --remaining;
+    }
+    if (ADCON0bits.GO)
+    {
+        ADCON0bits.GO = 0;         // Abort a stalled conversion
+        PIR1bits.ADIF = 0;
+        return ADC_READ_ERROR;
+    }
     PIR1bits.ADIF = 0;
 
     return ((unsigned int)ADRESH << 8) | ADRESL;
@@ -46,15 +62,35 @@ static unsigned int adc_read(unsigned char channel)
 
 unsigned int adc_read_noise(void)
 {
-    return adc_read(ADC_CH_NOISE);
+    unsigned char interrupts_enabled = INTCONbits.GIE;
+    unsigned int result;
+
+    INTCONbits.GIE = 0;
+    ADC_READ_NOISE_ISR(result);
+    INTCONbits.GIE = interrupts_enabled;
+    return result;
 }
 
 unsigned int adc_read_temperature(void)
 {
-    return adc_read(ADC_CH_TEMPERATURE);
+    unsigned char interrupts_enabled = INTCONbits.GIE;
+    unsigned int result;
+
+    /* Protect channel selection, acquisition and conversion from the 10 ms
+     * noise ISR. Restore the caller's state, including calls with GIE=0. */
+    INTCONbits.GIE = 0;
+    result = adc_read(ADC_CH_TEMPERATURE);
+    INTCONbits.GIE = interrupts_enabled;
+    return result;
 }
 
 unsigned int adc_read_humidity(void)
 {
-    return adc_read(ADC_CH_HUMIDITY);
+    unsigned char interrupts_enabled = INTCONbits.GIE;
+    unsigned int result;
+
+    INTCONbits.GIE = 0;
+    result = adc_read(ADC_CH_HUMIDITY);
+    INTCONbits.GIE = interrupts_enabled;
+    return result;
 }
