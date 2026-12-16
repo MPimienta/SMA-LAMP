@@ -9,6 +9,7 @@
 # 1 "pwm_manager.c" 2
 
 
+
 # 1 "./system.h" 1
 
 
@@ -2557,19 +2558,51 @@ extern __bank0 __bit __powerdown;
 extern __bank0 __bit __timeout;
 # 29 "/opt/microchip/xc8/v4.00/pic/include/xc.h" 2 3
 # 9 "./system.h" 2
-# 4 "pwm_manager.c" 2
-# 1 "./pwm_manager.h" 1
-# 29 "./pwm_manager.h"
-void pwm_init(void);
-void pwm_update_duty_cycle(unsigned char duty_cycle);
 # 5 "pwm_manager.c" 2
+# 1 "./pwm_manager.h" 1
+
+
+
+void pwm_init(void);
+
+
+void pwm_update_duty_cycle(unsigned char duty_cycle);
+# 6 "pwm_manager.c" 2
+
+
+
+
+
+
 
 void pwm_init(void)
 {
 
+
+    PR2 = 73u;
+
+    CCPR1L = 0;
+    CCP1CONbits.DC1B = 0;
+    CCP1CONbits.P1M = 0b00;
+    CCP1CONbits.CCP1M = 0b1100;
+
+    PIR1bits.TMR2IF = 0;
+    PIE1bits.TMR2IE = 0;
+    T2CONbits.T2CKPS = 0b00;
+    T2CONbits.TMR2ON = 1;
 }
 
 void pwm_update_duty_cycle(unsigned char duty_cycle)
 {
+    unsigned int duty;
 
+    if (duty_cycle > 100u)
+        duty_cycle = 100u;
+
+
+    duty = ((unsigned int)duty_cycle * (4u * (73u + 1u)) + 50u) / 100u;
+
+
+    CCPR1L = (unsigned char)(duty >> 2);
+    CCP1CONbits.DC1B = (unsigned char)(duty & 0x03u);
 }

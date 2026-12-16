@@ -63,6 +63,17 @@
 #define CMD_FAN          0x04u   // 1 byte  (received)
 #define CMD_LEDS         0x05u   // 4 bytes (received)
 #define CMD_TEMPERATURE  0x06u   // 1 byte
+#define FRAME_MAX_DATA   4u
+
+// Receiver states (Recibiendo: LeerTrama)
+#define RX_HEADER    0u
+#define RX_LENGTH    1u
+#define RX_COMMAND   2u
+#define RX_DATA      3u
+#define RX_CRC_HIGH  4u
+#define RX_CRC_LOW   5u
+// A frame interrupted for 50 ms is discarded (one byte takes about 1 ms at 9600 baud)
+#define RX_TIMEOUT_TICKS 5u
 
 // Analog sensors. Vref = Vdd: set the measured supply voltage of the board.
 #define ADC_REFERENCE_MV 5000UL
@@ -109,6 +120,19 @@ static unsigned char last_LED_red = 0;      // 0 - 255
 static unsigned char last_LED_green = 0;
 static unsigned char last_LED_blue = 0;
 static unsigned char last_LED_bright = 0;   // 0 - 31
+
+// Data of the last received command frames, valid while their flag is set
+static volatile unsigned char command_pwm;
+static volatile unsigned char command_LEDs[FRAME_MAX_DATA];    // R, G, B, brightness
+
+// Frame receiver (only used by the interrupt routine)
+static unsigned char rx_state = RX_HEADER;
+static unsigned char rx_length;
+static unsigned char rx_command;
+static unsigned char rx_index;
+static unsigned char rx_data[FRAME_MAX_DATA];
+static bool rx_error;
+static unsigned char rx_idle_ticks;
 
 static bool light_configured = false;
 static unsigned char iaq_status = 0xFFu;    // Last iAQ-Core status (0x10 warming up, 0x01 busy)
@@ -390,13 +414,93 @@ static void send_measurements_USART(void)
 }
 
 // ---------------------------------------------------------------------------
-// Timer0 interrupt (Contador / ActualizandoFlags)
+// Interrupts: USART reception (EsperandoSeña / Recibiendo) and
+// Timer0 (Contador / ActualizandoFlags)
 // ---------------------------------------------------------------------------
 
-void __interrupt() INT_TMR0(void)
+void __interrupt() INT_SMA_LAMP(void)
 {
+    unsigned char data;
+    unsigned char i;
+    bool framing_error;
+
+    // evUSART_RX
+    if (PIE1bits.RCIE && PIR1bits.RCIF)
+    {
+        // LeerTrama: one byte per interrupt. FERR belongs to the byte at the
+        // top of the FIFO, so it is read before read_data() takes that byte.
+        framing_error = RCSTAbits.FERR;
+        data = read_data();     // exit: reading RCREG clears RCIF (ResetInterruptFlag)
+        rx_idle_ticks = 0;
+
+        if (rx_state == RX_HEADER)
+            rx_error = false;   // A new frame starts clean
+        if (framing_error)
+            rx_error = true;    // The whole frame is rejected at its end
+
+        switch (rx_state)
+        {
+        case RX_HEADER:
+            if (data == FRAME_HEADER)
+                rx_state = RX_LENGTH;
+            break;
+
+        case RX_LENGTH:
+            if (data >= 1u && data <= FRAME_MAX_DATA)
+            {
+                rx_length = data;
+                rx_state = RX_COMMAND;
+            }
+            else
+                rx_state = RX_HEADER;
+            break;
+
+        case RX_COMMAND:
+            rx_command = data;
+            rx_index = 0;
+            rx_state = RX_DATA;
+            break;
+
+        case RX_DATA:
+            rx_data[rx_index++] = data;
+            if (rx_index >= rx_length)
+                rx_state = RX_CRC_HIGH;
+            break;
+
+        case RX_CRC_HIGH:
+            if (data != (unsigned char)(FRAME_CRC >> 8))
+                rx_error = true;
+            rx_state = RX_CRC_LOW;
+            break;
+
+        default:    // RX_CRC_LOW: frame complete
+            // ActualizarFlagCMD: only well-formed commands for the lamp (PC-20)
+            if (!rx_error && data == (unsigned char)FRAME_CRC)
+            {
+                if (rx_command == CMD_FAN && rx_length == 1u)
+                {
+                    command_pwm = rx_data[0];
+                    flag_command_pwm = true;
+                }
+                else if (rx_command == CMD_LEDS && rx_length == 4u)
+                {
+                    for (i = 0u; i < 4u; ++i)
+                        command_LEDs[i] = rx_data[i];
+                    flag_command_LEDs = true;
+                }
+            }
+            rx_state = RX_HEADER;
+            break;
+        }
+    }
+
+    // TMR0_Overflow
     if (INTCONbits.T0IE && INTCONbits.T0IF)
     {
+        // Discard a frame that stopped arriving halfway
+        if (rx_state != RX_HEADER && ++rx_idle_ticks >= RX_TIMEOUT_TICKS)
+            rx_state = RX_HEADER;
+
         TMR0 = TMR0_PRELOAD;        // entry: ResetTMR0
 
         // do: ActualizarFlagsSensores
@@ -430,7 +534,8 @@ void main(void)
     init_system();
 
     // configurarGIE(); configurarPIE()
-    INTCONbits.PEIE = 1;    // Peripheral interrupts (USART RX when reception is implemented)
+    PIE1bits.RCIE = 1;      // USARTRX_enable: EsperandoSeña
+    INTCONbits.PEIE = 1;
     INTCONbits.GIE = 1;
 
     // CargandoConfiguracion: leerConfiguracion()
@@ -455,7 +560,8 @@ void main(void)
     while (1)
     {
         // Comandos region
-        // TODO: EsperandoComandos -> DecodificandoComando (flag_command_pwm / flag_command_LEDs)
+        // TODO: EsperandoComandos -> DecodificandoComando on flag_command_pwm /
+        //       flag_command_LEDs (data in command_pwm / command_LEDs)
         //       -> configurarVentilador / configurarLED -> GuardarEEPROM
 
         // Muestreo region

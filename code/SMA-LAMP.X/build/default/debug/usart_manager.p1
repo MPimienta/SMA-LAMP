@@ -46,17 +46,6 @@ Version 4.0 HI-TECH Software Intermediate Code
 "2484
 [; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2484: extern volatile unsigned char SPBRG __attribute__((address(0x099)));
 [v _SPBRG `Vuc ~T0 @X0 0 e@153 ]
-"1550
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1550:     struct {
-[s S63 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S63 . TMR1IE TMR2IE CCP1IE SSPIE TXIE RCIE ADIE ]
-"1549
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1549: typedef union {
-[u S62 `S63 1 ]
-[n S62 . . ]
-"1560
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1560: extern volatile PIE1bits_t PIE1bits __attribute__((address(0x08C)));
-[v _PIE1bits `VS62 ~T0 @X0 0 e@140 ]
 "965
 [; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 965:     struct {
 [s S39 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
@@ -80,6 +69,20 @@ Version 4.0 HI-TECH Software Intermediate Code
 "989
 [; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 989: extern volatile RCSTAbits_t RCSTAbits __attribute__((address(0x018)));
 [v _RCSTAbits `VS38 ~T0 @X0 0 e@24 ]
+"1550
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1550:     struct {
+[s S63 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S63 . TMR1IE TMR2IE CCP1IE SSPIE TXIE RCIE ADIE ]
+"1549
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1549: typedef union {
+[u S62 `S63 1 ]
+[n S62 . . ]
+"1560
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1560: extern volatile PIE1bits_t PIE1bits __attribute__((address(0x08C)));
+[v _PIE1bits `VS62 ~T0 @X0 0 e@140 ]
+"1061
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1061: extern volatile unsigned char RCREG __attribute__((address(0x01A)));
+[v _RCREG `Vuc ~T0 @X0 0 e@26 ]
 "464
 [; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 464:     struct {
 [s S21 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
@@ -364,67 +367,86 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;usart_manager.c: 21:     TXSTAbits.TX9 = 0;
 [e = . . _TXSTAbits 0 6 -> -> 0 `i `uc ]
 "23
-[; ;usart_manager.c: 23:     PIE1bits.TXIE = 0;
-[e = . . _PIE1bits 0 4 -> -> 0 `i `uc ]
-"24
-[; ;usart_manager.c: 24:     PIE1bits.RCIE = 0;
-[e = . . _PIE1bits 0 5 -> -> 0 `i `uc ]
+[; ;usart_manager.c: 23:     RCSTAbits.RX9 = 0;
+[e = . . _RCSTAbits 0 6 -> -> 0 `i `uc ]
 "25
-[; ;usart_manager.c: 25:     RCSTAbits.CREN = 0;
-[e = . . _RCSTAbits 0 4 -> -> 0 `i `uc ]
+[; ;usart_manager.c: 25:     PIE1bits.TXIE = 0;
+[e = . . _PIE1bits 0 4 -> -> 0 `i `uc ]
+"26
+[; ;usart_manager.c: 26:     PIE1bits.RCIE = 0;
+[e = . . _PIE1bits 0 5 -> -> 0 `i `uc ]
 "27
-[; ;usart_manager.c: 27:     RCSTAbits.SPEN = 1;
-[e = . . _RCSTAbits 0 7 -> -> 1 `i `uc ]
+[; ;usart_manager.c: 27:     RCSTAbits.CREN = 1;
+[e = . . _RCSTAbits 0 4 -> -> 1 `i `uc ]
 "29
-[; ;usart_manager.c: 29:     TXSTAbits.TXEN = 0;
-[e = . . _TXSTAbits 0 5 -> -> 0 `i `uc ]
-"30
-[; ;usart_manager.c: 30:     TXSTAbits.TXEN = 1;
-[e = . . _TXSTAbits 0 5 -> -> 1 `i `uc ]
+[; ;usart_manager.c: 29:     RCSTAbits.SPEN = 1;
+[e = . . _RCSTAbits 0 7 -> -> 1 `i `uc ]
 "31
-[; ;usart_manager.c: 31: }
+[; ;usart_manager.c: 31:     TXSTAbits.TXEN = 0;
+[e = . . _TXSTAbits 0 5 -> -> 0 `i `uc ]
+"32
+[; ;usart_manager.c: 32:     TXSTAbits.TXEN = 1;
+[e = . . _TXSTAbits 0 5 -> -> 1 `i `uc ]
+"33
+[; ;usart_manager.c: 33: }
 [e :UE 138 ]
 }
-"33
-[; ;usart_manager.c: 33: unsigned char read_data(void)
+"36
+[; ;usart_manager.c: 36: unsigned char read_data(void)
 [v _read_data `(uc ~T0 @X0 1 ef ]
-"34
-[; ;usart_manager.c: 34: {
+"37
+[; ;usart_manager.c: 37: {
 {
 [e :U _read_data ]
 [f ]
-"36
-[; ;usart_manager.c: 36:     return 0;
-[e ) -> -> 0 `i `uc ]
+"38
+[; ;usart_manager.c: 38:     if (RCSTAbits.OERR)
+[e $ ! != -> . . _RCSTAbits 0 1 `i -> 0 `i 140  ]
+"39
+[; ;usart_manager.c: 39:     {
+{
+"42
+[; ;usart_manager.c: 42:         RCSTAbits.CREN = 0;
+[e = . . _RCSTAbits 0 4 -> -> 0 `i `uc ]
+"43
+[; ;usart_manager.c: 43:         RCSTAbits.CREN = 1;
+[e = . . _RCSTAbits 0 4 -> -> 1 `i `uc ]
+"44
+[; ;usart_manager.c: 44:     }
+}
+[e :U 140 ]
+"45
+[; ;usart_manager.c: 45:     return RCREG;
+[e ) _RCREG ]
 [e $UE 139  ]
-"37
-[; ;usart_manager.c: 37: }
+"46
+[; ;usart_manager.c: 46: }
 [e :UE 139 ]
 }
-"39
-[; ;usart_manager.c: 39: void send_data(unsigned char data)
+"48
+[; ;usart_manager.c: 48: void send_data(unsigned char data)
 [v _send_data `(v ~T0 @X0 1 ef1`uc ]
-"40
-[; ;usart_manager.c: 40: {
+"49
+[; ;usart_manager.c: 49: {
 {
 [e :U _send_data ]
-"39
-[; ;usart_manager.c: 39: void send_data(unsigned char data)
+"48
+[; ;usart_manager.c: 48: void send_data(unsigned char data)
 [v _data `uc ~T0 @X0 1 r1 ]
-"40
-[; ;usart_manager.c: 40: {
+"49
+[; ;usart_manager.c: 49: {
 [f ]
-"41
-[; ;usart_manager.c: 41:     while(!PIR1bits.TXIF);
-[e $U 141  ]
-[e :U 142 ]
-[e :U 141 ]
-[e $ ! != -> . . _PIR1bits 0 4 `i -> 0 `i 142  ]
+"50
+[; ;usart_manager.c: 50:     while(!PIR1bits.TXIF);
+[e $U 142  ]
 [e :U 143 ]
-"42
-[; ;usart_manager.c: 42:     TXREG = data;
+[e :U 142 ]
+[e $ ! != -> . . _PIR1bits 0 4 `i -> 0 `i 143  ]
+[e :U 144 ]
+"51
+[; ;usart_manager.c: 51:     TXREG = data;
 [e = _TXREG _data ]
-"43
-[; ;usart_manager.c: 43: }
-[e :UE 140 ]
+"52
+[; ;usart_manager.c: 52: }
+[e :UE 141 ]
 }

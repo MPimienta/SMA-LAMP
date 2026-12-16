@@ -20,9 +20,11 @@ void init_USART(void)
     TXSTAbits.SYNC = 0;     // Asynchronous
     TXSTAbits.TX9 = 0;      // TX 8 data bit
 
+    RCSTAbits.RX9 = 0;      // RX 8 data bit
+
     PIE1bits.TXIE = 0;      // Disable TX interrupt
-    PIE1bits.RCIE = 0;      // Reception not implemented yet
-    RCSTAbits.CREN = 0;
+    PIE1bits.RCIE = 0;      // RX interrupt is enabled by Main-Control (configurarPIE)
+    RCSTAbits.CREN = 1;     // Enable receiver
 
     RCSTAbits.SPEN = 1;     // Serial port enable
 
@@ -30,10 +32,17 @@ void init_USART(void)
     TXSTAbits.TXEN = 1;     // Enable transmitter
 }
 
+// Returns the oldest received byte. Reading RCREG clears RCIF.
 unsigned char read_data(void)
 {
-    // TODO: receiving part
-    return 0;
+    if (RCSTAbits.OERR)
+    {
+        // Overrun: the receiver stops until CREN is toggled (DS41291F 12.1.2.5).
+        // The bytes still in the FIFO remain readable.
+        RCSTAbits.CREN = 0;
+        RCSTAbits.CREN = 1;
+    }
+    return RCREG;
 }
 
 void send_data(unsigned char data)

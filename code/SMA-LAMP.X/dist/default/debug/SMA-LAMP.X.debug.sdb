@@ -9,12 +9,16 @@
 [v ___flge __flge `(b  1 e 0 0 ]
 "43 /opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
 [v ___fltol __fltol `(l  1 e 4 0 ]
+"5 /opt/microchip/xc8/v4.00/pic/sources/c99/common/lwdiv.c
+[v ___lwdiv __lwdiv `(ui  1 e 2 0 ]
 "5 /opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
 [v ___lwmod __lwmod `(ui  1 e 2 0 ]
 "10 /opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
 [v ___fladd __fladd `(d  1 e 4 0 ]
 "8 /opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
 [v ___flmul __flmul `(d  1 e 4 0 ]
+"15 /opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul16.c
+[v ___wmul __wmul `(ui  1 e 2 0 ]
 "15 /opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
 [v ___lmul __lmul `(ul  1 e 4 0 ]
 "4 /opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
@@ -65,41 +69,41 @@
 [v _i2c_write i2c_write `(a  1 e 1 0 ]
 "177
 [v _i2c_read i2c_read `(a  1 e 1 0 ]
-"6 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/pwm_manager.c
+"13 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/pwm_manager.c
 [v _pwm_init pwm_init `(v  1 e 1 0 ]
-"11
+"30
 [v _pwm_update_duty_cycle pwm_update_duty_cycle `(v  1 e 1 0 ]
-"120 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+"144 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
 [v _init_ports init_ports `(v  1 e 1 0 ]
-"127
-[v _init_TMR0 init_TMR0 `(v  1 e 1 0 ]
-"141
-[v _convert_noise convert_noise `(uc  1 e 1 0 ]
 "151
+[v _init_TMR0 init_TMR0 `(v  1 e 1 0 ]
+"165
+[v _convert_noise convert_noise `(uc  1 e 1 0 ]
+"175
 [v _convert_temp convert_temp `(ui  1 e 2 0 ]
-"164
+"188
 [v _convert_humidity convert_humidity `(ui  1 e 2 0 ]
-"191
+"215
 [v _configure_light configure_light `(a  1 s 1 configure_light ]
-"219
+"243
 [v _read_luminosity read_luminosity `(a  1 s 1 read_luminosity ]
-"259
+"283
 [v _read_co2 read_co2 `(a  1 s 1 read_co2 ]
-"290
+"314
 [v _configure_LEDs configure_LEDs `(a  1 s 1 configure_LEDs ]
-"320
+"344
 [v _send_frame send_frame `(v  1 s 1 send_frame ]
-"336
+"360
 [v _init_system init_system `(v  1 e 1 0 ]
-"351
+"375
 [v _read_noise_and_update_max read_noise_and_update_max `(v  1 s 1 read_noise_and_update_max ]
-"364
+"388
 [v _read_sensors read_sensors `(v  1 s 1 read_sensors ]
-"380
+"404
 [v _send_measurements_USART send_measurements_USART `(v  1 s 1 send_measurements_USART ]
-"396
-[v _INT_TMR0 INT_TMR0 `II(v  1 e 1 0 ]
-"425
+"421
+[v _INT_SMA_LAMP INT_SMA_LAMP `II(v  1 e 1 0 ]
+"529
 [v _main main `(v  1 e 1 0 ]
 "7 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
 [v _spi_init spi_init `(v  1 e 1 0 ]
@@ -107,7 +111,9 @@
 [v _spi_write_read spi_write_read `(uc  1 e 1 0 ]
 "6 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
 [v _init_USART init_USART `(v  1 e 1 0 ]
-"39
+"36
+[v _read_data read_data `(uc  1 e 1 0 ]
+"48
 [v _send_data send_data `(v  1 e 1 0 ]
 "59 /opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h
 [v _TMR0 TMR0 `VEuc  1 e 1 @1 ]
@@ -142,7 +148,7 @@
 ]
 [u S105 . 1 `S91 1 . 1 0 `S100 1 . 1 0 ]
 [v _INTCONbits INTCONbits `VES105  1 e 1 @11 ]
-[s S489 . 1 `uc 1 TMR1IF 1 0 :1:0 
+[s S217 . 1 `uc 1 TMR1IF 1 0 :1:0 
 `uc 1 TMR2IF 1 0 :1:1 
 `uc 1 CCP1IF 1 0 :1:2 
 `uc 1 SSPIF 1 0 :1:3 
@@ -151,9 +157,9 @@
 `uc 1 ADIF 1 0 :1:6 
 ]
 "474
-[u S497 . 1 `S489 1 . 1 0 ]
-[v _PIR1bits PIR1bits `VES497  1 e 1 @12 ]
-[s S936 . 1 `uc 1 CCP2IF 1 0 :1:0 
+[u S225 . 1 `S217 1 . 1 0 ]
+[v _PIR1bits PIR1bits `VES225  1 e 1 @12 ]
+[s S1000 . 1 `uc 1 CCP2IF 1 0 :1:0 
 `uc 1 . 1 0 :1:1 
 `uc 1 ULPWUIF 1 0 :1:2 
 `uc 1 BCLIF 1 0 :1:3 
@@ -163,27 +169,64 @@
 `uc 1 OSFIF 1 0 :1:7 
 ]
 "531
-[u S945 . 1 `S936 1 . 1 0 ]
-[v _PIR2bits PIR2bits `VES945  1 e 1 @13 ]
+[u S1009 . 1 `S1000 1 . 1 0 ]
+[v _PIR2bits PIR2bits `VES1009  1 e 1 @13 ]
+[s S1231 . 1 `uc 1 T2CKPS 1 0 :2:0 
+`uc 1 TMR2ON 1 0 :1:2 
+`uc 1 TOUTPS 1 0 :4:3 
+]
+"714
+[s S1235 . 1 `uc 1 T2CKPS0 1 0 :1:0 
+`uc 1 T2CKPS1 1 0 :1:1 
+`uc 1 . 1 0 :1:2 
+`uc 1 TOUTPS0 1 0 :1:3 
+`uc 1 TOUTPS1 1 0 :1:4 
+`uc 1 TOUTPS2 1 0 :1:5 
+`uc 1 TOUTPS3 1 0 :1:6 
+]
+[u S1243 . 1 `S1231 1 . 1 0 `S1235 1 . 1 0 ]
+[v _T2CONbits T2CONbits `VES1243  1 e 1 @18 ]
 "764
 [v _SSPBUF SSPBUF `VEuc  1 e 1 @19 ]
 "771
 [v _SSPCON SSPCON `VEuc  1 e 1 @20 ]
-[s S795 . 1 `uc 1 SSPM 1 0 :4:0 
+[s S859 . 1 `uc 1 SSPM 1 0 :4:0 
 `uc 1 CKP 1 0 :1:4 
 `uc 1 SSPEN 1 0 :1:5 
 `uc 1 SSPOV 1 0 :1:6 
 `uc 1 WCOL 1 0 :1:7 
 ]
 "791
-[s S801 . 1 `uc 1 SSPM0 1 0 :1:0 
+[s S865 . 1 `uc 1 SSPM0 1 0 :1:0 
 `uc 1 SSPM1 1 0 :1:1 
 `uc 1 SSPM2 1 0 :1:2 
 `uc 1 SSPM3 1 0 :1:3 
 ]
-[u S806 . 1 `S795 1 . 1 0 `S801 1 . 1 0 ]
-[v _SSPCONbits SSPCONbits `VES806  1 e 1 @20 ]
-[s S445 . 1 `uc 1 RX9D 1 0 :1:0 
+[u S870 . 1 `S859 1 . 1 0 `S865 1 . 1 0 ]
+[v _SSPCONbits SSPCONbits `VES870  1 e 1 @20 ]
+"848
+[v _CCPR1L CCPR1L `VEuc  1 e 1 @21 ]
+[s S1170 . 1 `uc 1 CCP1M 1 0 :4:0 
+`uc 1 DC1B 1 0 :2:4 
+`uc 1 P1M 1 0 :2:6 
+]
+"889
+[s S1174 . 1 `uc 1 CCP1M0 1 0 :1:0 
+`uc 1 CCP1M1 1 0 :1:1 
+`uc 1 CCP1M2 1 0 :1:2 
+`uc 1 CCP1M3 1 0 :1:3 
+`uc 1 DC1B0 1 0 :1:4 
+`uc 1 DC1B1 1 0 :1:5 
+`uc 1 P1M0 1 0 :1:6 
+`uc 1 P1M1 1 0 :1:7 
+]
+[s S1183 . 1 `uc 1 . 1 0 :4:0 
+`uc 1 CCP1Y 1 0 :1:4 
+`uc 1 CCP1X 1 0 :1:5 
+]
+[u S1187 . 1 `S1170 1 . 1 0 `S1174 1 . 1 0 `S1183 1 . 1 0 ]
+[v _CCP1CONbits CCP1CONbits `VES1187  1 e 1 @23 ]
+[s S236 . 1 `uc 1 RX9D 1 0 :1:0 
 `uc 1 OERR 1 0 :1:1 
 `uc 1 FERR 1 0 :1:2 
 `uc 1 ADDEN 1 0 :1:3 
@@ -193,29 +236,31 @@
 `uc 1 SPEN 1 0 :1:7 
 ]
 "989
-[s S454 . 1 `uc 1 RCD8 1 0 :1:0 
+[s S245 . 1 `uc 1 RCD8 1 0 :1:0 
 `uc 1 . 1 0 :5:1 
 `uc 1 RC9 1 0 :1:6 
 ]
-[s S458 . 1 `uc 1 . 1 0 :6:0 
+[s S249 . 1 `uc 1 . 1 0 :6:0 
 `uc 1 nRC8 1 0 :1:6 
 ]
-[s S461 . 1 `uc 1 . 1 0 :6:0 
+[s S252 . 1 `uc 1 . 1 0 :6:0 
 `uc 1 RC8_9 1 0 :1:6 
 ]
-[u S464 . 1 `S445 1 . 1 0 `S454 1 . 1 0 `S458 1 . 1 0 `S461 1 . 1 0 ]
-[v _RCSTAbits RCSTAbits `VES464  1 e 1 @24 ]
+[u S255 . 1 `S236 1 . 1 0 `S245 1 . 1 0 `S249 1 . 1 0 `S252 1 . 1 0 ]
+[v _RCSTAbits RCSTAbits `VES255  1 e 1 @24 ]
 "1054
 [v _TXREG TXREG `VEuc  1 e 1 @25 ]
+"1061
+[v _RCREG RCREG `VEuc  1 e 1 @26 ]
 "1159
 [v _ADRESH ADRESH `VEuc  1 e 1 @30 ]
-[s S626 . 1 `uc 1 ADON 1 0 :1:0 
+[s S690 . 1 `uc 1 ADON 1 0 :1:0 
 `uc 1 GO_nDONE 1 0 :1:1 
 `uc 1 CHS 1 0 :4:2 
 `uc 1 ADCS 1 0 :2:6 
 ]
 "1197
-[s S631 . 1 `uc 1 . 1 0 :1:0 
+[s S695 . 1 `uc 1 . 1 0 :1:0 
 `uc 1 GO 1 0 :1:1 
 `uc 1 CHS0 1 0 :1:2 
 `uc 1 CHS1 1 0 :1:3 
@@ -224,14 +269,14 @@
 `uc 1 ADCS0 1 0 :1:6 
 `uc 1 ADCS1 1 0 :1:7 
 ]
-[s S640 . 1 `uc 1 . 1 0 :1:0 
+[s S704 . 1 `uc 1 . 1 0 :1:0 
 `uc 1 nDONE 1 0 :1:1 
 ]
-[s S643 . 1 `uc 1 . 1 0 :1:0 
+[s S707 . 1 `uc 1 . 1 0 :1:0 
 `uc 1 GO_DONE 1 0 :1:1 
 ]
-[u S646 . 1 `S626 1 . 1 0 `S631 1 . 1 0 `S640 1 . 1 0 `S643 1 . 1 0 ]
-[v _ADCON0bits ADCON0bits `VES646  1 e 1 @31 ]
+[u S710 . 1 `S690 1 . 1 0 `S695 1 . 1 0 `S704 1 . 1 0 `S707 1 . 1 0 ]
+[v _ADCON0bits ADCON0bits `VES710  1 e 1 @31 ]
 [s S64 . 1 `uc 1 PS 1 0 :3:0 
 `uc 1 PSA 1 0 :1:3 
 `uc 1 T0SE 1 0 :1:4 
@@ -246,7 +291,7 @@
 ]
 [u S75 . 1 `S64 1 . 1 0 `S71 1 . 1 0 ]
 [v _OPTION_REGbits OPTION_REGbits `VES75  1 e 1 @129 ]
-[s S551 . 1 `uc 1 TRISA0 1 0 :1:0 
+[s S615 . 1 `uc 1 TRISA0 1 0 :1:0 
 `uc 1 TRISA1 1 0 :1:1 
 `uc 1 TRISA2 1 0 :1:2 
 `uc 1 TRISA3 1 0 :1:3 
@@ -256,8 +301,8 @@
 `uc 1 TRISA7 1 0 :1:7 
 ]
 "1354
-[u S560 . 1 `S551 1 . 1 0 ]
-[v _TRISAbits TRISAbits `VES560  1 e 1 @133 ]
+[u S624 . 1 `S615 1 . 1 0 ]
+[v _TRISAbits TRISAbits `VES624  1 e 1 @133 ]
 [s S43 . 1 `uc 1 TRISC0 1 0 :1:0 
 `uc 1 TRISC1 1 0 :1:1 
 `uc 1 TRISC2 1 0 :1:2 
@@ -270,7 +315,7 @@
 "1478
 [u S52 . 1 `S43 1 . 1 0 ]
 [v _TRISCbits TRISCbits `VES52  1 e 1 @135 ]
-[s S426 . 1 `uc 1 TMR1IE 1 0 :1:0 
+[s S198 . 1 `uc 1 TMR1IE 1 0 :1:0 
 `uc 1 TMR2IE 1 0 :1:1 
 `uc 1 CCP1IE 1 0 :1:2 
 `uc 1 SSPIE 1 0 :1:3 
@@ -279,9 +324,9 @@
 `uc 1 ADIE 1 0 :1:6 
 ]
 "1560
-[u S434 . 1 `S426 1 . 1 0 ]
-[v _PIE1bits PIE1bits `VES434  1 e 1 @140 ]
-[s S774 . 1 `uc 1 CCP2IE 1 0 :1:0 
+[u S206 . 1 `S198 1 . 1 0 ]
+[v _PIE1bits PIE1bits `VES206  1 e 1 @140 ]
+[s S838 . 1 `uc 1 CCP2IE 1 0 :1:0 
 `uc 1 . 1 0 :1:1 
 `uc 1 ULPWUIE 1 0 :1:2 
 `uc 1 BCLIE 1 0 :1:3 
@@ -291,11 +336,11 @@
 `uc 1 OSFIE 1 0 :1:7 
 ]
 "1617
-[u S783 . 1 `S774 1 . 1 0 ]
-[v _PIE2bits PIE2bits `VES783  1 e 1 @141 ]
+[u S847 . 1 `S838 1 . 1 0 ]
+[v _PIE2bits PIE2bits `VES847  1 e 1 @141 ]
 "1821
 [v _SSPCON2 SSPCON2 `VEuc  1 e 1 @145 ]
-[s S971 . 1 `uc 1 SEN 1 0 :1:0 
+[s S1035 . 1 `uc 1 SEN 1 0 :1:0 
 `uc 1 RSEN 1 0 :1:1 
 `uc 1 PEN 1 0 :1:2 
 `uc 1 RCEN 1 0 :1:3 
@@ -305,13 +350,15 @@
 `uc 1 GCEN 1 0 :1:7 
 ]
 "1838
-[u S980 . 1 `S971 1 . 1 0 ]
-[v _SSPCON2bits SSPCON2bits `VES980  1 e 1 @145 ]
+[u S1044 . 1 `S1035 1 . 1 0 ]
+[v _SSPCON2bits SSPCON2bits `VES1044  1 e 1 @145 ]
+"1883
+[v _PR2 PR2 `VEuc  1 e 1 @146 ]
 "1890
 [v _SSPADD SSPADD `VEuc  1 e 1 @147 ]
 "2019
 [v _SSPSTAT SSPSTAT `VEuc  1 e 1 @148 ]
-[s S834 . 1 `uc 1 BF 1 0 :1:0 
+[s S898 . 1 `uc 1 BF 1 0 :1:0 
 `uc 1 UA 1 0 :1:1 
 `uc 1 R_nW 1 0 :1:2 
 `uc 1 S 1 0 :1:3 
@@ -321,40 +368,40 @@
 `uc 1 SMP 1 0 :1:7 
 ]
 "2073
-[s S843 . 1 `uc 1 . 1 0 :2:0 
+[s S907 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 R 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 D 1 0 :1:5 
 ]
-[s S848 . 1 `uc 1 . 1 0 :2:0 
+[s S912 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 I2C_READ 1 0 :1:2 
 `uc 1 I2C_START 1 0 :1:3 
 `uc 1 I2C_STOP 1 0 :1:4 
 `uc 1 I2C_DATA 1 0 :1:5 
 ]
-[s S854 . 1 `uc 1 . 1 0 :2:0 
+[s S918 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 nW 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 nA 1 0 :1:5 
 ]
-[s S859 . 1 `uc 1 . 1 0 :2:0 
+[s S923 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 nWRITE 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 nADDRESS 1 0 :1:5 
 ]
-[s S864 . 1 `uc 1 . 1 0 :2:0 
+[s S928 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 R_W 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 D_A 1 0 :1:5 
 ]
-[s S869 . 1 `uc 1 . 1 0 :2:0 
+[s S933 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 READ_WRITE 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 DATA_ADDRESS 1 0 :1:5 
 ]
-[u S874 . 1 `S834 1 . 1 0 `S843 1 . 1 0 `S848 1 . 1 0 `S854 1 . 1 0 `S859 1 . 1 0 `S864 1 . 1 0 `S869 1 . 1 0 ]
-[v _SSPSTATbits SSPSTATbits `VES874  1 e 1 @148 ]
-[s S366 . 1 `uc 1 TX9D 1 0 :1:0 
+[u S938 . 1 `S898 1 . 1 0 `S907 1 . 1 0 `S912 1 . 1 0 `S918 1 . 1 0 `S923 1 . 1 0 `S928 1 . 1 0 `S933 1 . 1 0 ]
+[v _SSPSTATbits SSPSTATbits `VES938  1 e 1 @148 ]
+[s S486 . 1 `uc 1 TX9D 1 0 :1:0 
 `uc 1 TRMT 1 0 :1:1 
 `uc 1 BRGH 1 0 :1:2 
 `uc 1 SENDB 1 0 :1:3 
@@ -364,31 +411,31 @@
 `uc 1 CSRC 1 0 :1:7 
 ]
 "2424
-[s S375 . 1 `uc 1 TXD8 1 0 :1:0 
+[s S495 . 1 `uc 1 TXD8 1 0 :1:0 
 `uc 1 . 1 0 :5:1 
 `uc 1 nTX8 1 0 :1:6 
 ]
-[s S379 . 1 `uc 1 . 1 0 :6:0 
+[s S499 . 1 `uc 1 . 1 0 :6:0 
 `uc 1 TX8_9 1 0 :1:6 
 ]
-[u S382 . 1 `S366 1 . 1 0 `S375 1 . 1 0 `S379 1 . 1 0 ]
-[v _TXSTAbits TXSTAbits `VES382  1 e 1 @152 ]
+[u S502 . 1 `S486 1 . 1 0 `S495 1 . 1 0 `S499 1 . 1 0 ]
+[v _TXSTAbits TXSTAbits `VES502  1 e 1 @152 ]
 "2484
 [v _SPBRG SPBRG `VEuc  1 e 1 @153 ]
 "2546
 [v _SPBRGH SPBRGH `VEuc  1 e 1 @154 ]
 "2812
 [v _ADRESL ADRESL `VEuc  1 e 1 @158 ]
-[s S672 . 1 `uc 1 . 1 0 :4:0 
+[s S736 . 1 `uc 1 . 1 0 :4:0 
 `uc 1 VCFG0 1 0 :1:4 
 `uc 1 VCFG1 1 0 :1:5 
 `uc 1 . 1 0 :1:6 
 `uc 1 ADFM 1 0 :1:7 
 ]
 "2833
-[u S678 . 1 `S672 1 . 1 0 ]
-[v _ADCON1bits ADCON1bits `VES678  1 e 1 @159 ]
-[s S574 . 1 `uc 1 C1CH 1 0 :2:0 
+[u S742 . 1 `S736 1 . 1 0 ]
+[v _ADCON1bits ADCON1bits `VES742  1 e 1 @159 ]
+[s S638 . 1 `uc 1 C1CH 1 0 :2:0 
 `uc 1 C1R 1 0 :1:2 
 `uc 1 . 1 0 :1:3 
 `uc 1 C1POL 1 0 :1:4 
@@ -397,12 +444,12 @@
 `uc 1 C1ON 1 0 :1:7 
 ]
 "2926
-[s S582 . 1 `uc 1 C1CH0 1 0 :1:0 
+[s S646 . 1 `uc 1 C1CH0 1 0 :1:0 
 `uc 1 C1CH1 1 0 :1:1 
 ]
-[u S585 . 1 `S574 1 . 1 0 `S582 1 . 1 0 ]
-[v _CM1CON0bits CM1CON0bits `VES585  1 e 1 @263 ]
-[s S600 . 1 `uc 1 C2CH 1 0 :2:0 
+[u S649 . 1 `S638 1 . 1 0 `S646 1 . 1 0 ]
+[v _CM1CON0bits CM1CON0bits `VES649  1 e 1 @263 ]
+[s S664 . 1 `uc 1 C2CH 1 0 :2:0 
 `uc 1 C2R 1 0 :1:2 
 `uc 1 . 1 0 :1:3 
 `uc 1 C2POL 1 0 :1:4 
@@ -411,16 +458,16 @@
 `uc 1 C2ON 1 0 :1:7 
 ]
 "2991
-[s S608 . 1 `uc 1 C2CH0 1 0 :1:0 
+[s S672 . 1 `uc 1 C2CH0 1 0 :1:0 
 `uc 1 C2CH1 1 0 :1:1 
 ]
-[u S611 . 1 `S600 1 . 1 0 `S608 1 . 1 0 ]
-[v _CM2CON0bits CM2CON0bits `VES611  1 e 1 @264 ]
+[u S675 . 1 `S664 1 . 1 0 `S672 1 . 1 0 ]
+[v _CM2CON0bits CM2CON0bits `VES675  1 e 1 @264 ]
 "3092
 [v _EEDAT EEDAT `VEuc  1 e 1 @268 ]
 "3099
 [v _EEADR EEADR `VEuc  1 e 1 @269 ]
-[s S403 . 1 `uc 1 ABDEN 1 0 :1:0 
+[s S523 . 1 `uc 1 ABDEN 1 0 :1:0 
 `uc 1 WUE 1 0 :1:1 
 `uc 1 . 1 0 :1:2 
 `uc 1 BRG16 1 0 :1:3 
@@ -430,13 +477,13 @@
 `uc 1 ABDOVF 1 0 :1:7 
 ]
 "3194
-[u S412 . 1 `S403 1 . 1 0 ]
-[v _BAUDCTLbits BAUDCTLbits `VES412  1 e 1 @391 ]
+[u S532 . 1 `S523 1 . 1 0 ]
+[v _BAUDCTLbits BAUDCTLbits `VES532  1 e 1 @391 ]
 "3229
 [v _ANSEL ANSEL `VEuc  1 e 1 @392 ]
 "3273
 [v _ANSELH ANSELH `VEuc  1 e 1 @393 ]
-[s S1108 . 1 `uc 1 RD 1 0 :1:0 
+[s S1270 . 1 `uc 1 RD 1 0 :1:0 
 `uc 1 WR 1 0 :1:1 
 `uc 1 WREN 1 0 :1:2 
 `uc 1 WRERR 1 0 :1:3 
@@ -444,8 +491,8 @@
 `uc 1 EEPGD 1 0 :1:7 
 ]
 "3338
-[u S1115 . 1 `S1108 1 . 1 0 ]
-[v _EECON1bits EECON1bits `VES1115  1 e 1 @396 ]
+[u S1277 . 1 `S1270 1 . 1 0 ]
+[v _EECON1bits EECON1bits `VES1277  1 e 1 @396 ]
 "3368
 [v _EECON2 EECON2 `VEuc  1 e 1 @397 ]
 "16 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
@@ -478,50 +525,68 @@
 [v _i2c_fault_sspstat i2c_fault_sspstat `uc  1 e 1 0 ]
 "23
 [v _i2c_fault_sspcon2 i2c_fault_sspcon2 `uc  1 e 1 0 ]
-"93 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+"104 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
 [v _flag_10ms flag_10ms `VEa  1 s 1 flag_10ms ]
-"94
-[v _flag_1s flag_1s `VEa  1 s 1 flag_1s ]
-"95
-[v _flag_5s flag_5s `VEa  1 s 1 flag_5s ]
-"96
-[v _counter_TMR0 counter_TMR0 `ui  1 s 2 counter_TMR0 ]
-"97
-[v _flag_command_pwm flag_command_pwm `VEa  1 s 1 flag_command_pwm ]
-"98
-[v _flag_command_LEDs flag_command_LEDs `VEa  1 s 1 flag_command_LEDs ]
-"100
-[v _temperature temperature `ui  1 s 2 temperature ]
-"101
-[v _noise noise `ui  1 s 2 noise ]
-"102
-[v _max_noise_cat max_noise_cat `uc  1 s 1 max_noise_cat ]
-"103
-[v _humidity humidity `ui  1 s 2 humidity ]
-"104
-[v _luminosity luminosity `ui  1 s 2 luminosity ]
 "105
-[v _co2 co2 `ui  1 s 2 co2 ]
+[v _flag_1s flag_1s `VEa  1 s 1 flag_1s ]
+"106
+[v _flag_5s flag_5s `VEa  1 s 1 flag_5s ]
 "107
-[v _last_pwm last_pwm `uc  1 s 1 last_pwm ]
+[v _counter_TMR0 counter_TMR0 `ui  1 s 2 counter_TMR0 ]
 "108
-[v _last_LED_red last_LED_red `uc  1 s 1 last_LED_red ]
+[v _flag_command_pwm flag_command_pwm `VEa  1 s 1 flag_command_pwm ]
 "109
-[v _last_LED_green last_LED_green `uc  1 s 1 last_LED_green ]
-"110
-[v _last_LED_blue last_LED_blue `uc  1 s 1 last_LED_blue ]
+[v _flag_command_LEDs flag_command_LEDs `VEa  1 s 1 flag_command_LEDs ]
 "111
-[v _last_LED_bright last_LED_bright `uc  1 s 1 last_LED_bright ]
+[v _temperature temperature `ui  1 s 2 temperature ]
+"112
+[v _noise noise `ui  1 s 2 noise ]
 "113
-[v _light_configured light_configured `a  1 s 1 light_configured ]
+[v _max_noise_cat max_noise_cat `uc  1 s 1 max_noise_cat ]
 "114
+[v _humidity humidity `ui  1 s 2 humidity ]
+"115
+[v _luminosity luminosity `ui  1 s 2 luminosity ]
+"116
+[v _co2 co2 `ui  1 s 2 co2 ]
+"118
+[v _last_pwm last_pwm `uc  1 s 1 last_pwm ]
+"119
+[v _last_LED_red last_LED_red `uc  1 s 1 last_LED_red ]
+"120
+[v _last_LED_green last_LED_green `uc  1 s 1 last_LED_green ]
+"121
+[v _last_LED_blue last_LED_blue `uc  1 s 1 last_LED_blue ]
+"122
+[v _last_LED_bright last_LED_bright `uc  1 s 1 last_LED_bright ]
+"125
+[v _command_pwm command_pwm `VEuc  1 s 1 command_pwm ]
+"126
+[v _command_LEDs command_LEDs `VE[4]uc  1 s 4 command_LEDs ]
+"129
+[v _rx_state rx_state `uc  1 s 1 rx_state ]
+"130
+[v _rx_length rx_length `uc  1 s 1 rx_length ]
+"131
+[v _rx_command rx_command `uc  1 s 1 rx_command ]
+"132
+[v _rx_index rx_index `uc  1 s 1 rx_index ]
+"133
+[v _rx_data rx_data `[4]uc  1 s 4 rx_data ]
+"134
+[v _rx_error rx_error `a  1 s 1 rx_error ]
+"135
+[v _rx_idle_ticks rx_idle_ticks `uc  1 s 1 rx_idle_ticks ]
+"137
+[v _light_configured light_configured `a  1 s 1 light_configured ]
+"138
 [v _iaq_status iaq_status `uc  1 s 1 iaq_status ]
-"425
+"529
 [v _main main `(v  1 e 1 0 ]
 {
-"427
+"531
 [v main@config config `a  1 a 1 77 ]
-"485
+"591
 } 0
 "210 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
 [v _update_PWM update_PWM `(a  1 e 1 0 ]
@@ -582,56 +647,56 @@
 }
 "66
 {
-[v write_byte_verified@polls_1190 polls `us  1 a 2 5 ]
+[v write_byte_verified@polls_1352 polls `us  1 a 2 5 ]
 }
 "71
 } 1
-"380 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+"404 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
 [v _send_measurements_USART send_measurements_USART `(v  1 s 1 send_measurements_USART ]
 {
-"390
+"414
 } 0
-"320
+"344
 [v _send_frame send_frame `(v  1 s 1 send_frame ]
 {
 [v send_frame@command command `uc  1 p 1 wreg ]
 [v send_frame@value value `us  1 p 2 1 ]
 [v send_frame@length length `uc  1 p 1 3 ]
-"322
+"346
 [v send_frame@command command `uc  1 p 1 4 ]
-"330
+"354
 } 1
-"39 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+"48 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
 [v _send_data send_data `(v  1 e 1 0 ]
 {
 [v send_data@data data `uc  1 p 1 wreg ]
 [v send_data@data data `uc  1 p 1 0 ]
-"43
+"52
 } 1
-"364 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+"388 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
 [v _read_sensors read_sensors `(v  1 s 1 read_sensors ]
 {
-"366
+"390
 [v read_sensors@value value `us  1 a 2 73 ]
-"377
+"401
 } 0
-"219
+"243
 [v _read_luminosity read_luminosity `(a  1 s 1 read_luminosity ]
 {
 [v read_luminosity@lux lux `*.4us  1 p 1 70 ]
-"221
+"245
 [v read_luminosity@low low `uc  1 a 1 19 ]
-"222
+"246
 [v read_luminosity@high high `uc  1 a 1 20 ]
-"223
+"247
 [v read_luminosity@raw raw `us  1 a 2 17 ]
-"224
+"248
 [v read_luminosity@success success `a  1 a 1 14 ]
-"225
+"249
 [v read_luminosity@stopped stopped `a  1 a 1 15 ]
-"226
+"250
 [v read_luminosity@converted converted `f  1 a 4 21 ]
-"257
+"281
 } 0
 "149 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
 [v _i2c_rstart i2c_rstart `(a  1 e 1 0 ]
@@ -642,7 +707,7 @@
 }
 "155
 {
-[v i2c_rstart@remaining_1056 remaining `us  1 a 2 4 ]
+[v i2c_rstart@remaining_1120 remaining `us  1 a 2 4 ]
 }
 "157
 {
@@ -689,14 +754,14 @@
 "12
 [v ___flmul@grs grs `ul  1 a 4 28 ]
 "13
-[s S1494 . 4 `uc 1 a 1 0 `uc 1 b 1 1 `uc 1 c 1 2 `uc 1 d 1 3 ]
-[s S1499 . 4 `s 1 wordA 2 0 `s 1 wordB 2 2 ]
-[u S1502 . 4 `l 1 i 4 0 `d 1 f 4 0 `S1494 1 fAsBytes 4 0 `S1499 1 fAsWords 4 0 ]
-[v ___flmul@prod prod `S1502  1 a 4 34 ]
+[s S1656 . 4 `uc 1 a 1 0 `uc 1 b 1 1 `uc 1 c 1 2 `uc 1 d 1 3 ]
+[s S1661 . 4 `s 1 wordA 2 0 `s 1 wordB 2 2 ]
+[u S1664 . 4 `l 1 i 4 0 `d 1 f 4 0 `S1656 1 fAsBytes 4 0 `S1661 1 fAsWords 4 0 ]
+[v ___flmul@prod prod `S1664  1 a 4 34 ]
 "14
-[s S1571 . 2 `uc 1 a 1 0 `uc 1 b 1 1 ]
-[u S1574 . 2 `s 1 i 2 0 `us 1 n 2 0 `S1571 1 nAsBytes 2 0 ]
-[v ___flmul@temp temp `S1574  1 a 2 38 ]
+[s S1733 . 2 `uc 1 a 1 0 `uc 1 b 1 1 ]
+[u S1736 . 2 `s 1 i 2 0 `us 1 n 2 0 `S1733 1 nAsBytes 2 0 ]
+[v ___flmul@temp temp `S1736  1 a 2 38 ]
 "205
 } 0
 "4 /opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
@@ -734,21 +799,21 @@
 [v ___fladd@grs grs `uc  1 a 1 59 ]
 "237
 } 0
-"259 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+"283 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
 [v _read_co2 read_co2 `(a  1 s 1 read_co2 ]
 {
 [v read_co2@ppm ppm `*.4us  1 p 1 12 ]
-"261
+"285
 [v read_co2@high high `uc  1 a 1 16 ]
-"262
+"286
 [v read_co2@low low `uc  1 a 1 17 ]
-"263
+"287
 [v read_co2@status status `uc  1 a 1 18 ]
-"264
+"288
 [v read_co2@success success `a  1 a 1 13 ]
-"265
+"289
 [v read_co2@stopped stopped `a  1 a 1 14 ]
-"283
+"307
 } 0
 "177 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
 [v _i2c_read i2c_read `(a  1 e 1 0 ]
@@ -765,11 +830,11 @@
 }
 "188
 {
-[v i2c_read@remaining_1069 remaining `us  1 a 2 5 ]
+[v i2c_read@remaining_1133 remaining `us  1 a 2 5 ]
 }
 "194
 {
-[v i2c_read@remaining_1070 remaining `us  1 a 2 7 ]
+[v i2c_read@remaining_1134 remaining `us  1 a 2 7 ]
 }
 "197
 {
@@ -777,28 +842,28 @@
 }
 "198
 } 1
-"151 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+"175 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
 [v _convert_temp convert_temp `(ui  1 e 2 0 ]
 {
 [v convert_temp@adc_value adc_value `ui  1 p 2 27 ]
-"153
+"177
 [v convert_temp@celsius celsius `ul  1 a 4 33 ]
-"161
+"185
 } 0
-"164
+"188
 [v _convert_humidity convert_humidity `(ui  1 e 2 0 ]
 {
 [v convert_humidity@adc_value adc_value `ui  1 p 2 27 ]
 [v convert_humidity@temp_c temp_c `ui  1 p 2 29 ]
-"166
+"190
 [v convert_humidity@numerator numerator `l  1 a 4 43 ]
-"167
+"191
 [v convert_humidity@sensor_rh_centi sensor_rh_centi `ul  1 a 4 35 ]
-"168
+"192
 [v convert_humidity@correction correction `ul  1 a 4 47 ]
-"169
+"193
 [v convert_humidity@result result `ul  1 a 4 51 ]
-"185
+"209
 } 0
 "15 /opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
 [v ___lmul __lmul `(ul  1 e 4 0 ]
@@ -830,18 +895,18 @@
 {
 "77
 } 0
-"351 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+"375 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
 [v _read_noise_and_update_max read_noise_and_update_max `(v  1 s 1 read_noise_and_update_max ]
 {
-"353
+"377
 [v read_noise_and_update_max@category category `uc  1 a 1 7 ]
-"361
+"385
 } 0
-"141
+"165
 [v _convert_noise convert_noise `(uc  1 e 1 0 ]
 {
 [v convert_noise@adc_value adc_value `ui  1 p 2 0 ]
-"148
+"172
 } 0
 "64 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
 [v _adc_read_noise adc_read_noise `(ui  1 e 2 0 ]
@@ -857,11 +922,36 @@
 [v adc_read@channel channel `uc  1 p 1 3 ]
 "62
 } 1
-"11 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/pwm_manager.c
+"30 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/pwm_manager.c
 [v _pwm_update_duty_cycle pwm_update_duty_cycle `(v  1 e 1 0 ]
 {
-"14
+[v pwm_update_duty_cycle@duty_cycle duty_cycle `uc  1 p 1 wreg ]
+"32
+[v pwm_update_duty_cycle@duty duty `ui  1 a 2 15 ]
+"34
+[v pwm_update_duty_cycle@duty_cycle duty_cycle `uc  1 p 1 17 ]
+"43
 } 1
+"15 /opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul16.c
+[v ___wmul __wmul `(ui  1 e 2 0 ]
+{
+[v ___wmul@multiplier multiplier `ui  1 p 2 0 ]
+[v ___wmul@multiplicand multiplicand `ui  1 p 2 2 ]
+"17
+[v ___wmul@product product `ui  1 a 2 4 ]
+"53
+} 0
+"5 /opt/microchip/xc8/v4.00/pic/sources/c99/common/lwdiv.c
+[v ___lwdiv __lwdiv `(ui  1 e 2 0 ]
+{
+[v ___lwdiv@divisor divisor `ui  1 p 2 6 ]
+[v ___lwdiv@dividend dividend `ui  1 p 2 8 ]
+"10
+[v ___lwdiv@quotient quotient `ui  1 a 2 10 ]
+"11
+[v ___lwdiv@counter counter `uc  1 a 1 12 ]
+"30
+} 0
 "103 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
 [v _load_last_config load_last_config `(a  1 e 1 0 ]
 {
@@ -869,9 +959,9 @@
 [v load_last_config@red red `*.4uc  1 p 1 7 ]
 "104
 [v load_last_config@green green `*.30uc  1 p 1 8 ]
-[v load_last_config@blue blue `*.30uc  1 p 1 9 ]
+[v load_last_config@blue blue `*.4uc  1 p 1 9 ]
 "105
-[v load_last_config@bright bright `*.30uc  1 p 1 10 ]
+[v load_last_config@bright bright `*.4uc  1 p 1 10 ]
 "107
 [v load_last_config@record_a record_a `[10]uc  1 a 10 13 ]
 "108
@@ -916,35 +1006,35 @@
 [v read_byte@address address `uc  1 p 1 0 ]
 "42
 } 1
-"336 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+"360 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
 [v _init_system init_system `(v  1 e 1 0 ]
 {
-"348
+"372
 } 0
 "7 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
 [v _spi_init spi_init `(v  1 e 1 0 ]
 {
 "14
 } 0
-"6 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/pwm_manager.c
+"13 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/pwm_manager.c
 [v _pwm_init pwm_init `(v  1 e 1 0 ]
 {
-"9
+"28
 } 0
-"120 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+"144 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
 [v _init_ports init_ports `(v  1 e 1 0 ]
 {
-"125
+"149
 } 0
 "6 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
 [v _init_USART init_USART `(v  1 e 1 0 ]
 {
-"31
+"33
 } 0
-"127 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+"151 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
 [v _init_TMR0 init_TMR0 `(v  1 e 1 0 ]
 {
-"135
+"159
 } 0
 "87 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
 [v _init_EEPROM init_EEPROM `(v  1 e 1 0 ]
@@ -960,16 +1050,16 @@
 }
 "109
 } 0
-"191 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+"215 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
 [v _configure_light configure_light `(a  1 s 1 configure_light ]
 {
-"193
-[v configure_light@step step `uc  1 a 1 15 ]
-"194
-[v configure_light@success success `a  1 a 1 11 ]
-"195
-[v configure_light@stopped stopped `a  1 a 1 12 ]
 "217
+[v configure_light@step step `uc  1 a 1 15 ]
+"218
+[v configure_light@success success `a  1 a 1 11 ]
+"219
+[v configure_light@stopped stopped `a  1 a 1 12 ]
+"241
 } 0
 "160 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
 [v _i2c_write i2c_write `(a  1 e 1 0 ]
@@ -983,7 +1073,7 @@
 }
 "167
 {
-[v i2c_write@remaining_1061 remaining `us  1 a 2 4 ]
+[v i2c_write@remaining_1125 remaining `us  1 a 2 4 ]
 }
 "174
 {
@@ -1000,7 +1090,7 @@
 }
 "144
 {
-[v i2c_stop@remaining_1052 remaining `us  1 a 2 4 ]
+[v i2c_stop@remaining_1116 remaining `us  1 a 2 4 ]
 }
 "146
 {
@@ -1017,11 +1107,11 @@
 }
 "130
 {
-[v i2c_start@remaining_1039 remaining `us  1 a 2 4 ]
+[v i2c_start@remaining_1103 remaining `us  1 a 2 4 ]
 }
 "133
 {
-[v i2c_start@remaining_1048 remaining `us  1 a 2 6 ]
+[v i2c_start@remaining_1112 remaining `us  1 a 2 6 ]
 }
 "135
 {
@@ -1045,20 +1135,20 @@
 {
 "39
 } 0
-"290 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+"314 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
 [v _configure_LEDs configure_LEDs `(a  1 s 1 configure_LEDs ]
 {
 [v configure_LEDs@red red `uc  1 p 1 wreg ]
 [v configure_LEDs@green green `uc  1 p 1 3 ]
 [v configure_LEDs@blue blue `uc  1 p 1 4 ]
 [v configure_LEDs@bright bright `uc  1 p 1 5 ]
-"292
+"316
 [v configure_LEDs@index index `uc  1 a 1 8 ]
-"293
+"317
 [v configure_LEDs@header header `uc  1 a 1 7 ]
-"295
+"319
 [v configure_LEDs@red red `uc  1 p 1 6 ]
-"314
+"338
 } 1
 "16 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
 [v _spi_write_read spi_write_read `(uc  1 e 1 0 ]
@@ -1072,10 +1162,21 @@
 [v spi_write_read@one_byte one_byte `uc  1 p 1 0 ]
 "36
 } 1
-"396 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-[v _INT_TMR0 INT_TMR0 `II(v  1 e 1 0 ]
+"421 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+[v _INT_SMA_LAMP INT_SMA_LAMP `II(v  1 e 1 0 ]
 {
-"419
+"423
+[v INT_SMA_LAMP@data data `uc  1 a 1 12 ]
+"424
+[v INT_SMA_LAMP@i i `uc  1 a 1 11 ]
+"425
+[v INT_SMA_LAMP@framing_error framing_error `a  1 a 1 10 ]
+"523
+} 0
+"36 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+[v _read_data read_data `(uc  1 e 1 0 ]
+{
+"46
 } 0
 "5 /opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
 [v ___lwmod __lwmod `(ui  1 e 2 0 ]

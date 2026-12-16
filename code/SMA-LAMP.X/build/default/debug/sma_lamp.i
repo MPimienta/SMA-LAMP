@@ -2634,8 +2634,12 @@ void spi_init(void);
 char spi_write_read(char one_byte);
 # 34 "sma_lamp.c" 2
 # 1 "./pwm_manager.h" 1
-# 29 "./pwm_manager.h"
+
+
+
 void pwm_init(void);
+
+
 void pwm_update_duty_cycle(unsigned char duty_cycle);
 # 35 "sma_lamp.c" 2
 # 1 "./eeprom_manager.h" 1
@@ -2660,7 +2664,7 @@ _Bool update_LEDs(unsigned char red, unsigned char green,
                  unsigned char blue, unsigned char bright);
 _Bool update_PWM(unsigned char pwm);
 # 36 "sma_lamp.c" 2
-# 93 "sma_lamp.c"
+# 104 "sma_lamp.c"
 static volatile _Bool flag_10ms = 0;
 static volatile _Bool flag_1s = 0;
 static volatile _Bool flag_5s = 0;
@@ -2680,6 +2684,19 @@ static unsigned char last_LED_red = 0;
 static unsigned char last_LED_green = 0;
 static unsigned char last_LED_blue = 0;
 static unsigned char last_LED_bright = 0;
+
+
+static volatile unsigned char command_pwm;
+static volatile unsigned char command_LEDs[4u];
+
+
+static unsigned char rx_state = 0u;
+static unsigned char rx_length;
+static unsigned char rx_command;
+static unsigned char rx_index;
+static unsigned char rx_data[4u];
+static _Bool rx_error;
+static unsigned char rx_idle_ticks;
 
 static _Bool light_configured = 0;
 static unsigned char iaq_status = 0xFFu;
@@ -2964,10 +2981,90 @@ static void send_measurements_USART(void)
 
 
 
-void __attribute__((picinterrupt(("")))) INT_TMR0(void)
+
+void __attribute__((picinterrupt(("")))) INT_SMA_LAMP(void)
 {
+    unsigned char data;
+    unsigned char i;
+    _Bool framing_error;
+
+
+    if (PIE1bits.RCIE && PIR1bits.RCIF)
+    {
+
+
+        framing_error = RCSTAbits.FERR;
+        data = read_data();
+        rx_idle_ticks = 0;
+
+        if (rx_state == 0u)
+            rx_error = 0;
+        if (framing_error)
+            rx_error = 1;
+
+        switch (rx_state)
+        {
+        case 0u:
+            if (data == 0xAAu)
+                rx_state = 1u;
+            break;
+
+        case 1u:
+            if (data >= 1u && data <= 4u)
+            {
+                rx_length = data;
+                rx_state = 2u;
+            }
+            else
+                rx_state = 0u;
+            break;
+
+        case 2u:
+            rx_command = data;
+            rx_index = 0;
+            rx_state = 3u;
+            break;
+
+        case 3u:
+            rx_data[rx_index++] = data;
+            if (rx_index >= rx_length)
+                rx_state = 4u;
+            break;
+
+        case 4u:
+            if (data != (unsigned char)(0x0000u >> 8))
+                rx_error = 1;
+            rx_state = 5u;
+            break;
+
+        default:
+
+            if (!rx_error && data == (unsigned char)0x0000u)
+            {
+                if (rx_command == 0x04u && rx_length == 1u)
+                {
+                    command_pwm = rx_data[0];
+                    flag_command_pwm = 1;
+                }
+                else if (rx_command == 0x05u && rx_length == 4u)
+                {
+                    for (i = 0u; i < 4u; ++i)
+                        command_LEDs[i] = rx_data[i];
+                    flag_command_LEDs = 1;
+                }
+            }
+            rx_state = 0u;
+            break;
+        }
+    }
+
+
     if (INTCONbits.T0IE && INTCONbits.T0IF)
     {
+
+        if (rx_state != 0u && ++rx_idle_ticks >= 5u)
+            rx_state = 0u;
+
         TMR0 = 112u;
 
 
@@ -3001,6 +3098,7 @@ void main(void)
     init_system();
 
 
+    PIE1bits.RCIE = 1;
     INTCONbits.PEIE = 1;
     INTCONbits.GIE = 1;
 
@@ -3025,6 +3123,7 @@ void main(void)
 
     while (1)
     {
+
 
 
 

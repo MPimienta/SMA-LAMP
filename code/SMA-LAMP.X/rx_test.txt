@@ -1,0 +1,4 @@
+wait 500 ms
+AA 01 04 4B 00 00
+wait 100 ms
+AA 04 05 FF 80 AA 1F 00 00

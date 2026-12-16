@@ -2584,9 +2584,11 @@ void init_USART(void)
     TXSTAbits.SYNC = 0;
     TXSTAbits.TX9 = 0;
 
+    RCSTAbits.RX9 = 0;
+
     PIE1bits.TXIE = 0;
     PIE1bits.RCIE = 0;
-    RCSTAbits.CREN = 0;
+    RCSTAbits.CREN = 1;
 
     RCSTAbits.SPEN = 1;
 
@@ -2594,10 +2596,17 @@ void init_USART(void)
     TXSTAbits.TXEN = 1;
 }
 
+
 unsigned char read_data(void)
 {
+    if (RCSTAbits.OERR)
+    {
 
-    return 0;
+
+        RCSTAbits.CREN = 0;
+        RCSTAbits.CREN = 1;
+    }
+    return RCREG;
 }
 
 void send_data(unsigned char data)
