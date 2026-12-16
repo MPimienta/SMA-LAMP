@@ -37,6 +37,49 @@
 #include "pwm_manager.h"
 #include "eeprom_manager.h"
 
+// Noise categories (Main-Control constraints)
+#define NOISE_LOW   0       // 0 <= noise <= 400
+#define NOISE_MID   1       // 401 <= noise <= 900
+#define NOISE_HIGH  2       // 900 < noise
+
+// TMR0 tick = 10 ms: Fcy = 7.3728 MHz / 4 = 1.8432 MHz, prescaler 1:128 -> 144 counts * 128 = 18432 cycles = 10 ms (exact)
+#define TMR0_PRELOAD 112    // 256 - 144
+
+#define TICKS_1S  100       // 100 ticks of 10 ms = 1 s
+#define TICKS_5S  500       // 500 ticks of 10 ms = 5 s
+
+// Main-Control attributes (only used inside this module)
+static volatile bool flag_10ms = false;
+static volatile bool flag_1s = false;
+static volatile bool flag_5s = false;
+static unsigned int counter_TMR0 = 0;
+static volatile bool flag_command_pwm = false;
+static volatile bool flag_command_LEDs = false;
+
+static unsigned char temperature = 0;   // ºC
+static unsigned int noise = 0;          // ADC reading
+static unsigned char max_noise_cat = NOISE_LOW;
+static unsigned int humidity = 0;       // %
+static unsigned int luminosity = 0;     // lx
+static unsigned int co2 = 0;            // ppm
+
+static unsigned char last_pwm = 0;      // 0 - 100 %
+static unsigned char last_LED_red = 0;  // 0 - 255
+static unsigned char last_LED_green = 0;
+static unsigned char last_LED_blue = 0;
+static unsigned char last_LED_bright = 0; // 0 - 31
+
+// Inspect these flags in the debugger when checking startup persistence.
+volatile bool config_restored;
+volatile bool config_saved;
+volatile bool leds_applied;
+
+void init_ports(void)
+{
+    // Keep the fan off; full PWM control is a separate, unfinished module.
+    PORTCbits.RC2 = 0;
+    TRISCbits.TRISC2 = 0;
+}
 // 144 * 128 instruction cycles = 10 ms nominal at Fosc = 7.3728 MHz.
 // Interrupt entry/reload latency adds a small measured timing error.
 #define TMR0_PRELOAD 112u
@@ -77,12 +120,14 @@ static void init_system(void)
 {
     INTCONbits.GIE = 0;
     INTCONbits.PEIE = 0;
+    init_ports();
     init_USART();
     adc_init();
     i2c_init();
     spi_init();
     pwm_init();
     init_EEPROM();
+    // Timer0 starts after EEPROM restoration and the first LED frame.
     init_TMR0();
     INTCONbits.GIE = 1;
     // Timer0 continues sampling noise during the light sensor's integration wait.
@@ -277,6 +322,41 @@ static void report_sensors(void)
 
 void main(void)
 {
+    init_system();
+
+    config_restored = load_last_config(&last_pwm, &last_LED_red,
+                                      &last_LED_green, &last_LED_blue,
+                                      &last_LED_bright);
+    config_saved = false;
+    if (!config_restored) {
+        last_pwm = EEPROM_DEFAULT_PWM;
+        last_LED_red = EEPROM_DEFAULT_RED;
+        last_LED_green = EEPROM_DEFAULT_GREEN;
+        last_LED_blue = EEPROM_DEFAULT_BLUE;
+        last_LED_bright = EEPROM_DEFAULT_BRIGHTNESS;
+        config_saved = save_config(last_pwm, last_LED_red, last_LED_green,
+                                   last_LED_blue, last_LED_bright);
+    }
+    leds_applied = spi_set_all_leds(last_LED_red, last_LED_green,
+                                   last_LED_blue, last_LED_bright);
+    // Strings only: avoid deep numeric printf calls on the eight-level stack.
+    if (config_restored)
+        printf("LEDs: restored EEPROM configuration\r\n");
+    else if (config_saved)
+        printf("LEDs: default white, brightness 16; saved to EEPROM\r\n");
+    else
+        printf("LEDs: default white, brightness 16; EEPROM save failed\r\n");
+    if (!leds_applied)
+        printf("LEDs: invalid brightness, frame not sent\r\n");
+
+    init_TMR0();
+    INTCONbits.GIE = 1;
+
+    while(1)
+    {
+        // TODO: Comandos -> flag_command_pwm / flag_command_LEDs
+
+        // TODO: MedirRuido -> on flag_10ms
     bool report_noise;
     bool noise_valid;
     bool report_slow;
