@@ -7,6 +7,8 @@
 # 1 "/opt/microchip/xc8/v4.00/pic/include/language_support.h" 1 3
 # 2 "<built-in>" 2
 # 1 "usart_manager.c" 2
+
+
 # 1 "./system.h" 1
 
 
@@ -2555,28 +2557,36 @@ extern __bank0 __bit __powerdown;
 extern __bank0 __bit __timeout;
 # 29 "/opt/microchip/xc8/v4.00/pic/include/xc.h" 2 3
 # 9 "./system.h" 2
-# 2 "usart_manager.c" 2
+# 4 "usart_manager.c" 2
 # 1 "./usart_manager.h" 1
 
 
 
 void init_USART(void);
+unsigned char read_data(void);
 void send_data(unsigned char data);
-# 3 "usart_manager.c" 2
+# 5 "usart_manager.c" 2
 
 void init_USART(void)
 {
+    TRISCbits.TRISC6 = 1;
+    TRISCbits.TRISC7 = 1;
     TXSTAbits.BRGH = 1;
     BAUDCTLbits.BRG16 = 1;
+    BAUDCTLbits.ABDEN = 0;
+    BAUDCTLbits.WUE = 0;
+    BAUDCTLbits.SCKP = 0;
 
 
-    SPBRGH = 0x02;
-    SPBRG = 0x08;
+    SPBRGH = 0x00;
+    SPBRG = 0xBF;
 
     TXSTAbits.SYNC = 0;
     TXSTAbits.TX9 = 0;
 
     PIE1bits.TXIE = 0;
+    PIE1bits.RCIE = 0;
+    RCSTAbits.CREN = 0;
 
     RCSTAbits.SPEN = 1;
 
@@ -2584,14 +2594,14 @@ void init_USART(void)
     TXSTAbits.TXEN = 1;
 }
 
-void send_data(unsigned char data)
+unsigned char read_data(void)
 {
-    while(!TXSTAbits.TRMT);
-    TXREG = data;
+
+    return 0;
 }
 
-
-void putch(char c)
+void send_data(unsigned char data)
 {
-    send_data(c);
+    while(!PIR1bits.TXIF);
+    TXREG = data;
 }

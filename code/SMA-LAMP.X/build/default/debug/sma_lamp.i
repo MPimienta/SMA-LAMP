@@ -2583,168 +2583,20 @@ extern __bank0 __bit __timeout;
 # 27 "sma_lamp.c" 2
 # 1 "/opt/microchip/xc8/v4.00/pic/include/c99/stdbool.h" 1 3
 # 28 "sma_lamp.c" 2
-# 1 "/opt/microchip/xc8/v4.00/pic/include/c99/stdio.h" 1 3
-# 24 "/opt/microchip/xc8/v4.00/pic/include/c99/stdio.h" 3
-# 1 "/opt/microchip/xc8/v4.00/pic/include/c99/bits/alltypes.h" 1 3
-# 12 "/opt/microchip/xc8/v4.00/pic/include/c99/bits/alltypes.h" 3
-typedef void * va_list[1];
 
-
-
-
-typedef void * __isoc_va_list[1];
-# 143 "/opt/microchip/xc8/v4.00/pic/include/c99/bits/alltypes.h" 3
-typedef short ssize_t;
-# 253 "/opt/microchip/xc8/v4.00/pic/include/c99/bits/alltypes.h" 3
-typedef long off_t;
-# 409 "/opt/microchip/xc8/v4.00/pic/include/c99/bits/alltypes.h" 3
-typedef struct _IO_FILE FILE;
-# 25 "/opt/microchip/xc8/v4.00/pic/include/c99/stdio.h" 2 3
-# 52 "/opt/microchip/xc8/v4.00/pic/include/c99/stdio.h" 3
-typedef union _G_fpos64_t {
- char __opaque[16];
- double __align;
-} fpos_t;
-
-extern FILE *const stdin;
-extern FILE *const stdout;
-extern FILE *const stderr;
-
-
-
-
-
-FILE *fopen(const char *restrict, const char *restrict);
-FILE *freopen(const char *restrict, const char *restrict, FILE *restrict);
-int fclose(FILE *);
-
-int remove(const char *);
-int rename(const char *, const char *);
-
-int feof(FILE *);
-int ferror(FILE *);
-int fflush(FILE *);
-void clearerr(FILE *);
-
-int fseek(FILE *, long, int);
-long ftell(FILE *);
-void rewind(FILE *);
-
-int fgetpos(FILE *restrict, fpos_t *restrict);
-int fsetpos(FILE *, const fpos_t *);
-
-size_t fread(void *restrict, size_t, size_t, FILE *restrict);
-size_t fwrite(const void *restrict, size_t, size_t, FILE *restrict);
-
-int fgetc(FILE *);
-int getc(FILE *);
-int getchar(void);
-
-
-
-
-
-int ungetc(int, FILE *);
-int getch(void);
-
-int fputc(int, FILE *);
-int putc(int, FILE *);
-int putchar(int);
-
-
-
-
-
-void putch(char);
-
-char *fgets(char *restrict, int, FILE *restrict);
-
-char *gets(char *);
-
-
-int fputs(const char *restrict, FILE *restrict);
-int puts(const char *);
-
-__attribute__((__format__(__printf__, 1, 2)))
-int printf(const char *restrict, ...);
-__attribute__((__format__(__printf__, 2, 3)))
-int fprintf(FILE *restrict, const char *restrict, ...);
-__attribute__((__format__(__printf__, 2, 3)))
-int sprintf(char *restrict, const char *restrict, ...);
-__attribute__((__format__(__printf__, 3, 4)))
-int snprintf(char *restrict, size_t, const char *restrict, ...);
-
-__attribute__((__format__(__printf__, 1, 0)))
-int vprintf(const char *restrict, __isoc_va_list);
-int vfprintf(FILE *restrict, const char *restrict, __isoc_va_list);
-__attribute__((__format__(__printf__, 2, 0)))
-int vsprintf(char *restrict, const char *restrict, __isoc_va_list);
-__attribute__((__format__(__printf__, 3, 0)))
-int vsnprintf(char *restrict, size_t, const char *restrict, __isoc_va_list);
-
-__attribute__((__format__(__scanf__, 1, 2)))
-int scanf(const char *restrict, ...);
-__attribute__((__format__(__scanf__, 2, 3)))
-int fscanf(FILE *restrict, const char *restrict, ...);
-__attribute__((__format__(__scanf__, 2, 3)))
-int sscanf(const char *restrict, const char *restrict, ...);
-
-__attribute__((__format__(__scanf__, 1, 0)))
-int vscanf(const char *restrict, __isoc_va_list);
-int vfscanf(FILE *restrict, const char *restrict, __isoc_va_list);
-__attribute__((__format__(__scanf__, 2, 0)))
-int vsscanf(const char *restrict, const char *restrict, __isoc_va_list);
-
-void perror(const char *);
-
-int setvbuf(FILE *restrict, char *restrict, int, size_t);
-void setbuf(FILE *restrict, char *restrict);
-
-char *tmpnam(char *);
-FILE *tmpfile(void);
-
-
-
-
-FILE *fmemopen(void *restrict, size_t, const char *restrict);
-FILE *open_memstream(char **, size_t *);
-FILE *fdopen(int, const char *);
-FILE *popen(const char *, const char *);
-int pclose(FILE *);
-int fileno(FILE *);
-int fseeko(FILE *, off_t, int);
-off_t ftello(FILE *);
-int dprintf(int, const char *restrict, ...);
-int vdprintf(int, const char *restrict, __isoc_va_list);
-void flockfile(FILE *);
-int ftrylockfile(FILE *);
-void funlockfile(FILE *);
-int getc_unlocked(FILE *);
-int getchar_unlocked(void);
-int putc_unlocked(int, FILE *);
-int putchar_unlocked(int);
-ssize_t getdelim(char **restrict, size_t *restrict, int, FILE *restrict);
-ssize_t getline(char **restrict, size_t *restrict, FILE *restrict);
-int renameat(int, const char *, int, const char *);
-char *ctermid(char *);
-
-
-
-
-
-
-
-char *tempnam(const char *, const char *);
-# 29 "sma_lamp.c" 2
 
 # 1 "./usart_manager.h" 1
 
 
 
 void init_USART(void);
+unsigned char read_data(void);
 void send_data(unsigned char data);
 # 31 "sma_lamp.c" 2
 # 1 "./adc_manager.h" 1
+
+
+
 
 
 
@@ -2753,6 +2605,50 @@ unsigned int adc_read_noise(void);
 unsigned int adc_read_temperature(void);
 unsigned int adc_read_humidity(void);
 # 32 "sma_lamp.c" 2
+# 1 "./i2c_control.h" 1
+# 31 "./i2c_control.h"
+extern uint8_t i2c_fault_operation;
+extern uint8_t i2c_fault_phase;
+extern uint8_t i2c_fault_tx;
+extern uint8_t i2c_fault_portc;
+extern uint8_t i2c_fault_sspstat;
+extern uint8_t i2c_fault_sspcon2;
+
+void i2c_init(void);
+
+
+uint8_t i2c_get_error(void);
+_Bool i2c_start(void);
+_Bool i2c_stop(void);
+_Bool i2c_rstart(void);
+_Bool i2c_write(uint8_t data);
+
+
+_Bool i2c_read(uint8_t master_ack, uint8_t *data);
+# 33 "sma_lamp.c" 2
+# 1 "./spi_manager.h" 1
+# 10 "./spi_manager.h"
+void spi_init(void);
+
+
+char spi_write_read(char one_byte);
+# 34 "sma_lamp.c" 2
+# 1 "./pwm_manager.h" 1
+# 29 "./pwm_manager.h"
+void pwm_init(void);
+void pwm_update_duty_cycle(unsigned char duty_cycle);
+# 35 "sma_lamp.c" 2
+# 1 "./eeprom_manager.h" 1
+# 15 "./eeprom_manager.h"
+void init_EEPROM(void);
+
+
+
+
+
+_Bool load_last_config(unsigned char *pwm,
+                      unsigned char *red, unsigned char *green,
+                      unsigned char *blue, unsigned char *bright);
 
 
 
@@ -2760,68 +2656,401 @@ unsigned int adc_read_humidity(void);
 
 
 
-
+_Bool update_LEDs(unsigned char red, unsigned char green,
+                 unsigned char blue, unsigned char bright);
+_Bool update_PWM(unsigned char pwm);
+# 36 "sma_lamp.c" 2
+# 93 "sma_lamp.c"
 static volatile _Bool flag_10ms = 0;
 static volatile _Bool flag_1s = 0;
 static volatile _Bool flag_5s = 0;
 static unsigned int counter_TMR0 = 0;
+static volatile _Bool flag_command_pwm = 0;
+static volatile _Bool flag_command_LEDs = 0;
+
+static unsigned int temperature = 0xFFFFu;
+static unsigned int noise = 0;
+static unsigned char max_noise_cat = 0u;
+static unsigned int humidity = 0xFFFFu;
+static unsigned int luminosity = 0xFFFFu;
+static unsigned int co2 = 0xFFFFu;
+
+static unsigned char last_pwm = 0;
+static unsigned char last_LED_red = 0;
+static unsigned char last_LED_green = 0;
+static unsigned char last_LED_blue = 0;
+static unsigned char last_LED_bright = 0;
+
+static _Bool light_configured = 0;
+static unsigned char iaq_status = 0xFFu;
+
+
+
+
 
 void init_ports(void)
 {
+
+    PORTCbits.RC2 = 0;
+    TRISCbits.TRISC2 = 0;
 }
 
 void init_TMR0(void)
 {
     OPTION_REGbits.T0CS = 0;
     OPTION_REGbits.PSA = 0;
-    OPTION_REGbits.PS = 0b111;
-    TMR0 = 61;
+    OPTION_REGbits.PS = 0b110;
+    TMR0 = 112u;
     INTCONbits.T0IF = 0;
     INTCONbits.T0IE = 1;
 }
 
+
+
+
+
+unsigned char convert_noise(unsigned int adc_value)
+{
+    if (adc_value <= 400u)
+        return 0u;
+    if (adc_value <= 900u)
+        return 1u;
+    return 2u;
+}
+
+
+unsigned int convert_temp(unsigned int adc_value)
+{
+    uint32_t celsius;
+
+    if (adc_value > 1023u)
+        return 0xFFFFu;
+
+
+    celsius = ((uint32_t)adc_value * 5000UL + 5120UL) / 10240UL;
+    return celsius > 150u ? 0xFFFFu : (unsigned int)celsius;
+}
+
+
+unsigned int convert_humidity(unsigned int adc_value, unsigned int temp_c)
+{
+    int32_t numerator;
+    uint32_t sensor_rh_centi;
+    uint32_t correction;
+    uint32_t result;
+
+    if (adc_value > 1023u || temp_c > 85u)
+        return 0xFFFFu;
+
+
+
+    numerator = (int32_t)((uint32_t)adc_value * 10000UL) - 1638400L;
+    if (numerator <= 0L)
+        return 0u;
+    sensor_rh_centi = ((uint32_t)numerator * 100UL + 31744UL) / 63488UL;
+
+
+    correction = 10546UL - ((uint32_t)temp_c * 216UL) / 10UL;
+    result = (sensor_rh_centi * 100UL + correction / 2UL) / correction;
+    return (unsigned int)(result > 100UL ? 100UL : result);
+}
+
+
+
+
+
+static _Bool configure_light(void)
+{
+    uint8_t step;
+    _Bool success;
+    _Bool stopped;
+
+    light_configured = 0;
+
+
+    for (step = 0u; step < 3u; ++step)
+    {
+        if (!i2c_start())
+            return 0;
+        success = i2c_write(0x20u)
+               && i2c_write(step == 1u ? 0x03u : 0x00u)
+               && i2c_write(step == 0u ? 1u : 0u)
+               && i2c_write(step == 1u ? 0u : 0x10u);
+        stopped = i2c_stop();
+        if (!success || !stopped)
+            return 0;
+    }
+
+    _delay((unsigned long)((3)*(7372800/4000.0)));
+    _delay((unsigned long)((100)*(7372800/4000.0)));
+    light_configured = 1;
+    return 1;
+}
+
+static _Bool read_luminosity(uint16_t *lux)
+{
+    uint8_t low;
+    uint8_t high;
+    uint16_t raw;
+    _Bool success;
+    _Bool stopped;
+    float converted;
+
+    if (!light_configured && !configure_light())
+        return 0;
+    if (!i2c_start())
+    {
+        light_configured = 0;
+        return 0;
+    }
+    success = i2c_write(0x20u) && i2c_write(0x04u)
+           && i2c_rstart() && i2c_write(0x21u)
+           && i2c_read(1u, &low) && i2c_read(0u, &high);
+    stopped = i2c_stop();
+    if (!success || !stopped)
+    {
+        light_configured = 0;
+        return 0;
+    }
+    raw = (uint16_t)low | ((uint16_t)high << 8);
+    if (raw == 0xFFFFu)
+        return 0;
+
+
+    converted = (float)raw * 0.4608f;
+    if (converted > 1000.0f)
+    {
+        converted = converted * (1.0023f + converted * (8.1488e-5f
+                  + converted * (-9.3924e-9f + converted * 6.0135e-13f)));
+    }
+    *lux = (converted >= (float)65534u) ? 65534u : (uint16_t)(converted + 0.5f);
+    return 1;
+}
+
+static _Bool read_co2(uint16_t *ppm)
+{
+    uint8_t high;
+    uint8_t low;
+    uint8_t status;
+    _Bool success;
+    _Bool stopped;
+
+    if (!i2c_start())
+        return 0;
+
+    success = i2c_write(0xB5u)
+           && i2c_read(1u, &high)
+           && i2c_read(1u, &low)
+           && i2c_read(0u, &status);
+    stopped = i2c_stop();
+    if (!success || !stopped)
+        return 0;
+
+    iaq_status = status;
+    if (status != 0x00u)
+        return 0;
+    *ppm = ((uint16_t)high << 8) | low;
+    return 1;
+}
+
+
+
+
+
+
+static _Bool configure_LEDs(uint8_t red, uint8_t green, uint8_t blue, uint8_t bright)
+{
+    uint8_t index;
+    uint8_t header;
+
+    if (bright > 31u)
+        return 0;
+    header = 0xE0u | bright;
+
+    for (index = 0u; index < 4u; ++index)
+        spi_write_read(0);
+
+    for (index = 0u; index < 255u; ++index)
+    {
+        spi_write_read((char)header);
+        spi_write_read((char)blue);
+        spi_write_read((char)green);
+        spi_write_read((char)red);
+    }
+
+
+    for (index = 0u; index < (4u + (255u + 15u) / 16u); ++index)
+        spi_write_read(0);
+    return 1;
+}
+
+
+
+
+
+static void send_frame(uint8_t command, uint16_t value, uint8_t length)
+{
+    send_data(0xAAu);
+    send_data(length);
+    send_data(command);
+    if (length == 2u)
+        send_data((uint8_t)(value >> 8));
+    send_data((uint8_t)value);
+    send_data((uint8_t)(0x0000u >> 8));
+    send_data((uint8_t)0x0000u);
+}
+
+
+
+
+
+void init_system(void)
+{
+    INTCONbits.GIE = 0;
+    init_ports();
+    init_USART();
+    init_TMR0();
+    adc_init();
+    i2c_init();
+    spi_init();
+    pwm_init();
+    init_EEPROM();
+    (void)configure_light();
+}
+
+
+static void read_noise_and_update_max(void)
+{
+    unsigned char category;
+
+    noise = adc_read_noise();
+    if (noise == 0xFFFFu)
+        return;
+    category = convert_noise(noise);
+    if (category > max_noise_cat)
+        max_noise_cat = category;
+}
+
+
+static void read_sensors(void)
+{
+    uint16_t value;
+
+    co2 = read_co2(&value) ? value : 0xFFFFu;
+
+    temperature = convert_temp(adc_read_temperature());
+    if (temperature != 0xFFFFu)
+        humidity = convert_humidity(adc_read_humidity(), temperature);
+    else
+        humidity = 0xFFFFu;
+
+    luminosity = read_luminosity(&value) ? value : 0xFFFFu;
+}
+
+
+static void send_measurements_USART(void)
+{
+    if (co2 != 0xFFFFu)
+        send_frame(0x02u, co2, 2u);
+    if (humidity != 0xFFFFu)
+        send_frame(0x03u, humidity, 2u);
+    if (temperature != 0xFFFFu)
+        send_frame(0x06u, temperature, 1u);
+    if (luminosity != 0xFFFFu)
+        send_frame(0x01u, luminosity, 2u);
+}
+
+
+
+
+
 void __attribute__((picinterrupt(("")))) INT_TMR0(void)
 {
-    TMR0 = 61;
-
-    flag_10ms = 1;
-    counter_TMR0++;
-
-    if (counter_TMR0 % 100 == 0)
+    if (INTCONbits.T0IE && INTCONbits.T0IF)
     {
-        flag_1s = 1;
-    }
+        TMR0 = 112u;
 
-    if (counter_TMR0 >= 500)
-    {
-        flag_5s = 1;
-        counter_TMR0 = 0;
-    }
 
-    INTCONbits.T0IF = 0;
+        flag_10ms = 1;
+        counter_TMR0++;
+
+        if (counter_TMR0 % 100u == 0u)
+        {
+            flag_1s = 1;
+        }
+
+        if (counter_TMR0 >= 500u)
+        {
+            flag_5s = 1;
+            counter_TMR0 = 0;
+        }
+
+        INTCONbits.T0IF = 0;
+    }
 }
+
+
+
+
 
 void main(void)
 {
-    init_ports();
-    init_USART();
-    adc_init();
-    init_TMR0();
+    _Bool config;
 
+
+    init_system();
+
+
+    INTCONbits.PEIE = 1;
     INTCONbits.GIE = 1;
 
-    while(1)
-    {
-        if (flag_1s == 1)
-        {
-            printf("Hola_1s\r\n");
-            flag_1s = 0;
-        }
 
-        if(flag_5s == 1)
+    config = load_last_config(&last_pwm, &last_LED_red, &last_LED_green,
+                              &last_LED_blue, &last_LED_bright);
+    if (!config)
+    {
+
+        last_pwm = 0u;
+        last_LED_red = 255u;
+        last_LED_green = 255u;
+        last_LED_blue = 255u;
+        last_LED_bright = 16u;
+        (void)update_LEDs(last_LED_red, last_LED_green, last_LED_blue, last_LED_bright);
+        (void)update_PWM(last_pwm);
+    }
+
+    (void)configure_LEDs(last_LED_red, last_LED_green, last_LED_blue, last_LED_bright);
+    pwm_update_duty_cycle(last_pwm);
+
+
+    while (1)
+    {
+
+
+
+
+
+        if (flag_10ms)
         {
-            printf("HOLA_5S\r\n");
-            flag_5s = 0;
+
+            read_noise_and_update_max();
+            flag_10ms = 0;
+
+            if (flag_1s)
+            {
+
+                send_frame(0x00u, max_noise_cat, 1u);
+                max_noise_cat = 0u;
+                flag_1s = 0;
+
+                if (flag_5s)
+                {
+
+                    read_sensors();
+                    flag_5s = 0;
+                    send_measurements_USART();
+                }
+            }
         }
     }
 }

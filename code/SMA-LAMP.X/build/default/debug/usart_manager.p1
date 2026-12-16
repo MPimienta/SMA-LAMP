@@ -1,5 +1,16 @@
 Version 4.0 HI-TECH Software Intermediate Code
-"2404 /opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h
+"1467 /opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1467:     struct {
+[s S59 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S59 . TRISC0 TRISC1 TRISC2 TRISC3 TRISC4 TRISC5 TRISC6 TRISC7 ]
+"1466
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1466: typedef union {
+[u S58 `S59 1 ]
+[n S58 . . ]
+"1478
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1478: extern volatile TRISCbits_t TRISCbits __attribute__((address(0x087)));
+[v _TRISCbits `VS58 ~T0 @X0 0 e@135 ]
+"2404
 [; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2404:     struct {
 [s S99 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
 [n S99 . TX9D TRMT BRGH SENDB SYNC TXEN TX9 CSRC ]
@@ -69,6 +80,17 @@ Version 4.0 HI-TECH Software Intermediate Code
 "989
 [; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 989: extern volatile RCSTAbits_t RCSTAbits __attribute__((address(0x018)));
 [v _RCSTAbits `VS38 ~T0 @X0 0 e@24 ]
+"464
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 464:     struct {
+[s S21 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S21 . TMR1IF TMR2IF CCP1IF SSPIF TXIF RCIF ADIF ]
+"463
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 463: typedef union {
+[u S20 `S21 1 ]
+[n S20 . . ]
+"474
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 474: extern volatile PIR1bits_t PIR1bits __attribute__((address(0x00C)));
+[v _PIR1bits `VS20 ~T0 @X0 0 e@12 ]
 "1054
 [; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1054: extern volatile unsigned char TXREG __attribute__((address(0x019)));
 [v _TXREG `Vuc ~T0 @X0 0 e@25 ]
@@ -300,92 +322,109 @@ Version 4.0 HI-TECH Software Intermediate Code
 "3370
 [; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3370: __asm("EECON2 equ 018Dh");
 [; <" EECON2 equ 018Dh ;# ">
-"4 usart_manager.c
-[; ;usart_manager.c: 4: void init_USART(void)
+"6 usart_manager.c
+[; ;usart_manager.c: 6: void init_USART(void)
 [v _init_USART `(v ~T0 @X0 1 ef ]
-"5
-[; ;usart_manager.c: 5: {
+"7
+[; ;usart_manager.c: 7: {
 {
 [e :U _init_USART ]
 [f ]
-"6
-[; ;usart_manager.c: 6:     TXSTAbits.BRGH = 1;
-[e = . . _TXSTAbits 0 2 -> -> 1 `i `uc ]
-"7
-[; ;usart_manager.c: 7:     BAUDCTLbits.BRG16 = 1;
-[e = . . _BAUDCTLbits 0 3 -> -> 1 `i `uc ]
+"8
+[; ;usart_manager.c: 8:     TRISCbits.TRISC6 = 1;
+[e = . . _TRISCbits 0 6 -> -> 1 `i `uc ]
+"9
+[; ;usart_manager.c: 9:     TRISCbits.TRISC7 = 1;
+[e = . . _TRISCbits 0 7 -> -> 1 `i `uc ]
 "10
-[; ;usart_manager.c: 10:     SPBRGH = 0x02;
-[e = _SPBRGH -> -> 2 `i `uc ]
+[; ;usart_manager.c: 10:     TXSTAbits.BRGH = 1;
+[e = . . _TXSTAbits 0 2 -> -> 1 `i `uc ]
 "11
-[; ;usart_manager.c: 11:     SPBRG = 0x08;
-[e = _SPBRG -> -> 8 `i `uc ]
+[; ;usart_manager.c: 11:     BAUDCTLbits.BRG16 = 1;
+[e = . . _BAUDCTLbits 0 3 -> -> 1 `i `uc ]
+"12
+[; ;usart_manager.c: 12:     BAUDCTLbits.ABDEN = 0;
+[e = . . _BAUDCTLbits 0 0 -> -> 0 `i `uc ]
 "13
-[; ;usart_manager.c: 13:     TXSTAbits.SYNC = 0;
-[e = . . _TXSTAbits 0 4 -> -> 0 `i `uc ]
+[; ;usart_manager.c: 13:     BAUDCTLbits.WUE = 0;
+[e = . . _BAUDCTLbits 0 1 -> -> 0 `i `uc ]
 "14
-[; ;usart_manager.c: 14:     TXSTAbits.TX9 = 0;
-[e = . . _TXSTAbits 0 6 -> -> 0 `i `uc ]
-"16
-[; ;usart_manager.c: 16:     PIE1bits.TXIE = 0;
-[e = . . _PIE1bits 0 4 -> -> 0 `i `uc ]
+[; ;usart_manager.c: 14:     BAUDCTLbits.SCKP = 0;
+[e = . . _BAUDCTLbits 0 4 -> -> 0 `i `uc ]
+"17
+[; ;usart_manager.c: 17:     SPBRGH = 0x00;
+[e = _SPBRGH -> -> 0 `i `uc ]
 "18
-[; ;usart_manager.c: 18:     RCSTAbits.SPEN = 1;
-[e = . . _RCSTAbits 0 7 -> -> 1 `i `uc ]
+[; ;usart_manager.c: 18:     SPBRG = 0xBF;
+[e = _SPBRG -> -> 191 `i `uc ]
 "20
-[; ;usart_manager.c: 20:     TXSTAbits.TXEN = 0;
-[e = . . _TXSTAbits 0 5 -> -> 0 `i `uc ]
+[; ;usart_manager.c: 20:     TXSTAbits.SYNC = 0;
+[e = . . _TXSTAbits 0 4 -> -> 0 `i `uc ]
 "21
-[; ;usart_manager.c: 21:     TXSTAbits.TXEN = 1;
+[; ;usart_manager.c: 21:     TXSTAbits.TX9 = 0;
+[e = . . _TXSTAbits 0 6 -> -> 0 `i `uc ]
+"23
+[; ;usart_manager.c: 23:     PIE1bits.TXIE = 0;
+[e = . . _PIE1bits 0 4 -> -> 0 `i `uc ]
+"24
+[; ;usart_manager.c: 24:     PIE1bits.RCIE = 0;
+[e = . . _PIE1bits 0 5 -> -> 0 `i `uc ]
+"25
+[; ;usart_manager.c: 25:     RCSTAbits.CREN = 0;
+[e = . . _RCSTAbits 0 4 -> -> 0 `i `uc ]
+"27
+[; ;usart_manager.c: 27:     RCSTAbits.SPEN = 1;
+[e = . . _RCSTAbits 0 7 -> -> 1 `i `uc ]
+"29
+[; ;usart_manager.c: 29:     TXSTAbits.TXEN = 0;
+[e = . . _TXSTAbits 0 5 -> -> 0 `i `uc ]
+"30
+[; ;usart_manager.c: 30:     TXSTAbits.TXEN = 1;
 [e = . . _TXSTAbits 0 5 -> -> 1 `i `uc ]
-"22
-[; ;usart_manager.c: 22: }
+"31
+[; ;usart_manager.c: 31: }
 [e :UE 138 ]
 }
-"24
-[; ;usart_manager.c: 24: void send_data(unsigned char data)
-[v _send_data `(v ~T0 @X0 1 ef1`uc ]
-"25
-[; ;usart_manager.c: 25: {
+"33
+[; ;usart_manager.c: 33: unsigned char read_data(void)
+[v _read_data `(uc ~T0 @X0 1 ef ]
+"34
+[; ;usart_manager.c: 34: {
 {
-[e :U _send_data ]
-"24
-[; ;usart_manager.c: 24: void send_data(unsigned char data)
-[v _data `uc ~T0 @X0 1 r1 ]
-"25
-[; ;usart_manager.c: 25: {
+[e :U _read_data ]
 [f ]
-"26
-[; ;usart_manager.c: 26:     while(!TXSTAbits.TRMT);
-[e $U 140  ]
-[e :U 141 ]
-[e :U 140 ]
-[e $ ! != -> . . _TXSTAbits 0 1 `i -> 0 `i 141  ]
-[e :U 142 ]
-"27
-[; ;usart_manager.c: 27:     TXREG = data;
-[e = _TXREG _data ]
-"28
-[; ;usart_manager.c: 28: }
+"36
+[; ;usart_manager.c: 36:     return 0;
+[e ) -> -> 0 `i `uc ]
+[e $UE 139  ]
+"37
+[; ;usart_manager.c: 37: }
 [e :UE 139 ]
 }
-"31
-[; ;usart_manager.c: 31: void putch(char c)
-[v _putch `(v ~T0 @X0 1 ef1`uc ]
-"32
-[; ;usart_manager.c: 32: {
+"39
+[; ;usart_manager.c: 39: void send_data(unsigned char data)
+[v _send_data `(v ~T0 @X0 1 ef1`uc ]
+"40
+[; ;usart_manager.c: 40: {
 {
-[e :U _putch ]
-"31
-[; ;usart_manager.c: 31: void putch(char c)
-[v _c `uc ~T0 @X0 1 r1 ]
-"32
-[; ;usart_manager.c: 32: {
+[e :U _send_data ]
+"39
+[; ;usart_manager.c: 39: void send_data(unsigned char data)
+[v _data `uc ~T0 @X0 1 r1 ]
+"40
+[; ;usart_manager.c: 40: {
 [f ]
-"33
-[; ;usart_manager.c: 33:     send_data(c);
-[e ( _send_data (1 -> _c `uc ]
-"34
-[; ;usart_manager.c: 34: }
-[e :UE 143 ]
+"41
+[; ;usart_manager.c: 41:     while(!PIR1bits.TXIF);
+[e $U 141  ]
+[e :U 142 ]
+[e :U 141 ]
+[e $ ! != -> . . _PIR1bits 0 4 `i -> 0 `i 142  ]
+[e :U 143 ]
+"42
+[; ;usart_manager.c: 42:     TXREG = data;
+[e = _TXREG _data ]
+"43
+[; ;usart_manager.c: 43: }
+[e :UE 140 ]
 }

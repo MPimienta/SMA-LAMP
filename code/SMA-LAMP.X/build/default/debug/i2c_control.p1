@@ -1,0 +1,1345 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"290 /opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 290: extern volatile unsigned char PORTC __attribute__((address(0x007)));
+[v _PORTC `Vuc ~T0 @X0 0 e@7 ]
+"2019
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2019: extern volatile unsigned char SSPSTAT __attribute__((address(0x094)));
+[v _SSPSTAT `Vuc ~T0 @X0 0 e@148 ]
+"1821
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1821: extern volatile unsigned char SSPCON2 __attribute__((address(0x091)));
+[v _SSPCON2 `Vuc ~T0 @X0 0 e@145 ]
+"1550
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1550:     struct {
+[s S63 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S63 . TMR1IE TMR2IE CCP1IE SSPIE TXIE RCIE ADIE ]
+"1549
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1549: typedef union {
+[u S62 `S63 1 ]
+[n S62 . . ]
+"1560
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1560: extern volatile PIE1bits_t PIE1bits __attribute__((address(0x08C)));
+[v _PIE1bits `VS62 ~T0 @X0 0 e@140 ]
+"1606
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1606:     struct {
+[s S65 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S65 . CCP2IE . ULPWUIE BCLIE EEIE C1IE C2IE OSFIE ]
+"1605
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1605: typedef union {
+[u S64 `S65 1 ]
+[n S64 . . ]
+"1617
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1617: extern volatile PIE2bits_t PIE2bits __attribute__((address(0x08D)));
+[v _PIE2bits `VS64 ~T0 @X0 0 e@141 ]
+"777
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 777:     struct {
+[s S32 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S32 . SSPM CKP SSPEN SSPOV WCOL ]
+"784
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 784:     struct {
+[s S33 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S33 . SSPM0 SSPM1 SSPM2 SSPM3 ]
+"776
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 776: typedef union {
+[u S31 `S32 1 `S33 1 ]
+[n S31 . . . ]
+"791
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 791: extern volatile SSPCONbits_t SSPCONbits __attribute__((address(0x014)));
+[v _SSPCONbits `VS31 ~T0 @X0 0 e@20 ]
+"1467
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1467:     struct {
+[s S59 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S59 . TRISC0 TRISC1 TRISC2 TRISC3 TRISC4 TRISC5 TRISC6 TRISC7 ]
+"1466
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1466: typedef union {
+[u S58 `S59 1 ]
+[n S58 . . ]
+"1478
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1478: extern volatile TRISCbits_t TRISCbits __attribute__((address(0x087)));
+[v _TRISCbits `VS58 ~T0 @X0 0 e@135 ]
+"764
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 764: extern volatile unsigned char SSPBUF __attribute__((address(0x013)));
+[v _SSPBUF `Vuc ~T0 @X0 0 e@19 ]
+"2025
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2025:     struct {
+[s S82 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S82 . BF UA R_nW S P D_nA CKE SMP ]
+"2035
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2035:     struct {
+[s S83 :2 `uc 1 :1 `uc 1 :2 `uc 1 :1 `uc 1 ]
+[n S83 . . R . D ]
+"2041
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2041:     struct {
+[s S84 :2 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S84 . . I2C_READ I2C_START I2C_STOP I2C_DATA ]
+"2048
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2048:     struct {
+[s S85 :2 `uc 1 :1 `uc 1 :2 `uc 1 :1 `uc 1 ]
+[n S85 . . nW . nA ]
+"2054
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2054:     struct {
+[s S86 :2 `uc 1 :1 `uc 1 :2 `uc 1 :1 `uc 1 ]
+[n S86 . . nWRITE . nADDRESS ]
+"2060
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2060:     struct {
+[s S87 :2 `uc 1 :1 `uc 1 :2 `uc 1 :1 `uc 1 ]
+[n S87 . . R_W . D_A ]
+"2066
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2066:     struct {
+[s S88 :2 `uc 1 :1 `uc 1 :2 `uc 1 :1 `uc 1 ]
+[n S88 . . READ_WRITE . DATA_ADDRESS ]
+"2024
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2024: typedef union {
+[u S81 `S82 1 `S83 1 `S84 1 `S85 1 `S86 1 `S87 1 `S88 1 ]
+[n S81 . . . . . . . . ]
+"2073
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2073: extern volatile SSPSTATbits_t SSPSTATbits __attribute__((address(0x094)));
+[v _SSPSTATbits `VS81 ~T0 @X0 0 e@148 ]
+"1890
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1890: extern volatile unsigned char SSPADD __attribute__((address(0x093)));
+[v _SSPADD `Vuc ~T0 @X0 0 e@147 ]
+"771
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 771: extern volatile unsigned char SSPCON __attribute__((address(0x014)));
+[v _SSPCON `Vuc ~T0 @X0 0 e@20 ]
+"464
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 464:     struct {
+[s S21 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S21 . TMR1IF TMR2IF CCP1IF SSPIF TXIF RCIF ADIF ]
+"463
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 463: typedef union {
+[u S20 `S21 1 ]
+[n S20 . . ]
+"474
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 474: extern volatile PIR1bits_t PIR1bits __attribute__((address(0x00C)));
+[v _PIR1bits `VS20 ~T0 @X0 0 e@12 ]
+"520
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 520:     struct {
+[s S23 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S23 . CCP2IF . ULPWUIF BCLIF EEIF C1IF C2IF OSFIF ]
+"519
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 519: typedef union {
+[u S22 `S23 1 ]
+[n S22 . . ]
+"531
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 531: extern volatile PIR2bits_t PIR2bits __attribute__((address(0x00D)));
+[v _PIR2bits `VS22 ~T0 @X0 0 e@13 ]
+[v F164 `(v ~T0 @X0 1 tf1`ul ]
+"20 /opt/microchip/xc8/v4.00/pic/include/builtins.h
+[v __delay `JF164 ~T0 @X0 0 e ]
+[p i __delay ]
+"296 /opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 296:     struct {
+[s S14 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S14 . RC0 RC1 RC2 RC3 RC4 RC5 RC6 RC7 ]
+"295
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 295: typedef union {
+[u S13 `S14 1 ]
+[n S13 . . ]
+"307
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 307: extern volatile PORTCbits_t PORTCbits __attribute__((address(0x007)));
+[v _PORTCbits `VS13 ~T0 @X0 0 e@7 ]
+"1827
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1827:     struct {
+[s S76 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S76 . SEN RSEN PEN RCEN ACKEN ACKDT ACKSTAT GCEN ]
+"1826
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1826: typedef union {
+[u S75 `S76 1 ]
+[n S75 . . ]
+"1838
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1838: extern volatile SSPCON2bits_t SSPCON2bits __attribute__((address(0x091)));
+[v _SSPCON2bits `VS75 ~T0 @X0 0 e@145 ]
+"54 /opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 54: __asm("INDF equ 00h");
+[; <" INDF equ 00h ;# ">
+"61
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 61: __asm("TMR0 equ 01h");
+[; <" TMR0 equ 01h ;# ">
+"68
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 68: __asm("PCL equ 02h");
+[; <" PCL equ 02h ;# ">
+"75
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 75: __asm("STATUS equ 03h");
+[; <" STATUS equ 03h ;# ">
+"161
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 161: __asm("FSR equ 04h");
+[; <" FSR equ 04h ;# ">
+"168
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 168: __asm("PORTA equ 05h");
+[; <" PORTA equ 05h ;# ">
+"230
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 230: __asm("PORTB equ 06h");
+[; <" PORTB equ 06h ;# ">
+"292
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 292: __asm("PORTC equ 07h");
+[; <" PORTC equ 07h ;# ">
+"354
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 354: __asm("PORTE equ 09h");
+[; <" PORTE equ 09h ;# ">
+"375
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 375: __asm("PCLATH equ 0Ah");
+[; <" PCLATH equ 0Ah ;# ">
+"382
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 382: __asm("INTCON equ 0Bh");
+[; <" INTCON equ 0Bh ;# ">
+"460
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 460: __asm("PIR1 equ 0Ch");
+[; <" PIR1 equ 0Ch ;# ">
+"516
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 516: __asm("PIR2 equ 0Dh");
+[; <" PIR2 equ 0Dh ;# ">
+"573
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 573: __asm("TMR1 equ 0Eh");
+[; <" TMR1 equ 0Eh ;# ">
+"580
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 580: __asm("TMR1L equ 0Eh");
+[; <" TMR1L equ 0Eh ;# ">
+"587
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 587: __asm("TMR1H equ 0Fh");
+[; <" TMR1H equ 0Fh ;# ">
+"594
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 594: __asm("T1CON equ 010h");
+[; <" T1CON equ 010h ;# ">
+"688
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 688: __asm("TMR2 equ 011h");
+[; <" TMR2 equ 011h ;# ">
+"695
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 695: __asm("T2CON equ 012h");
+[; <" T2CON equ 012h ;# ">
+"766
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 766: __asm("SSPBUF equ 013h");
+[; <" SSPBUF equ 013h ;# ">
+"773
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 773: __asm("SSPCON equ 014h");
+[; <" SSPCON equ 014h ;# ">
+"843
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 843: __asm("CCPR1 equ 015h");
+[; <" CCPR1 equ 015h ;# ">
+"850
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 850: __asm("CCPR1L equ 015h");
+[; <" CCPR1L equ 015h ;# ">
+"857
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 857: __asm("CCPR1H equ 016h");
+[; <" CCPR1H equ 016h ;# ">
+"864
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 864: __asm("CCP1CON equ 017h");
+[; <" CCP1CON equ 017h ;# ">
+"961
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 961: __asm("RCSTA equ 018h");
+[; <" RCSTA equ 018h ;# ">
+"1056
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1056: __asm("TXREG equ 019h");
+[; <" TXREG equ 019h ;# ">
+"1063
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1063: __asm("RCREG equ 01Ah");
+[; <" RCREG equ 01Ah ;# ">
+"1070
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1070: __asm("CCPR2 equ 01Bh");
+[; <" CCPR2 equ 01Bh ;# ">
+"1077
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1077: __asm("CCPR2L equ 01Bh");
+[; <" CCPR2L equ 01Bh ;# ">
+"1084
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1084: __asm("CCPR2H equ 01Ch");
+[; <" CCPR2H equ 01Ch ;# ">
+"1091
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1091: __asm("CCP2CON equ 01Dh");
+[; <" CCP2CON equ 01Dh ;# ">
+"1161
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1161: __asm("ADRESH equ 01Eh");
+[; <" ADRESH equ 01Eh ;# ">
+"1168
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1168: __asm("ADCON0 equ 01Fh");
+[; <" ADCON0 equ 01Fh ;# ">
+"1269
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1269: __asm("OPTION_REG equ 081h");
+[; <" OPTION_REG equ 081h ;# ">
+"1339
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1339: __asm("TRISA equ 085h");
+[; <" TRISA equ 085h ;# ">
+"1401
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1401: __asm("TRISB equ 086h");
+[; <" TRISB equ 086h ;# ">
+"1463
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1463: __asm("TRISC equ 087h");
+[; <" TRISC equ 087h ;# ">
+"1525
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1525: __asm("TRISE equ 089h");
+[; <" TRISE equ 089h ;# ">
+"1546
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1546: __asm("PIE1 equ 08Ch");
+[; <" PIE1 equ 08Ch ;# ">
+"1602
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1602: __asm("PIE2 equ 08Dh");
+[; <" PIE2 equ 08Dh ;# ">
+"1659
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1659: __asm("PCON equ 08Eh");
+[; <" PCON equ 08Eh ;# ">
+"1706
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1706: __asm("OSCCON equ 08Fh");
+[; <" OSCCON equ 08Fh ;# ">
+"1771
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1771: __asm("OSCTUNE equ 090h");
+[; <" OSCTUNE equ 090h ;# ">
+"1823
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1823: __asm("SSPCON2 equ 091h");
+[; <" SSPCON2 equ 091h ;# ">
+"1885
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1885: __asm("PR2 equ 092h");
+[; <" PR2 equ 092h ;# ">
+"1892
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1892: __asm("SSPADD equ 093h");
+[; <" SSPADD equ 093h ;# ">
+"1899
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1899: __asm("SSPMSK equ 093h");
+[; <" SSPMSK equ 093h ;# ">
+"1904
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1904: __asm("MSK equ 093h");
+[; <" MSK equ 093h ;# ">
+"2021
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2021: __asm("SSPSTAT equ 094h");
+[; <" SSPSTAT equ 094h ;# ">
+"2190
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2190: __asm("WPUB equ 095h");
+[; <" WPUB equ 095h ;# ">
+"2260
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2260: __asm("IOCB equ 096h");
+[; <" IOCB equ 096h ;# ">
+"2330
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2330: __asm("VRCON equ 097h");
+[; <" VRCON equ 097h ;# ">
+"2400
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2400: __asm("TXSTA equ 098h");
+[; <" TXSTA equ 098h ;# ">
+"2486
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2486: __asm("SPBRG equ 099h");
+[; <" SPBRG equ 099h ;# ">
+"2548
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2548: __asm("SPBRGH equ 09Ah");
+[; <" SPBRGH equ 09Ah ;# ">
+"2618
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2618: __asm("PWM1CON equ 09Bh");
+[; <" PWM1CON equ 09Bh ;# ">
+"2688
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2688: __asm("ECCPAS equ 09Ch");
+[; <" ECCPAS equ 09Ch ;# ">
+"2770
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2770: __asm("PSTRCON equ 09Dh");
+[; <" PSTRCON equ 09Dh ;# ">
+"2814
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2814: __asm("ADRESL equ 09Eh");
+[; <" ADRESL equ 09Eh ;# ">
+"2821
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2821: __asm("ADCON1 equ 09Fh");
+[; <" ADCON1 equ 09Fh ;# ">
+"2855
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2855: __asm("WDTCON equ 0105h");
+[; <" WDTCON equ 0105h ;# ">
+"2908
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2908: __asm("CM1CON0 equ 0107h");
+[; <" CM1CON0 equ 0107h ;# ">
+"2973
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2973: __asm("CM2CON0 equ 0108h");
+[; <" CM2CON0 equ 0108h ;# ">
+"3038
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3038: __asm("CM2CON1 equ 0109h");
+[; <" CM2CON1 equ 0109h ;# ">
+"3089
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3089: __asm("EEDATA equ 010Ch");
+[; <" EEDATA equ 010Ch ;# ">
+"3094
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3094: __asm("EEDAT equ 010Ch");
+[; <" EEDAT equ 010Ch ;# ">
+"3101
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3101: __asm("EEADR equ 010Dh");
+[; <" EEADR equ 010Dh ;# ">
+"3108
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3108: __asm("EEDATH equ 010Eh");
+[; <" EEDATH equ 010Eh ;# ">
+"3115
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3115: __asm("EEADRH equ 010Fh");
+[; <" EEADRH equ 010Fh ;# ">
+"3122
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3122: __asm("SRCON equ 0185h");
+[; <" SRCON equ 0185h ;# ">
+"3179
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3179: __asm("BAUDCTL equ 0187h");
+[; <" BAUDCTL equ 0187h ;# ">
+"3231
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3231: __asm("ANSEL equ 0188h");
+[; <" ANSEL equ 0188h ;# ">
+"3275
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3275: __asm("ANSELH equ 0189h");
+[; <" ANSELH equ 0189h ;# ">
+"3325
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3325: __asm("EECON1 equ 018Ch");
+[; <" EECON1 equ 018Ch ;# ">
+"3370
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3370: __asm("EECON2 equ 018Dh");
+[; <" EECON2 equ 018Dh ;# ">
+"14 i2c_control.c
+[; ;i2c_control.c: 14: static uint8_t last_error;
+[v _last_error `uc ~T0 @X0 1 s ]
+"15
+[; ;i2c_control.c: 15: static uint8_t active_operation;
+[v _active_operation `uc ~T0 @X0 1 s ]
+"16
+[; ;i2c_control.c: 16: static uint8_t active_phase;
+[v _active_phase `uc ~T0 @X0 1 s ]
+"17
+[; ;i2c_control.c: 17: static uint8_t active_tx;
+[v _active_tx `uc ~T0 @X0 1 s ]
+"18
+[; ;i2c_control.c: 18: uint8_t i2c_fault_operation;
+[v _i2c_fault_operation `uc ~T0 @X0 1 e ]
+"19
+[; ;i2c_control.c: 19: uint8_t i2c_fault_phase;
+[v _i2c_fault_phase `uc ~T0 @X0 1 e ]
+"20
+[; ;i2c_control.c: 20: uint8_t i2c_fault_tx;
+[v _i2c_fault_tx `uc ~T0 @X0 1 e ]
+"21
+[; ;i2c_control.c: 21: uint8_t i2c_fault_portc;
+[v _i2c_fault_portc `uc ~T0 @X0 1 e ]
+"22
+[; ;i2c_control.c: 22: uint8_t i2c_fault_sspstat;
+[v _i2c_fault_sspstat `uc ~T0 @X0 1 e ]
+"23
+[; ;i2c_control.c: 23: uint8_t i2c_fault_sspcon2;
+[v _i2c_fault_sspcon2 `uc ~T0 @X0 1 e ]
+"27
+[; ;i2c_control.c: 27: static void record_error(uint8_t code)
+[v _record_error `(v ~T0 @X0 1 sf1`uc ]
+"28
+[; ;i2c_control.c: 28: {
+{
+[e :U _record_error ]
+"27
+[; ;i2c_control.c: 27: static void record_error(uint8_t code)
+[v _code `uc ~T0 @X0 1 r1 ]
+"28
+[; ;i2c_control.c: 28: {
+[f ]
+"29
+[; ;i2c_control.c: 29:     if (last_error == 0u) {
+[e $ ! == -> _last_error `ui -> 0 `ui 139  ]
+{
+"30
+[; ;i2c_control.c: 30:         last_error = code;
+[e = _last_error _code ]
+"31
+[; ;i2c_control.c: 31:         i2c_fault_operation = active_operation;
+[e = _i2c_fault_operation _active_operation ]
+"32
+[; ;i2c_control.c: 32:         i2c_fault_phase = active_phase;
+[e = _i2c_fault_phase _active_phase ]
+"33
+[; ;i2c_control.c: 33:         i2c_fault_tx = active_tx;
+[e = _i2c_fault_tx _active_tx ]
+"34
+[; ;i2c_control.c: 34:         i2c_fault_portc = PORTC;
+[e = _i2c_fault_portc _PORTC ]
+"35
+[; ;i2c_control.c: 35:         i2c_fault_sspstat = SSPSTAT;
+[e = _i2c_fault_sspstat _SSPSTAT ]
+"36
+[; ;i2c_control.c: 36:         i2c_fault_sspcon2 = SSPCON2;
+[e = _i2c_fault_sspcon2 _SSPCON2 ]
+"37
+[; ;i2c_control.c: 37:     }
+}
+[e :U 139 ]
+"38
+[; ;i2c_control.c: 38: }
+[e :UE 138 ]
+}
+"103
+[; ;i2c_control.c: 103: void i2c_init(void)
+[v _i2c_init `(v ~T0 @X0 1 ef ]
+"104
+[; ;i2c_control.c: 104: {
+{
+[e :U _i2c_init ]
+[f ]
+"105
+[; ;i2c_control.c: 105:     PIE1bits.SSPIE = 0;
+[e = . . _PIE1bits 0 3 -> -> 0 `i `uc ]
+"106
+[; ;i2c_control.c: 106:     PIE2bits.BCLIE = 0;
+[e = . . _PIE2bits 0 3 -> -> 0 `i `uc ]
+"107
+[; ;i2c_control.c: 107:     do { volatile uint8_t discarded; SSPCONbits.SSPEN = 0; TRISCbits.TRISC3 = 1; TRISCbits.TRISC4 = 1; SSPCON2 = 0; discarded = SSPBUF; (void)discarded; SSPSTATbits.SMP = 1; SSPSTATbits.CKE = 0; SSPADD = 18u; SSPCON = 0x28; PIR1bits.SSPIF = 0; PIR2bits.BCLIF = 0; } while (0);
+[e :U 143 ]
+{
+[v _discarded `Vuc ~T0 @X0 1 a ]
+[e = . . _SSPCONbits 0 2 -> -> 0 `i `uc ]
+[e = . . _TRISCbits 0 3 -> -> 1 `i `uc ]
+[e = . . _TRISCbits 0 4 -> -> 1 `i `uc ]
+[e = _SSPCON2 -> -> 0 `i `uc ]
+[e = _discarded _SSPBUF ]
+[e _discarded ]
+[e = . . _SSPSTATbits 0 7 -> -> 1 `i `uc ]
+[e = . . _SSPSTATbits 0 6 -> -> 0 `i `uc ]
+[e = _SSPADD -> -> 18 `ui `uc ]
+[e = _SSPCON -> -> 40 `i `uc ]
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+[e = . . _PIR2bits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 142 ]
+"108
+[; ;i2c_control.c: 108:     last_error = 0u;
+[e = _last_error -> -> 0 `ui `uc ]
+"109
+[; ;i2c_control.c: 109: }
+[e :UE 140 ]
+}
+"111
+[; ;i2c_control.c: 111: uint8_t i2c_get_error(void)
+[v _i2c_get_error `(uc ~T0 @X0 1 ef ]
+"112
+[; ;i2c_control.c: 112: {
+{
+[e :U _i2c_get_error ]
+[f ]
+"113
+[; ;i2c_control.c: 113:     return last_error;
+[e ) _last_error ]
+[e $UE 144  ]
+"114
+[; ;i2c_control.c: 114: }
+[e :UE 144 ]
+}
+"116
+[; ;i2c_control.c: 116: _Bool i2c_start(void)
+[v _i2c_start `(a ~T0 @X0 1 ef ]
+"117
+[; ;i2c_control.c: 117: {
+{
+[e :U _i2c_start ]
+[f ]
+"118
+[; ;i2c_control.c: 118:     last_error = 0u;
+[e = _last_error -> -> 0 `ui `uc ]
+"119
+[; ;i2c_control.c: 119:     active_operation = 1u;
+[e = _active_operation -> -> 1 `ui `uc ]
+"120
+[; ;i2c_control.c: 120:     active_tx = 0;
+[e = _active_tx -> -> 0 `i `uc ]
+"121
+[; ;i2c_control.c: 121:     i2c_fault_operation = 0;
+[e = _i2c_fault_operation -> -> 0 `i `uc ]
+"122
+[; ;i2c_control.c: 122:     i2c_fault_phase = 0;
+[e = _i2c_fault_phase -> -> 0 `i `uc ]
+"123
+[; ;i2c_control.c: 123:     i2c_fault_tx = 0;
+[e = _i2c_fault_tx -> -> 0 `i `uc ]
+"124
+[; ;i2c_control.c: 124:     i2c_fault_portc = 0;
+[e = _i2c_fault_portc -> -> 0 `i `uc ]
+"125
+[; ;i2c_control.c: 125:     i2c_fault_sspstat = 0;
+[e = _i2c_fault_sspstat -> -> 0 `i `uc ]
+"126
+[; ;i2c_control.c: 126:     i2c_fault_sspcon2 = 0;
+[e = _i2c_fault_sspcon2 -> -> 0 `i `uc ]
+"127
+[; ;i2c_control.c: 127:     do { active_phase = 1u; do { uint16_t remaining = 2000u; for (;;) { if (PIR2bits.BCLIF || SSPCONbits.WCOL) { record_error(3u); goto i2c_failed; } if (SSPCONbits.SSPOV) { record_error(4u); goto i2c_failed; } if ((SSPCON2 & 0x1Fu) == 0u && !SSPSTATbits.R_nW) break; if (--remaining == 0u) { record_error(2u); goto i2c_failed; } _delay((unsigned long)((10)*(7372800/4000000.0))); } } while (0); } while (0);
+[e :U 148 ]
+{
+[e = _active_phase -> -> 1 `ui `uc ]
+[e :U 151 ]
+{
+[v _remaining `us ~T0 @X0 1 a ]
+[e = _remaining -> -> 2000 `ui `us ]
+{
+[e :U 152 ]
+{
+[e $ ! || != -> . . _PIR2bits 0 3 `i -> 0 `i != -> . . _SSPCONbits 0 4 `i -> 0 `i 155  ]
+{
+[e ( _record_error (1 -> -> 3 `ui `uc ]
+[e $U 156  ]
+}
+[e :U 155 ]
+[e $ ! != -> . . _SSPCONbits 0 3 `i -> 0 `i 157  ]
+{
+[e ( _record_error (1 -> -> 4 `ui `uc ]
+[e $U 156  ]
+}
+[e :U 157 ]
+[e $ ! && == & -> _SSPCON2 `ui -> 31 `ui -> 0 `ui ! != -> . . _SSPSTATbits 0 2 `i -> 0 `i 158  ]
+[e $U 153  ]
+[e :U 158 ]
+[e $ ! == -> =- _remaining -> -> 1 `i `us `ui -> 0 `ui 159  ]
+{
+[e ( _record_error (1 -> -> 2 `ui `uc ]
+[e $U 156  ]
+}
+[e :U 159 ]
+[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 7372800 `l `d .4000000.0 `ul ]
+}
+[e $U 152  ]
+[e :U 153 ]
+}
+}
+[e :U 150 ]
+}
+[e :U 147 ]
+"129
+[; ;i2c_control.c: 129:     active_phase = 2u;
+[e = _active_phase -> -> 2 `ui `uc ]
+"130
+[; ;i2c_control.c: 130:     do { uint16_t remaining = 2000u; for (;;) { if (PIR2bits.BCLIF || SSPCONbits.WCOL) { record_error(3u); goto i2c_failed; } if (SSPCONbits.SSPOV) { record_error(4u); goto i2c_failed; } if (PORTCbits.RC3 && PORTCbits.RC4) break; if (--remaining == 0u) { record_error(2u); goto i2c_failed; } _delay((unsigned long)((10)*(7372800/4000000.0))); } } while (0);
+[e :U 162 ]
+{
+[v _remaining `us ~T0 @X0 1 a ]
+[e = _remaining -> -> 2000 `ui `us ]
+{
+[e :U 163 ]
+{
+[e $ ! || != -> . . _PIR2bits 0 3 `i -> 0 `i != -> . . _SSPCONbits 0 4 `i -> 0 `i 166  ]
+{
+[e ( _record_error (1 -> -> 3 `ui `uc ]
+[e $U 156  ]
+}
+[e :U 166 ]
+[e $ ! != -> . . _SSPCONbits 0 3 `i -> 0 `i 167  ]
+{
+[e ( _record_error (1 -> -> 4 `ui `uc ]
+[e $U 156  ]
+}
+[e :U 167 ]
+[e $ ! && != -> . . _PORTCbits 0 3 `i -> 0 `i != -> . . _PORTCbits 0 4 `i -> 0 `i 168  ]
+[e $U 164  ]
+[e :U 168 ]
+[e $ ! == -> =- _remaining -> -> 1 `i `us `ui -> 0 `ui 169  ]
+{
+[e ( _record_error (1 -> -> 2 `ui `uc ]
+[e $U 156  ]
+}
+[e :U 169 ]
+[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 7372800 `l `d .4000000.0 `ul ]
+}
+[e $U 163  ]
+[e :U 164 ]
+}
+}
+[e :U 161 ]
+"131
+[; ;i2c_control.c: 131:     PIR1bits.SSPIF = 0;
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+"132
+[; ;i2c_control.c: 132:     SSPCON2bits.SEN = 1;
+[e = . . _SSPCON2bits 0 0 -> -> 1 `i `uc ]
+"133
+[; ;i2c_control.c: 133:     do { active_phase = 3u; do { uint16_t remaining = 2000u; for (;;) { if (PIR2bits.BCLIF || SSPCONbits.WCOL) { record_error(3u); goto i2c_failed; } if (SSPCONbits.SSPOV) { record_error(4u); goto i2c_failed; } if (PIR1bits.SSPIF) break; if (--remaining == 0u) { record_error(2u); goto i2c_failed; } _delay((unsigned long)((10)*(7372800/4000000.0))); } } while (0); PIR1bits.SSPIF = 0; } while (0);
+[e :U 172 ]
+{
+[e = _active_phase -> -> 3 `ui `uc ]
+[e :U 175 ]
+{
+[v _remaining `us ~T0 @X0 1 a ]
+[e = _remaining -> -> 2000 `ui `us ]
+{
+[e :U 176 ]
+{
+[e $ ! || != -> . . _PIR2bits 0 3 `i -> 0 `i != -> . . _SSPCONbits 0 4 `i -> 0 `i 179  ]
+{
+[e ( _record_error (1 -> -> 3 `ui `uc ]
+[e $U 156  ]
+}
+[e :U 179 ]
+[e $ ! != -> . . _SSPCONbits 0 3 `i -> 0 `i 180  ]
+{
+[e ( _record_error (1 -> -> 4 `ui `uc ]
+[e $U 156  ]
+}
+[e :U 180 ]
+[e $ ! != -> . . _PIR1bits 0 3 `i -> 0 `i 181  ]
+[e $U 177  ]
+[e :U 181 ]
+[e $ ! == -> =- _remaining -> -> 1 `i `us `ui -> 0 `ui 182  ]
+{
+[e ( _record_error (1 -> -> 2 `ui `uc ]
+[e $U 156  ]
+}
+[e :U 182 ]
+[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 7372800 `l `d .4000000.0 `ul ]
+}
+[e $U 176  ]
+[e :U 177 ]
+}
+}
+[e :U 174 ]
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 171 ]
+"134
+[; ;i2c_control.c: 134:     return 1;
+[e ) -> -> 1 `i `a ]
+[e $UE 145  ]
+"135
+[; ;i2c_control.c: 135:     i2c_failed: do { volatile uint8_t discarded; SSPCONbits.SSPEN = 0; TRISCbits.TRISC3 = 1; TRISCbits.TRISC4 = 1; SSPCON2 = 0; discarded = SSPBUF; (void)discarded; SSPSTATbits.SMP = 1; SSPSTATbits.CKE = 0; SSPADD = 18u; SSPCON = 0x28; PIR1bits.SSPIF = 0; PIR2bits.BCLIF = 0; } while (0); return 0;
+[e :U 156 ]
+[e :U 185 ]
+{
+[v _discarded `Vuc ~T0 @X0 1 a ]
+[e = . . _SSPCONbits 0 2 -> -> 0 `i `uc ]
+[e = . . _TRISCbits 0 3 -> -> 1 `i `uc ]
+[e = . . _TRISCbits 0 4 -> -> 1 `i `uc ]
+[e = _SSPCON2 -> -> 0 `i `uc ]
+[e = _discarded _SSPBUF ]
+[e _discarded ]
+[e = . . _SSPSTATbits 0 7 -> -> 1 `i `uc ]
+[e = . . _SSPSTATbits 0 6 -> -> 0 `i `uc ]
+[e = _SSPADD -> -> 18 `ui `uc ]
+[e = _SSPCON -> -> 40 `i `uc ]
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+[e = . . _PIR2bits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 184 ]
+[e ) -> -> 0 `i `a ]
+[e $UE 145  ]
+"136
+[; ;i2c_control.c: 136: }
+[e :UE 145 ]
+}
+"138
+[; ;i2c_control.c: 138: _Bool i2c_stop(void)
+[v _i2c_stop `(a ~T0 @X0 1 ef ]
+"139
+[; ;i2c_control.c: 139: {
+{
+[e :U _i2c_stop ]
+[f ]
+"140
+[; ;i2c_control.c: 140:     active_operation = 6u;
+[e = _active_operation -> -> 6 `ui `uc ]
+"141
+[; ;i2c_control.c: 141:     do { active_phase = 1u; do { uint16_t remaining = 2000u; for (;;) { if (PIR2bits.BCLIF || SSPCONbits.WCOL) { record_error(3u); goto i2c_failed; } if (SSPCONbits.SSPOV) { record_error(4u); goto i2c_failed; } if ((SSPCON2 & 0x1Fu) == 0u && !SSPSTATbits.R_nW) break; if (--remaining == 0u) { record_error(2u); goto i2c_failed; } _delay((unsigned long)((10)*(7372800/4000000.0))); } } while (0); } while (0);
+[e :U 189 ]
+{
+[e = _active_phase -> -> 1 `ui `uc ]
+[e :U 192 ]
+{
+[v _remaining `us ~T0 @X0 1 a ]
+[e = _remaining -> -> 2000 `ui `us ]
+{
+[e :U 193 ]
+{
+[e $ ! || != -> . . _PIR2bits 0 3 `i -> 0 `i != -> . . _SSPCONbits 0 4 `i -> 0 `i 196  ]
+{
+[e ( _record_error (1 -> -> 3 `ui `uc ]
+[e $U 197  ]
+}
+[e :U 196 ]
+[e $ ! != -> . . _SSPCONbits 0 3 `i -> 0 `i 198  ]
+{
+[e ( _record_error (1 -> -> 4 `ui `uc ]
+[e $U 197  ]
+}
+[e :U 198 ]
+[e $ ! && == & -> _SSPCON2 `ui -> 31 `ui -> 0 `ui ! != -> . . _SSPSTATbits 0 2 `i -> 0 `i 199  ]
+[e $U 194  ]
+[e :U 199 ]
+[e $ ! == -> =- _remaining -> -> 1 `i `us `ui -> 0 `ui 200  ]
+{
+[e ( _record_error (1 -> -> 2 `ui `uc ]
+[e $U 197  ]
+}
+[e :U 200 ]
+[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 7372800 `l `d .4000000.0 `ul ]
+}
+[e $U 193  ]
+[e :U 194 ]
+}
+}
+[e :U 191 ]
+}
+[e :U 188 ]
+"142
+[; ;i2c_control.c: 142:     PIR1bits.SSPIF = 0;
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+"143
+[; ;i2c_control.c: 143:     SSPCON2bits.PEN = 1;
+[e = . . _SSPCON2bits 0 2 -> -> 1 `i `uc ]
+"144
+[; ;i2c_control.c: 144:     do { active_phase = 3u; do { uint16_t remaining = 2000u; for (;;) { if (PIR2bits.BCLIF || SSPCONbits.WCOL) { record_error(3u); goto i2c_failed; } if (SSPCONbits.SSPOV) { record_error(4u); goto i2c_failed; } if (PIR1bits.SSPIF) break; if (--remaining == 0u) { record_error(2u); goto i2c_failed; } _delay((unsigned long)((10)*(7372800/4000000.0))); } } while (0); PIR1bits.SSPIF = 0; } while (0);
+[e :U 203 ]
+{
+[e = _active_phase -> -> 3 `ui `uc ]
+[e :U 206 ]
+{
+[v _remaining `us ~T0 @X0 1 a ]
+[e = _remaining -> -> 2000 `ui `us ]
+{
+[e :U 207 ]
+{
+[e $ ! || != -> . . _PIR2bits 0 3 `i -> 0 `i != -> . . _SSPCONbits 0 4 `i -> 0 `i 210  ]
+{
+[e ( _record_error (1 -> -> 3 `ui `uc ]
+[e $U 197  ]
+}
+[e :U 210 ]
+[e $ ! != -> . . _SSPCONbits 0 3 `i -> 0 `i 211  ]
+{
+[e ( _record_error (1 -> -> 4 `ui `uc ]
+[e $U 197  ]
+}
+[e :U 211 ]
+[e $ ! != -> . . _PIR1bits 0 3 `i -> 0 `i 212  ]
+[e $U 208  ]
+[e :U 212 ]
+[e $ ! == -> =- _remaining -> -> 1 `i `us `ui -> 0 `ui 213  ]
+{
+[e ( _record_error (1 -> -> 2 `ui `uc ]
+[e $U 197  ]
+}
+[e :U 213 ]
+[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 7372800 `l `d .4000000.0 `ul ]
+}
+[e $U 207  ]
+[e :U 208 ]
+}
+}
+[e :U 205 ]
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 202 ]
+"145
+[; ;i2c_control.c: 145:     return 1;
+[e ) -> -> 1 `i `a ]
+[e $UE 186  ]
+"146
+[; ;i2c_control.c: 146:     i2c_failed: do { volatile uint8_t discarded; SSPCONbits.SSPEN = 0; TRISCbits.TRISC3 = 1; TRISCbits.TRISC4 = 1; SSPCON2 = 0; discarded = SSPBUF; (void)discarded; SSPSTATbits.SMP = 1; SSPSTATbits.CKE = 0; SSPADD = 18u; SSPCON = 0x28; PIR1bits.SSPIF = 0; PIR2bits.BCLIF = 0; } while (0); return 0;
+[e :U 197 ]
+[e :U 216 ]
+{
+[v _discarded `Vuc ~T0 @X0 1 a ]
+[e = . . _SSPCONbits 0 2 -> -> 0 `i `uc ]
+[e = . . _TRISCbits 0 3 -> -> 1 `i `uc ]
+[e = . . _TRISCbits 0 4 -> -> 1 `i `uc ]
+[e = _SSPCON2 -> -> 0 `i `uc ]
+[e = _discarded _SSPBUF ]
+[e _discarded ]
+[e = . . _SSPSTATbits 0 7 -> -> 1 `i `uc ]
+[e = . . _SSPSTATbits 0 6 -> -> 0 `i `uc ]
+[e = _SSPADD -> -> 18 `ui `uc ]
+[e = _SSPCON -> -> 40 `i `uc ]
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+[e = . . _PIR2bits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 215 ]
+[e ) -> -> 0 `i `a ]
+[e $UE 186  ]
+"147
+[; ;i2c_control.c: 147: }
+[e :UE 186 ]
+}
+"149
+[; ;i2c_control.c: 149: _Bool i2c_rstart(void)
+[v _i2c_rstart `(a ~T0 @X0 1 ef ]
+"150
+[; ;i2c_control.c: 150: {
+{
+[e :U _i2c_rstart ]
+[f ]
+"151
+[; ;i2c_control.c: 151:     active_operation = 2u;
+[e = _active_operation -> -> 2 `ui `uc ]
+"152
+[; ;i2c_control.c: 152:     do { active_phase = 1u; do { uint16_t remaining = 2000u; for (;;) { if (PIR2bits.BCLIF || SSPCONbits.WCOL) { record_error(3u); goto i2c_failed; } if (SSPCONbits.SSPOV) { record_error(4u); goto i2c_failed; } if ((SSPCON2 & 0x1Fu) == 0u && !SSPSTATbits.R_nW) break; if (--remaining == 0u) { record_error(2u); goto i2c_failed; } _delay((unsigned long)((10)*(7372800/4000000.0))); } } while (0); } while (0);
+[e :U 220 ]
+{
+[e = _active_phase -> -> 1 `ui `uc ]
+[e :U 223 ]
+{
+[v _remaining `us ~T0 @X0 1 a ]
+[e = _remaining -> -> 2000 `ui `us ]
+{
+[e :U 224 ]
+{
+[e $ ! || != -> . . _PIR2bits 0 3 `i -> 0 `i != -> . . _SSPCONbits 0 4 `i -> 0 `i 227  ]
+{
+[e ( _record_error (1 -> -> 3 `ui `uc ]
+[e $U 228  ]
+}
+[e :U 227 ]
+[e $ ! != -> . . _SSPCONbits 0 3 `i -> 0 `i 229  ]
+{
+[e ( _record_error (1 -> -> 4 `ui `uc ]
+[e $U 228  ]
+}
+[e :U 229 ]
+[e $ ! && == & -> _SSPCON2 `ui -> 31 `ui -> 0 `ui ! != -> . . _SSPSTATbits 0 2 `i -> 0 `i 230  ]
+[e $U 225  ]
+[e :U 230 ]
+[e $ ! == -> =- _remaining -> -> 1 `i `us `ui -> 0 `ui 231  ]
+{
+[e ( _record_error (1 -> -> 2 `ui `uc ]
+[e $U 228  ]
+}
+[e :U 231 ]
+[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 7372800 `l `d .4000000.0 `ul ]
+}
+[e $U 224  ]
+[e :U 225 ]
+}
+}
+[e :U 222 ]
+}
+[e :U 219 ]
+"153
+[; ;i2c_control.c: 153:     PIR1bits.SSPIF = 0;
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+"154
+[; ;i2c_control.c: 154:     SSPCON2bits.RSEN = 1;
+[e = . . _SSPCON2bits 0 1 -> -> 1 `i `uc ]
+"155
+[; ;i2c_control.c: 155:     do { active_phase = 3u; do { uint16_t remaining = 2000u; for (;;) { if (PIR2bits.BCLIF || SSPCONbits.WCOL) { record_error(3u); goto i2c_failed; } if (SSPCONbits.SSPOV) { record_error(4u); goto i2c_failed; } if (PIR1bits.SSPIF) break; if (--remaining == 0u) { record_error(2u); goto i2c_failed; } _delay((unsigned long)((10)*(7372800/4000000.0))); } } while (0); PIR1bits.SSPIF = 0; } while (0);
+[e :U 234 ]
+{
+[e = _active_phase -> -> 3 `ui `uc ]
+[e :U 237 ]
+{
+[v _remaining `us ~T0 @X0 1 a ]
+[e = _remaining -> -> 2000 `ui `us ]
+{
+[e :U 238 ]
+{
+[e $ ! || != -> . . _PIR2bits 0 3 `i -> 0 `i != -> . . _SSPCONbits 0 4 `i -> 0 `i 241  ]
+{
+[e ( _record_error (1 -> -> 3 `ui `uc ]
+[e $U 228  ]
+}
+[e :U 241 ]
+[e $ ! != -> . . _SSPCONbits 0 3 `i -> 0 `i 242  ]
+{
+[e ( _record_error (1 -> -> 4 `ui `uc ]
+[e $U 228  ]
+}
+[e :U 242 ]
+[e $ ! != -> . . _PIR1bits 0 3 `i -> 0 `i 243  ]
+[e $U 239  ]
+[e :U 243 ]
+[e $ ! == -> =- _remaining -> -> 1 `i `us `ui -> 0 `ui 244  ]
+{
+[e ( _record_error (1 -> -> 2 `ui `uc ]
+[e $U 228  ]
+}
+[e :U 244 ]
+[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 7372800 `l `d .4000000.0 `ul ]
+}
+[e $U 238  ]
+[e :U 239 ]
+}
+}
+[e :U 236 ]
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 233 ]
+"156
+[; ;i2c_control.c: 156:     return 1;
+[e ) -> -> 1 `i `a ]
+[e $UE 217  ]
+"157
+[; ;i2c_control.c: 157:     i2c_failed: do { volatile uint8_t discarded; SSPCONbits.SSPEN = 0; TRISCbits.TRISC3 = 1; TRISCbits.TRISC4 = 1; SSPCON2 = 0; discarded = SSPBUF; (void)discarded; SSPSTATbits.SMP = 1; SSPSTATbits.CKE = 0; SSPADD = 18u; SSPCON = 0x28; PIR1bits.SSPIF = 0; PIR2bits.BCLIF = 0; } while (0); return 0;
+[e :U 228 ]
+[e :U 247 ]
+{
+[v _discarded `Vuc ~T0 @X0 1 a ]
+[e = . . _SSPCONbits 0 2 -> -> 0 `i `uc ]
+[e = . . _TRISCbits 0 3 -> -> 1 `i `uc ]
+[e = . . _TRISCbits 0 4 -> -> 1 `i `uc ]
+[e = _SSPCON2 -> -> 0 `i `uc ]
+[e = _discarded _SSPBUF ]
+[e _discarded ]
+[e = . . _SSPSTATbits 0 7 -> -> 1 `i `uc ]
+[e = . . _SSPSTATbits 0 6 -> -> 0 `i `uc ]
+[e = _SSPADD -> -> 18 `ui `uc ]
+[e = _SSPCON -> -> 40 `i `uc ]
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+[e = . . _PIR2bits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 246 ]
+[e ) -> -> 0 `i `a ]
+[e $UE 217  ]
+"158
+[; ;i2c_control.c: 158: }
+[e :UE 217 ]
+}
+"160
+[; ;i2c_control.c: 160: _Bool i2c_write(uint8_t data)
+[v _i2c_write `(a ~T0 @X0 1 ef1`uc ]
+"161
+[; ;i2c_control.c: 161: {
+{
+[e :U _i2c_write ]
+"160
+[; ;i2c_control.c: 160: _Bool i2c_write(uint8_t data)
+[v _data `uc ~T0 @X0 1 r1 ]
+"161
+[; ;i2c_control.c: 161: {
+[f ]
+"162
+[; ;i2c_control.c: 162:     active_operation = 3u;
+[e = _active_operation -> -> 3 `ui `uc ]
+"163
+[; ;i2c_control.c: 163:     active_tx = data;
+[e = _active_tx _data ]
+"164
+[; ;i2c_control.c: 164:     do { active_phase = 1u; do { uint16_t remaining = 2000u; for (;;) { if (PIR2bits.BCLIF || SSPCONbits.WCOL) { record_error(3u); goto i2c_failed; } if (SSPCONbits.SSPOV) { record_error(4u); goto i2c_failed; } if ((SSPCON2 & 0x1Fu) == 0u && !SSPSTATbits.R_nW) break; if (--remaining == 0u) { record_error(2u); goto i2c_failed; } _delay((unsigned long)((10)*(7372800/4000000.0))); } } while (0); } while (0);
+[e :U 251 ]
+{
+[e = _active_phase -> -> 1 `ui `uc ]
+[e :U 254 ]
+{
+[v _remaining `us ~T0 @X0 1 a ]
+[e = _remaining -> -> 2000 `ui `us ]
+{
+[e :U 255 ]
+{
+[e $ ! || != -> . . _PIR2bits 0 3 `i -> 0 `i != -> . . _SSPCONbits 0 4 `i -> 0 `i 258  ]
+{
+[e ( _record_error (1 -> -> 3 `ui `uc ]
+[e $U 259  ]
+}
+[e :U 258 ]
+[e $ ! != -> . . _SSPCONbits 0 3 `i -> 0 `i 260  ]
+{
+[e ( _record_error (1 -> -> 4 `ui `uc ]
+[e $U 259  ]
+}
+[e :U 260 ]
+[e $ ! && == & -> _SSPCON2 `ui -> 31 `ui -> 0 `ui ! != -> . . _SSPSTATbits 0 2 `i -> 0 `i 261  ]
+[e $U 256  ]
+[e :U 261 ]
+[e $ ! == -> =- _remaining -> -> 1 `i `us `ui -> 0 `ui 262  ]
+{
+[e ( _record_error (1 -> -> 2 `ui `uc ]
+[e $U 259  ]
+}
+[e :U 262 ]
+[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 7372800 `l `d .4000000.0 `ul ]
+}
+[e $U 255  ]
+[e :U 256 ]
+}
+}
+[e :U 253 ]
+}
+[e :U 250 ]
+"165
+[; ;i2c_control.c: 165:     PIR1bits.SSPIF = 0;
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+"166
+[; ;i2c_control.c: 166:     SSPBUF = data;
+[e = _SSPBUF _data ]
+"167
+[; ;i2c_control.c: 167:     do { active_phase = 3u; do { uint16_t remaining = 2000u; for (;;) { if (PIR2bits.BCLIF || SSPCONbits.WCOL) { record_error(3u); goto i2c_failed; } if (SSPCONbits.SSPOV) { record_error(4u); goto i2c_failed; } if (PIR1bits.SSPIF) break; if (--remaining == 0u) { record_error(2u); goto i2c_failed; } _delay((unsigned long)((10)*(7372800/4000000.0))); } } while (0); PIR1bits.SSPIF = 0; } while (0);
+[e :U 265 ]
+{
+[e = _active_phase -> -> 3 `ui `uc ]
+[e :U 268 ]
+{
+[v _remaining `us ~T0 @X0 1 a ]
+[e = _remaining -> -> 2000 `ui `us ]
+{
+[e :U 269 ]
+{
+[e $ ! || != -> . . _PIR2bits 0 3 `i -> 0 `i != -> . . _SSPCONbits 0 4 `i -> 0 `i 272  ]
+{
+[e ( _record_error (1 -> -> 3 `ui `uc ]
+[e $U 259  ]
+}
+[e :U 272 ]
+[e $ ! != -> . . _SSPCONbits 0 3 `i -> 0 `i 273  ]
+{
+[e ( _record_error (1 -> -> 4 `ui `uc ]
+[e $U 259  ]
+}
+[e :U 273 ]
+[e $ ! != -> . . _PIR1bits 0 3 `i -> 0 `i 274  ]
+[e $U 270  ]
+[e :U 274 ]
+[e $ ! == -> =- _remaining -> -> 1 `i `us `ui -> 0 `ui 275  ]
+{
+[e ( _record_error (1 -> -> 2 `ui `uc ]
+[e $U 259  ]
+}
+[e :U 275 ]
+[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 7372800 `l `d .4000000.0 `ul ]
+}
+[e $U 269  ]
+[e :U 270 ]
+}
+}
+[e :U 267 ]
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 264 ]
+"168
+[; ;i2c_control.c: 168:     active_phase = 4u;
+[e = _active_phase -> -> 4 `ui `uc ]
+"169
+[; ;i2c_control.c: 169:     if (SSPCON2bits.ACKSTAT) {
+[e $ ! != -> . . _SSPCON2bits 0 6 `i -> 0 `i 276  ]
+{
+"170
+[; ;i2c_control.c: 170:         record_error(1u);
+[e ( _record_error (1 -> -> 1 `ui `uc ]
+"171
+[; ;i2c_control.c: 171:         return 0;
+[e ) -> -> 0 `i `a ]
+[e $UE 248  ]
+"172
+[; ;i2c_control.c: 172:     }
+}
+[e :U 276 ]
+"173
+[; ;i2c_control.c: 173:     return 1;
+[e ) -> -> 1 `i `a ]
+[e $UE 248  ]
+"174
+[; ;i2c_control.c: 174:     i2c_failed: do { volatile uint8_t discarded; SSPCONbits.SSPEN = 0; TRISCbits.TRISC3 = 1; TRISCbits.TRISC4 = 1; SSPCON2 = 0; discarded = SSPBUF; (void)discarded; SSPSTATbits.SMP = 1; SSPSTATbits.CKE = 0; SSPADD = 18u; SSPCON = 0x28; PIR1bits.SSPIF = 0; PIR2bits.BCLIF = 0; } while (0); return 0;
+[e :U 259 ]
+[e :U 279 ]
+{
+[v _discarded `Vuc ~T0 @X0 1 a ]
+[e = . . _SSPCONbits 0 2 -> -> 0 `i `uc ]
+[e = . . _TRISCbits 0 3 -> -> 1 `i `uc ]
+[e = . . _TRISCbits 0 4 -> -> 1 `i `uc ]
+[e = _SSPCON2 -> -> 0 `i `uc ]
+[e = _discarded _SSPBUF ]
+[e _discarded ]
+[e = . . _SSPSTATbits 0 7 -> -> 1 `i `uc ]
+[e = . . _SSPSTATbits 0 6 -> -> 0 `i `uc ]
+[e = _SSPADD -> -> 18 `ui `uc ]
+[e = _SSPCON -> -> 40 `i `uc ]
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+[e = . . _PIR2bits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 278 ]
+[e ) -> -> 0 `i `a ]
+[e $UE 248  ]
+"175
+[; ;i2c_control.c: 175: }
+[e :UE 248 ]
+}
+"177
+[; ;i2c_control.c: 177: _Bool i2c_read(uint8_t master_ack, uint8_t *data)
+[v _i2c_read `(a ~T0 @X0 1 ef2`uc`*uc ]
+"178
+[; ;i2c_control.c: 178: {
+{
+[e :U _i2c_read ]
+"177
+[; ;i2c_control.c: 177: _Bool i2c_read(uint8_t master_ack, uint8_t *data)
+[v _master_ack `uc ~T0 @X0 1 r1 ]
+[v _data `*uc ~T0 @X0 1 r2 ]
+"178
+[; ;i2c_control.c: 178: {
+[f ]
+"179
+[; ;i2c_control.c: 179:     uint8_t received;
+[v _received `uc ~T0 @X0 1 a ]
+"180
+[; ;i2c_control.c: 180:     active_operation = 4u;
+[e = _active_operation -> -> 4 `ui `uc ]
+"181
+[; ;i2c_control.c: 181:     if (data == 0) {
+[e $ ! == _data -> -> 0 `i `*uc 281  ]
+{
+"182
+[; ;i2c_control.c: 182:         record_error(5u);
+[e ( _record_error (1 -> -> 5 `ui `uc ]
+"183
+[; ;i2c_control.c: 183:         return 0;
+[e ) -> -> 0 `i `a ]
+[e $UE 280  ]
+"184
+[; ;i2c_control.c: 184:     }
+}
+[e :U 281 ]
+"185
+[; ;i2c_control.c: 185:     do { active_phase = 1u; do { uint16_t remaining = 2000u; for (;;) { if (PIR2bits.BCLIF || SSPCONbits.WCOL) { record_error(3u); goto i2c_failed; } if (SSPCONbits.SSPOV) { record_error(4u); goto i2c_failed; } if ((SSPCON2 & 0x1Fu) == 0u && !SSPSTATbits.R_nW) break; if (--remaining == 0u) { record_error(2u); goto i2c_failed; } _delay((unsigned long)((10)*(7372800/4000000.0))); } } while (0); } while (0);
+[e :U 284 ]
+{
+[e = _active_phase -> -> 1 `ui `uc ]
+[e :U 287 ]
+{
+[v _remaining `us ~T0 @X0 1 a ]
+[e = _remaining -> -> 2000 `ui `us ]
+{
+[e :U 288 ]
+{
+[e $ ! || != -> . . _PIR2bits 0 3 `i -> 0 `i != -> . . _SSPCONbits 0 4 `i -> 0 `i 291  ]
+{
+[e ( _record_error (1 -> -> 3 `ui `uc ]
+[e $U 292  ]
+}
+[e :U 291 ]
+[e $ ! != -> . . _SSPCONbits 0 3 `i -> 0 `i 293  ]
+{
+[e ( _record_error (1 -> -> 4 `ui `uc ]
+[e $U 292  ]
+}
+[e :U 293 ]
+[e $ ! && == & -> _SSPCON2 `ui -> 31 `ui -> 0 `ui ! != -> . . _SSPSTATbits 0 2 `i -> 0 `i 294  ]
+[e $U 289  ]
+[e :U 294 ]
+[e $ ! == -> =- _remaining -> -> 1 `i `us `ui -> 0 `ui 295  ]
+{
+[e ( _record_error (1 -> -> 2 `ui `uc ]
+[e $U 292  ]
+}
+[e :U 295 ]
+[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 7372800 `l `d .4000000.0 `ul ]
+}
+[e $U 288  ]
+[e :U 289 ]
+}
+}
+[e :U 286 ]
+}
+[e :U 283 ]
+"186
+[; ;i2c_control.c: 186:     PIR1bits.SSPIF = 0;
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+"187
+[; ;i2c_control.c: 187:     SSPCON2bits.RCEN = 1;
+[e = . . _SSPCON2bits 0 3 -> -> 1 `i `uc ]
+"188
+[; ;i2c_control.c: 188:     do { active_phase = 3u; do { uint16_t remaining = 2000u; for (;;) { if (PIR2bits.BCLIF || SSPCONbits.WCOL) { record_error(3u); goto i2c_failed; } if (SSPCONbits.SSPOV) { record_error(4u); goto i2c_failed; } if (PIR1bits.SSPIF) break; if (--remaining == 0u) { record_error(2u); goto i2c_failed; } _delay((unsigned long)((10)*(7372800/4000000.0))); } } while (0); PIR1bits.SSPIF = 0; } while (0);
+[e :U 298 ]
+{
+[e = _active_phase -> -> 3 `ui `uc ]
+[e :U 301 ]
+{
+[v _remaining `us ~T0 @X0 1 a ]
+[e = _remaining -> -> 2000 `ui `us ]
+{
+[e :U 302 ]
+{
+[e $ ! || != -> . . _PIR2bits 0 3 `i -> 0 `i != -> . . _SSPCONbits 0 4 `i -> 0 `i 305  ]
+{
+[e ( _record_error (1 -> -> 3 `ui `uc ]
+[e $U 292  ]
+}
+[e :U 305 ]
+[e $ ! != -> . . _SSPCONbits 0 3 `i -> 0 `i 306  ]
+{
+[e ( _record_error (1 -> -> 4 `ui `uc ]
+[e $U 292  ]
+}
+[e :U 306 ]
+[e $ ! != -> . . _PIR1bits 0 3 `i -> 0 `i 307  ]
+[e $U 303  ]
+[e :U 307 ]
+[e $ ! == -> =- _remaining -> -> 1 `i `us `ui -> 0 `ui 308  ]
+{
+[e ( _record_error (1 -> -> 2 `ui `uc ]
+[e $U 292  ]
+}
+[e :U 308 ]
+[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 7372800 `l `d .4000000.0 `ul ]
+}
+[e $U 302  ]
+[e :U 303 ]
+}
+}
+[e :U 300 ]
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 297 ]
+"189
+[; ;i2c_control.c: 189:     received = SSPBUF;
+[e = _received _SSPBUF ]
+"190
+[; ;i2c_control.c: 190:     active_operation = 5u;
+[e = _active_operation -> -> 5 `ui `uc ]
+"191
+[; ;i2c_control.c: 191:     SSPCON2bits.ACKDT = master_ack ? 0 : 1;
+[e = . . _SSPCON2bits 0 5 -> ? != -> _master_ack `i -> 0 `i : -> 0 `i -> 1 `i `uc ]
+"192
+[; ;i2c_control.c: 192:     PIR1bits.SSPIF = 0;
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+"193
+[; ;i2c_control.c: 193:     SSPCON2bits.ACKEN = 1;
+[e = . . _SSPCON2bits 0 4 -> -> 1 `i `uc ]
+"194
+[; ;i2c_control.c: 194:     do { active_phase = 3u; do { uint16_t remaining = 2000u; for (;;) { if (PIR2bits.BCLIF || SSPCONbits.WCOL) { record_error(3u); goto i2c_failed; } if (SSPCONbits.SSPOV) { record_error(4u); goto i2c_failed; } if (PIR1bits.SSPIF) break; if (--remaining == 0u) { record_error(2u); goto i2c_failed; } _delay((unsigned long)((10)*(7372800/4000000.0))); } } while (0); PIR1bits.SSPIF = 0; } while (0);
+[e :U 311 ]
+{
+[e = _active_phase -> -> 3 `ui `uc ]
+[e :U 314 ]
+{
+[v _remaining `us ~T0 @X0 1 a ]
+[e = _remaining -> -> 2000 `ui `us ]
+{
+[e :U 315 ]
+{
+[e $ ! || != -> . . _PIR2bits 0 3 `i -> 0 `i != -> . . _SSPCONbits 0 4 `i -> 0 `i 318  ]
+{
+[e ( _record_error (1 -> -> 3 `ui `uc ]
+[e $U 292  ]
+}
+[e :U 318 ]
+[e $ ! != -> . . _SSPCONbits 0 3 `i -> 0 `i 319  ]
+{
+[e ( _record_error (1 -> -> 4 `ui `uc ]
+[e $U 292  ]
+}
+[e :U 319 ]
+[e $ ! != -> . . _PIR1bits 0 3 `i -> 0 `i 320  ]
+[e $U 316  ]
+[e :U 320 ]
+[e $ ! == -> =- _remaining -> -> 1 `i `us `ui -> 0 `ui 321  ]
+{
+[e ( _record_error (1 -> -> 2 `ui `uc ]
+[e $U 292  ]
+}
+[e :U 321 ]
+[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 7372800 `l `d .4000000.0 `ul ]
+}
+[e $U 315  ]
+[e :U 316 ]
+}
+}
+[e :U 313 ]
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 310 ]
+"195
+[; ;i2c_control.c: 195:     *data = received;
+[e = *U _data _received ]
+"196
+[; ;i2c_control.c: 196:     return 1;
+[e ) -> -> 1 `i `a ]
+[e $UE 280  ]
+"197
+[; ;i2c_control.c: 197:     i2c_failed: do { volatile uint8_t discarded; SSPCONbits.SSPEN = 0; TRISCbits.TRISC3 = 1; TRISCbits.TRISC4 = 1; SSPCON2 = 0; discarded = SSPBUF; (void)discarded; SSPSTATbits.SMP = 1; SSPSTATbits.CKE = 0; SSPADD = 18u; SSPCON = 0x28; PIR1bits.SSPIF = 0; PIR2bits.BCLIF = 0; } while (0); return 0;
+[e :U 292 ]
+[e :U 324 ]
+{
+[v _discarded `Vuc ~T0 @X0 1 a ]
+[e = . . _SSPCONbits 0 2 -> -> 0 `i `uc ]
+[e = . . _TRISCbits 0 3 -> -> 1 `i `uc ]
+[e = . . _TRISCbits 0 4 -> -> 1 `i `uc ]
+[e = _SSPCON2 -> -> 0 `i `uc ]
+[e = _discarded _SSPBUF ]
+[e _discarded ]
+[e = . . _SSPSTATbits 0 7 -> -> 1 `i `uc ]
+[e = . . _SSPSTATbits 0 6 -> -> 0 `i `uc ]
+[e = _SSPADD -> -> 18 `ui `uc ]
+[e = _SSPCON -> -> 40 `i `uc ]
+[e = . . _PIR1bits 0 3 -> -> 0 `i `uc ]
+[e = . . _PIR2bits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 323 ]
+[e ) -> -> 0 `i `a ]
+[e $UE 280  ]
+"198
+[; ;i2c_control.c: 198: }
+[e :UE 280 ]
+}

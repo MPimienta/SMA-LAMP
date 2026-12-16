@@ -1,4 +1,5 @@
-/* Two-slot EEPROM journal matching the design report, section 5.8.
+/* EEPROM-Manager module
+ * Two-slot EEPROM journal matching the design report, section 5.8.
  * Records: A 0x00..0x09, B 0x10..0x19.
  * 0 marker A5; 1 version; 2/3 sequence LE; 4/5/6 RGB; 7 brightness;
  * 8 PWM percentage; 9 negative sum of bytes 1..8.
@@ -91,6 +92,12 @@ void init_EEPROM(void)
     cache_valid = false;
     active_slot = 0;
     active_sequence = 0;
+    /* Defaults complete the first record when only LEDs or PWM is updated. */
+    cached_values[0] = EEPROM_DEFAULT_RED;
+    cached_values[1] = EEPROM_DEFAULT_GREEN;
+    cached_values[2] = EEPROM_DEFAULT_BLUE;
+    cached_values[3] = EEPROM_DEFAULT_BRIGHTNESS;
+    cached_values[4] = EEPROM_DEFAULT_PWM;
 }
 
 bool load_last_config(unsigned char *pwm,
@@ -143,8 +150,9 @@ bool load_last_config(unsigned char *pwm,
     return true;
 }
 
-bool save_config(unsigned char pwm, unsigned char red, unsigned char green,
-                 unsigned char blue, unsigned char bright)
+/* GuardarEEPROM: writes a full record into the slot that is not active. */
+static bool save_config(unsigned char pwm, unsigned char red, unsigned char green,
+                        unsigned char blue, unsigned char bright)
 {
     uint8_t record[RECORD_SIZE];
     uint8_t target;
@@ -196,15 +204,11 @@ bool save_config(unsigned char pwm, unsigned char red, unsigned char green,
 bool update_LEDs(unsigned char red, unsigned char green,
                  unsigned char blue, unsigned char bright)
 {
-    if (!cache_valid)
-        return false;
     return save_config(cached_values[4], red, green, blue, bright);
 }
 
 bool update_PWM(unsigned char pwm)
 {
-    if (!cache_valid)
-        return false;
     return save_config(pwm, cached_values[0], cached_values[1],
                        cached_values[2], cached_values[3]);
 }

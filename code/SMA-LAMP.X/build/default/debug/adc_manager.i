@@ -7,6 +7,8 @@
 # 1 "/opt/microchip/xc8/v4.00/pic/include/language_support.h" 1 3
 # 2 "<built-in>" 2
 # 1 "adc_manager.c" 2
+
+
 # 1 "./system.h" 1
 
 
@@ -2555,8 +2557,11 @@ extern __bank0 __bit __powerdown;
 extern __bank0 __bit __timeout;
 # 29 "/opt/microchip/xc8/v4.00/pic/include/xc.h" 2 3
 # 9 "./system.h" 2
-# 2 "adc_manager.c" 2
+# 4 "adc_manager.c" 2
 # 1 "./adc_manager.h" 1
+
+
+
 
 
 
@@ -2564,16 +2569,17 @@ void adc_init(void);
 unsigned int adc_read_noise(void);
 unsigned int adc_read_temperature(void);
 unsigned int adc_read_humidity(void);
-# 3 "adc_manager.c" 2
-# 12 "adc_manager.c"
+# 5 "adc_manager.c" 2
+# 17 "adc_manager.c"
 void adc_init(void)
 {
     TRISAbits.TRISA0 = 1;
     TRISAbits.TRISA1 = 1;
     TRISAbits.TRISA2 = 1;
-    ANSELbits.ANS0 = 1;
-    ANSELbits.ANS1 = 1;
-    ANSELbits.ANS2 = 1;
+    ANSEL = 0x07;
+    ANSELH = 0x00;
+    CM1CON0bits.C1ON = 0;
+    CM2CON0bits.C2ON = 0;
 
     ADCON0bits.ADCS = 0b10;
 
@@ -2591,12 +2597,23 @@ void adc_init(void)
 
 static unsigned int adc_read(unsigned char channel)
 {
+    unsigned char remaining = 100u;
+
     ADCON0bits.CHS = channel;
-    _delay((unsigned long)((12)*(20000000/4000000.0)));
+    _delay((unsigned long)((12)*(7372800/4000000.0)));
 
     ADCON0bits.GO = 1;
-    while (ADCON0bits.GO);
+    while (ADCON0bits.GO && remaining != 0u)
+    {
+        _delay((unsigned long)((2)*(7372800/4000000.0)));
+        --remaining;
+    }
     PIR1bits.ADIF = 0;
+    if (ADCON0bits.GO)
+    {
+        ADCON0bits.GO = 0;
+        return 0xFFFFu;
+    }
 
     return ((unsigned int)ADRESH << 8) | ADRESL;
 }

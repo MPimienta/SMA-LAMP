@@ -11,32 +11,75 @@
 # All addresses and the length are given in unqualified hexadecimal
 # in delta units.  Any other numeric values are decimal.
 %PSECTS
-$/tmp/xcXCNnGNC/driver_tmp_15.o
+$/tmp/xcXfPcEcP/driver_tmp_10.o
 reset_vec CODE 0 0 0 3 2 1
 end_init CODE 0 C C 3 2 1
 config CONFIG 4 2007 2007 2 2 1
 $dist/default/debug/SMA-LAMP.X.debug.o
-cinit CODE 0 F F 13 2 1
-text1 CODE 0 1CA 1CA F 2 1
-text2 CODE 0 15B 15B 21 2 1
-text3 CODE 0 79 79 3D 2 1
-text4 CODE 0 22 22 57 2 1
-text5 CODE 0 1F4 1F4 A 2 1
-text6 CODE 0 1D9 1D9 E 2 1
-text7 CODE 0 206 206 1 2 1
-text8 CODE 0 1B3 1B3 17 2 1
-text9 CODE 0 1E7 1E7 D 2 1
-text10 CODE 0 17C 17C 1D 2 1
-text11 CODE 0 125 125 36 2 1
-text12 CODE 0 B6 B6 38 2 1
-maintext CODE 0 EE EE 37 2 1
-cstackCOMMON COMMON 1 70 70 7 1 1
-cstackBANK0 BANK0 1 44 44 15 1 1
+cinit CODE 0 F F 23 2 1
+text1 CODE 0 1E58 1E58 22 2 1
+text2 CODE 0 1D94 1D94 14 2 1
+text3 CODE 0 B16 B16 10C 2 1
+text4 CODE 0 13FE 13FE 97 2 1
+text5 CODE 0 10FF 10FF 71 2 1
+text6 CODE 0 1005 1005 3C 2 1
+text7 CODE 0 1D32 1D32 A 2 1
+text8 CODE 0 136A 136A 94 2 1
+text9 CODE 0 374 374 305 2 1
+text10 CODE 0 1749 1749 B7 2 1
+text11 CODE 0 15DC 15DC B6 2 1
+text12 CODE 0 1170 1170 76 2 1
+text13 CODE 0 32 32 342 2 1
+text14 CODE 0 1E9E 1E9E 29 2 1
+text15 CODE 0 1538 1538 A4 2 1
+text16 CODE 0 DB0 DB0 250 2 1
+text17 CODE 0 125E 125E 7E 2 1
+text18 CODE 0 679 679 12D 2 1
+text19 CODE 0 11E6 11E6 78 2 1
+text20 CODE 0 C22 C22 18E 2 1
+text21 CODE 0 1FB8 1FB8 48 2 1
+text22 CODE 0 1099 1099 66 2 1
+text23 CODE 0 1D56 1D56 D 2 1
+text24 CODE 0 1D49 1D49 D 2 1
+text25 CODE 0 1EFF 1EFF 3B 2 1
+text26 CODE 0 1DBF 1DBF 1A 2 1
+text27 CODE 0 1D3C 1D3C D 2 1
+text28 CODE 0 1F3A 1F3A 3C 2 1
+text29 CODE 0 3 3 1 2 1
+text30 CODE 0 A0C A0C 10A 2 1
+text31 CODE 0 7A6 7A6 5A 2 1
+text32 CODE 0 1D72 1D72 F 2 1
+text33 CODE 0 808 808 2F 2 1
+text34 CODE 0 1D20 1D20 9 2 1
+text35 CODE 0 1004 1004 1 2 1
+text36 CODE 0 1D19 1D19 7 2 1
+text37 CODE 0 1DD9 1DD9 1D 2 1
+text38 CODE 0 1D63 1D63 F 2 1
+text39 CODE 0 1DA8 1DA8 17 2 1
+text40 CODE 0 1DF6 1DF6 20 2 1
+text41 CODE 0 1495 1495 A3 2 1
+text42 CODE 0 837 837 D1 2 1
+text43 CODE 0 1692 1692 B7 2 1
+text44 CODE 0 908 908 104 2 1
+text45 CODE 0 1E37 1E37 21 2 1
+text46 CODE 0 1E16 1E16 21 2 1
+text47 CODE 0 1041 1041 58 2 1
+text48 CODE 0 1E7A 1E7A 24 2 1
+text49 CODE 0 1F76 1F76 42 2 1
+text50 CODE 0 1EC7 1EC7 38 2 1
+nvBANK1 BANK1 1 DC DC 1 1 1
+maintext CODE 0 12DC 12DC 8E 2 1
+cstackCOMMON COMMON 1 77 77 7 1 1
+cstackBANK0 BANK0 1 20 20 4E 1 1
+cstackBANK1 BANK1 1 BA BA 19 1 1
+inittext CODE 0 1D81 1D81 13 2 1
 intentry CODE 0 4 4 8 2 1
-bssBANK0 BANK0 1 20 20 24 1 1
-strings STRING 0 199 199 1A 2 1
-clrtext CODE 0 1FE 1FE 8 2 1
-bssCOMMON COMMON 1 77 77 6 1 1
+bssBANK0 BANK0 1 6E 6E 2 1 1
+bssBANK1 BANK1 1 A0 A0 1A 1 1
+idataBANK1 CODE 0 1D29 1D29 9 2 1
+dataBANK1 BANK1 1 D3 D3 9 1 1
+clrtext CODE 0 800 800 8 2 1
+bssCOMMON COMMON 1 70 70 7 1 1
 config CONFIG 4 2007 2007 2 2 1
 # %UNUSED Section
 # This section enumerates the unused ranges of each CLASS. Each entry
@@ -44,31 +87,28 @@ config CONFIG 4 2007 2007 2 2 1
 #    <class name> <range> <delta>
 # Addresses given in the range are in hexadecimal and units of delta.
 %UNUSED
-RAM 59-6F 1
-RAM A0-EF 1
+RAM DD-EF 1
 RAM 110-16F 1
 RAM 190-1EF 1
-BANK0 59-6F 1
-BANK1 A0-EF 1
+BANK1 DD-EF 1
 BANK2 110-16F 1
 BANK3 190-1EF 1
-CONST 3-3 2
-CONST 207-1FFF 2
-ENTRY 3-3 2
-ENTRY 207-1FFF 2
+CONST 1000-1003 2
+CONST 1800-1D18 2
+ENTRY 1000-1003 2
+ENTRY 1800-1D18 2
 IDLOC 2000-2003 2
-CODE 3-3 2
-CODE 207-1FFF 2
+CODE 1000-1003 2
+CODE 1800-1D18 2
 SFR0 0-1F 1
 SFR1 80-9F 1
 SFR2 100-10F 1
 SFR3 180-18F 1
-COMMON 7D-7D 1
 EEDATA 2100-21FF 2
-STRCODE 3-3 2
-STRCODE 207-1FFF 2
-STRING 3-3 2
-STRING 207-1FFF 2
+STRCODE 1000-1003 2
+STRCODE 1800-1D18 2
+STRING 1000-1003 2
+STRING 1800-1D18 2
 # %LINETAB Section
 # This section enumerates the file/line to address mappings.
 # The beginning of the section is indicated by %LINETAB.
@@ -83,156 +123,1197 @@ STRING 207-1FFF 2
 # All other numeric values are in decimal.
 %LINETAB
 $dist/default/debug/SMA-LAMP.X.debug.o
-F cinit CODE >820:/tmp/xcXCNnGNC/driver_tmp_1.s
-F cinit CODE >823:/tmp/xcXCNnGNC/driver_tmp_1.s
-F cinit CODE >873:/tmp/xcXCNnGNC/driver_tmp_1.s
-10 cinit CODE >874:/tmp/xcXCNnGNC/driver_tmp_1.s
-11 cinit CODE >875:/tmp/xcXCNnGNC/driver_tmp_1.s
-12 cinit CODE >876:/tmp/xcXCNnGNC/driver_tmp_1.s
-13 cinit CODE >877:/tmp/xcXCNnGNC/driver_tmp_1.s
-14 cinit CODE >878:/tmp/xcXCNnGNC/driver_tmp_1.s
-15 cinit CODE >881:/tmp/xcXCNnGNC/driver_tmp_1.s
-16 cinit CODE >882:/tmp/xcXCNnGNC/driver_tmp_1.s
-17 cinit CODE >883:/tmp/xcXCNnGNC/driver_tmp_1.s
-18 cinit CODE >884:/tmp/xcXCNnGNC/driver_tmp_1.s
-19 cinit CODE >885:/tmp/xcXCNnGNC/driver_tmp_1.s
-1E cinit CODE >891:/tmp/xcXCNnGNC/driver_tmp_1.s
-1E cinit CODE >893:/tmp/xcXCNnGNC/driver_tmp_1.s
-1F cinit CODE >894:/tmp/xcXCNnGNC/driver_tmp_1.s
-4 intentry CODE >59:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-B6 text12 CODE >5:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-B6 text12 CODE >12:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-BC text12 CODE >13:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-BE text12 CODE >14:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-BF text12 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-C0 text12 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-C4 text12 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-C6 text12 CODE >16:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-C8 text12 CODE >14:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-CC text12 CODE >19:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-CE text12 CODE >19:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-D2 text12 CODE >19:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-D6 text12 CODE >20:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-D9 text12 CODE >20:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-DC text12 CODE >21:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-DD text12 CODE >21:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-E1 text12 CODE >21:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-E3 text12 CODE >22:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-E9 text12 CODE >24:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-ED text12 CODE >25:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
-125 text11 CODE >59:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-125 text11 CODE >61:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-129 text11 CODE >63:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-12B text11 CODE >64:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-12D text11 CODE >64:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-131 text11 CODE >66:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-144 text11 CODE >68:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-146 text11 CODE >71:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-149 text11 CODE >71:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-14B text11 CODE >71:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-14F text11 CODE >73:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-151 text11 CODE >74:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-153 text11 CODE >77:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-154 text11 CODE >78:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-17C text10 CODE >12:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-17C text10 CODE >14:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-17F text10 CODE >15:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-180 text10 CODE >16:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-181 text10 CODE >17:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-184 text10 CODE >18:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-185 text10 CODE >19:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-186 text10 CODE >21:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-18C text10 CODE >23:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-18F text10 CODE >24:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-190 text10 CODE >26:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-191 text10 CODE >28:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-192 text10 CODE >29:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-195 text10 CODE >31:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-197 text10 CODE >32:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-198 text10 CODE >33:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
-1E7 text9 CODE >49:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-1E7 text9 CODE >51:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-1EA text9 CODE >52:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-1EB text9 CODE >53:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-1ED text9 CODE >54:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-1F1 text9 CODE >55:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-1F2 text9 CODE >56:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-1F3 text9 CODE >57:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-1B3 text8 CODE >4:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1B3 text8 CODE >6:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1B6 text8 CODE >7:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1B9 text8 CODE >10:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1BD text8 CODE >11:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1BF text8 CODE >13:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1C0 text8 CODE >14:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1C1 text8 CODE >16:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1C2 text8 CODE >18:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1C5 text8 CODE >20:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1C8 text8 CODE >21:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1C9 text8 CODE >22:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-206 text7 CODE >45:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-206 text7 CODE >47:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-1D9 text6 CODE >24:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1DC text6 CODE >26:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1E2 text6 CODE >27:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1E6 text6 CODE >28:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1F4 text5 CODE >31:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1F4 text5 CODE >33:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-1FD text5 CODE >34:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
-22 text4 CODE >8:/opt/microchip/xc8/v4.00/pic/sources/c99/common/nf_fputc.c
-22 text4 CODE >12:/opt/microchip/xc8/v4.00/pic/sources/c99/common/nf_fputc.c
-2E text4 CODE >13:/opt/microchip/xc8/v4.00/pic/sources/c99/common/nf_fputc.c
-34 text4 CODE >14:/opt/microchip/xc8/v4.00/pic/sources/c99/common/nf_fputc.c
-35 text4 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/nf_fputc.c
-59 text4 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/nf_fputc.c
-5D text4 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/nf_fputc.c
-61 text4 CODE >18:/opt/microchip/xc8/v4.00/pic/sources/c99/common/nf_fputc.c
-71 text4 CODE >20:/opt/microchip/xc8/v4.00/pic/sources/c99/common/nf_fputc.c
-76 text4 CODE >20:/opt/microchip/xc8/v4.00/pic/sources/c99/common/nf_fputc.c
-78 text4 CODE >24:/opt/microchip/xc8/v4.00/pic/sources/c99/common/nf_fputc.c
-79 text3 CODE >1177:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-79 text3 CODE >1201:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-86 text3 CODE >1201:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-8A text3 CODE >1202:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-8E text3 CODE >1204:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-92 text3 CODE >1205:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-96 text3 CODE >1806:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-9E text3 CODE >1811:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-B5 text3 CODE >1814:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-15B text2 CODE >1817:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-15B text2 CODE >1822:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-15F text2 CODE >1826:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-160 text2 CODE >1830:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-16B text2 CODE >1826:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-175 text2 CODE >1826:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-179 text2 CODE >1835:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-17B text2 CODE >1840:/opt/microchip/xc8/v4.00/pic/sources/c99/common/doprnt.c
-1CA text1 CODE >5:/opt/microchip/xc8/v4.00/pic/sources/c99/common/printf.c
-1CA text1 CODE >9:/opt/microchip/xc8/v4.00/pic/sources/c99/common/printf.c
-1CE text1 CODE >10:/opt/microchip/xc8/v4.00/pic/sources/c99/common/printf.c
-1D8 text1 CODE >13:/opt/microchip/xc8/v4.00/pic/sources/c99/common/printf.c
-EE maintext CODE >80:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-EE maintext CODE >82:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-F3 maintext CODE >83:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-F8 maintext CODE >84:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-FD maintext CODE >85:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-102 maintext CODE >87:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-103 maintext CODE >91:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-108 maintext CODE >93:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-111 maintext CODE >94:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-112 maintext CODE >97:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-117 maintext CODE >99:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-120 maintext CODE >100:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
-1FE clrtext CODE >860:/tmp/xcXCNnGNC/driver_tmp_1.s
-1FE clrtext CODE >861:/tmp/xcXCNnGNC/driver_tmp_1.s
-1FF clrtext CODE >862:/tmp/xcXCNnGNC/driver_tmp_1.s
-1FF clrtext CODE >863:/tmp/xcXCNnGNC/driver_tmp_1.s
-200 clrtext CODE >864:/tmp/xcXCNnGNC/driver_tmp_1.s
-201 clrtext CODE >865:/tmp/xcXCNnGNC/driver_tmp_1.s
-202 clrtext CODE >866:/tmp/xcXCNnGNC/driver_tmp_1.s
-203 clrtext CODE >867:/tmp/xcXCNnGNC/driver_tmp_1.s
-204 clrtext CODE >868:/tmp/xcXCNnGNC/driver_tmp_1.s
-205 clrtext CODE >869:/tmp/xcXCNnGNC/driver_tmp_1.s
+F cinit CODE >1545:/tmp/xcXfPcEcP/driver_tmp_1.s
+F cinit CODE >1548:/tmp/xcXfPcEcP/driver_tmp_1.s
+F cinit CODE >1706:/tmp/xcXfPcEcP/driver_tmp_1.s
+10 cinit CODE >1707:/tmp/xcXfPcEcP/driver_tmp_1.s
+11 cinit CODE >1708:/tmp/xcXfPcEcP/driver_tmp_1.s
+12 cinit CODE >1709:/tmp/xcXfPcEcP/driver_tmp_1.s
+13 cinit CODE >1710:/tmp/xcXfPcEcP/driver_tmp_1.s
+14 cinit CODE >1711:/tmp/xcXfPcEcP/driver_tmp_1.s
+15 cinit CODE >1712:/tmp/xcXfPcEcP/driver_tmp_1.s
+16 cinit CODE >1713:/tmp/xcXfPcEcP/driver_tmp_1.s
+17 cinit CODE >1714:/tmp/xcXfPcEcP/driver_tmp_1.s
+18 cinit CODE >1715:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D cinit CODE >1734:/tmp/xcXfPcEcP/driver_tmp_1.s
+1E cinit CODE >1735:/tmp/xcXfPcEcP/driver_tmp_1.s
+1F cinit CODE >1736:/tmp/xcXfPcEcP/driver_tmp_1.s
+20 cinit CODE >1737:/tmp/xcXfPcEcP/driver_tmp_1.s
+25 cinit CODE >1740:/tmp/xcXfPcEcP/driver_tmp_1.s
+26 cinit CODE >1741:/tmp/xcXfPcEcP/driver_tmp_1.s
+27 cinit CODE >1744:/tmp/xcXfPcEcP/driver_tmp_1.s
+28 cinit CODE >1745:/tmp/xcXfPcEcP/driver_tmp_1.s
+29 cinit CODE >1746:/tmp/xcXfPcEcP/driver_tmp_1.s
+2A cinit CODE >1747:/tmp/xcXfPcEcP/driver_tmp_1.s
+2B cinit CODE >1748:/tmp/xcXfPcEcP/driver_tmp_1.s
+2C cinit CODE >1749:/tmp/xcXfPcEcP/driver_tmp_1.s
+2D cinit CODE >1750:/tmp/xcXfPcEcP/driver_tmp_1.s
+2E cinit CODE >1756:/tmp/xcXfPcEcP/driver_tmp_1.s
+2E cinit CODE >1758:/tmp/xcXfPcEcP/driver_tmp_1.s
+2F cinit CODE >1759:/tmp/xcXfPcEcP/driver_tmp_1.s
+4 intentry CODE >396:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1EC7 text50 CODE >5:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1EC7 text50 CODE >12:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1ECD text50 CODE >13:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1ECF text50 CODE >14:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1ED0 text50 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1ED1 text50 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1ED5 text50 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1ED7 text50 CODE >16:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1ED9 text50 CODE >14:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1EDD text50 CODE >19:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1EDF text50 CODE >19:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1EE3 text50 CODE >19:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1EE7 text50 CODE >20:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1EEA text50 CODE >20:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1EED text50 CODE >21:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1EEE text50 CODE >21:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1EF2 text50 CODE >21:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1EF4 text50 CODE >22:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1EFA text50 CODE >24:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1EFE text50 CODE >25:/opt/microchip/xc8/v4.00/pic/sources/c99/common/lwmod.c
+1F76 text49 CODE >396:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1F76 text49 CODE >398:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1F7E text49 CODE >400:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1F82 text49 CODE >403:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1F84 text49 CODE >404:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1F88 text49 CODE >404:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1F8C text49 CODE >406:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1F9F text49 CODE >408:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1FA1 text49 CODE >411:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1FA6 text49 CODE >411:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1FA8 text49 CODE >411:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1FAC text49 CODE >413:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1FAE text49 CODE >414:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1FB0 text49 CODE >417:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1FB1 text49 CODE >419:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1E7A text48 CODE >16:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1E7A text48 CODE >18:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1E7F text48 CODE >22:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1E80 text48 CODE >24:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1E8A text48 CODE >25:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1E8B text48 CODE >26:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1E8E text48 CODE >27:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1E8F text48 CODE >28:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1E92 text48 CODE >29:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1E94 text48 CODE >22:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1E98 text48 CODE >22:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1E9C text48 CODE >32:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1E9D text48 CODE >36:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1041 text47 CODE >290:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1041 text47 CODE >295:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1046 text47 CODE >295:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+104B text47 CODE >297:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+104E text47 CODE >299:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+104F text47 CODE >300:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1055 text47 CODE >299:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+105B text47 CODE >299:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+105F text47 CODE >302:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1060 text47 CODE >304:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1066 text47 CODE >305:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+106E text47 CODE >306:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1076 text47 CODE >307:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+107E text47 CODE >302:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1087 text47 CODE >311:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1088 text47 CODE >312:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+108E text47 CODE >311:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1094 text47 CODE >311:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1098 text47 CODE >314:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1E16 text46 CODE >17:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E16 text46 CODE >19:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E19 text46 CODE >20:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E1A text46 CODE >21:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E1B text46 CODE >22:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E1F text46 CODE >23:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E20 text46 CODE >24:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E23 text46 CODE >25:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E24 text46 CODE >27:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E2A text46 CODE >29:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E2D text46 CODE >30:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E2E text46 CODE >32:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E2F text46 CODE >34:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E30 text46 CODE >35:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E33 text46 CODE >37:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E35 text46 CODE >38:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E36 text46 CODE >39:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1E37 text45 CODE >27:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1E37 text45 CODE >29:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1E41 text45 CODE >30:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1E47 text45 CODE >31:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1E49 text45 CODE >32:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1E4B text45 CODE >33:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1E4D text45 CODE >34:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1E53 text45 CODE >35:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1E55 text45 CODE >36:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1E57 text45 CODE >38:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+908 text44 CODE >116:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+908 text44 CODE >118:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+90B text44 CODE >119:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+90D text44 CODE >120:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+90E text44 CODE >121:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+90F text44 CODE >122:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+910 text44 CODE >123:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+911 text44 CODE >124:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+912 text44 CODE >125:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+913 text44 CODE >126:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+914 text44 CODE >127:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+94A text44 CODE >127:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+961 text44 CODE >129:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+963 text44 CODE >130:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+991 text44 CODE >130:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+9A8 text44 CODE >131:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+9A9 text44 CODE >132:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+9AC text44 CODE >133:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+9D8 text44 CODE >133:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+9F0 text44 CODE >134:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+9F2 text44 CODE >135:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+A0B text44 CODE >136:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1692 text43 CODE >138:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1692 text43 CODE >140:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1696 text43 CODE >141:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+16CC text43 CODE >141:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+16E3 text43 CODE >142:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+16E6 text43 CODE >143:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+16E9 text43 CODE >144:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1715 text43 CODE >144:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+172D text43 CODE >145:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+172F text43 CODE >146:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1748 text43 CODE >147:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+837 text42 CODE >160:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+837 text42 CODE >162:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+83E text42 CODE >163:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+844 text42 CODE >164:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+87A text42 CODE >164:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+891 text42 CODE >165:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+894 text42 CODE >166:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+896 text42 CODE >167:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+8C4 text42 CODE >167:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+8DC text42 CODE >168:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+8E0 text42 CODE >169:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+8E4 text42 CODE >170:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+8EA text42 CODE >171:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+8EC text42 CODE >173:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+8EE text42 CODE >174:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+907 text42 CODE >175:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1495 text41 CODE >191:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1495 text41 CODE >197:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1498 text41 CODE >200:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+149B text41 CODE >202:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+14A1 text41 CODE >202:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+14A5 text41 CODE >203:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+14A7 text41 CODE >204:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+14B1 text41 CODE >204:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+14C7 text41 CODE >204:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+14DA text41 CODE >204:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+14F0 text41 CODE >204:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1502 text41 CODE >208:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+150A text41 CODE >209:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1515 text41 CODE >200:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1519 text41 CODE >200:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+151D text41 CODE >213:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1527 text41 CODE >214:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1532 text41 CODE >215:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1536 text41 CODE >216:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1537 text41 CODE >217:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1DF6 text40 CODE >103:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1DF6 text40 CODE >105:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1DF9 text40 CODE >106:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1DFA text40 CODE >107:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1E12 text40 CODE >108:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1E15 text40 CODE >109:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1DA8 text39 CODE >87:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1DA8 text39 CODE >89:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1DAB text39 CODE >90:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1DAE text39 CODE >91:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1DB1 text39 CODE >92:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1DB2 text39 CODE >93:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1DB3 text39 CODE >94:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1DB5 text39 CODE >96:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1DB7 text39 CODE >97:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1DB9 text39 CODE >98:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1DBB text39 CODE >99:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1DBD text39 CODE >100:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1DBE text39 CODE >101:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1D63 text38 CODE >127:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1D63 text38 CODE >129:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1D66 text38 CODE >130:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1D67 text38 CODE >131:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1D6B text38 CODE >132:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1D6F text38 CODE >133:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1D70 text38 CODE >134:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1D71 text38 CODE >135:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1DD9 text37 CODE >6:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DD9 text37 CODE >8:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DDC text37 CODE >9:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DDD text37 CODE >10:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DDE text37 CODE >11:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DE1 text37 CODE >12:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DE2 text37 CODE >13:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DE3 text37 CODE >14:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DE4 text37 CODE >17:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DE7 text37 CODE >18:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DE9 text37 CODE >20:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DEA text37 CODE >21:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DEB text37 CODE >23:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DEC text37 CODE >24:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DED text37 CODE >25:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DF0 text37 CODE >27:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DF1 text37 CODE >29:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DF4 text37 CODE >30:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1DF5 text37 CODE >31:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1D19 text36 CODE >120:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1D19 text36 CODE >123:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1D1C text36 CODE >124:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1D1F text36 CODE >125:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1004 text35 CODE >6:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/pwm_manager.c
+1004 text35 CODE >9:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/pwm_manager.c
+1D20 text34 CODE >7:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1D20 text34 CODE >11:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1D24 text34 CODE >12:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1D27 text34 CODE >13:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+1D28 text34 CODE >14:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/spi_manager.c
+808 text33 CODE >336:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+808 text33 CODE >338:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+809 text33 CODE >339:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+80E text33 CODE >340:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+813 text33 CODE >341:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+818 text33 CODE >342:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+81D text33 CODE >343:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+822 text33 CODE >344:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+827 text33 CODE >345:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+82C text33 CODE >346:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+831 text33 CODE >347:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+836 text33 CODE >348:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1D72 text32 CODE >36:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1D72 text32 CODE >38:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1D79 text32 CODE >39:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1D7C text32 CODE >40:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1D7D text32 CODE >41:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1D80 text32 CODE >42:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7A6 text31 CODE >73:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7A6 text31 CODE >76:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7AA text31 CODE >77:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7AB text31 CODE >78:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7B9 text31 CODE >77:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7BF text31 CODE >77:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7C3 text31 CODE >79:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7D7 text31 CODE >79:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7E0 text31 CODE >79:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7E4 text31 CODE >81:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7E6 text31 CODE >82:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7E8 text31 CODE >83:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7F0 text31 CODE >82:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7F4 text31 CODE >82:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7F8 text31 CODE >84:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+7FF text31 CODE >85:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A0C text30 CODE >103:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A0C text30 CODE >116:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A27 text30 CODE >117:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A29 text30 CODE >118:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A2C text30 CODE >119:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A2D text30 CODE >120:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A39 text30 CODE >120:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A4F text30 CODE >121:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A5C text30 CODE >122:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A67 text30 CODE >123:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A6B text30 CODE >124:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A78 text30 CODE >127:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A83 text30 CODE >128:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A8E text30 CODE >129:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A92 text30 CODE >129:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+A96 text30 CODE >133:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AA9 text30 CODE >133:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AAB text30 CODE >133:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AAF text30 CODE >134:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AB1 text30 CODE >135:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AB5 text30 CODE >136:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AC1 text30 CODE >137:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AC2 text30 CODE >138:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AC4 text30 CODE >139:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AC7 text30 CODE >140:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AD3 text30 CODE >141:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AD3 text30 CODE >142:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AD6 text30 CODE >143:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AE4 text30 CODE >142:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AE8 text30 CODE >142:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AEC text30 CODE >144:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AEE text30 CODE >145:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AF4 text30 CODE >146:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+AFC text30 CODE >147:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B04 text30 CODE >148:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B0C text30 CODE >149:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B14 text30 CODE >150:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B15 text30 CODE >151:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+3 text29 CODE >11:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/pwm_manager.c
+3 text29 CODE >14:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/pwm_manager.c
+1F3A text28 CODE >41:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1F3A text28 CODE >43:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1F3F text28 CODE >45:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1F48 text28 CODE >46:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1F4F text28 CODE >48:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1F52 text28 CODE >49:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1F53 text28 CODE >51:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1F55 text28 CODE >52:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1F59 text28 CODE >49:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1F62 text28 CODE >54:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1F63 text28 CODE >55:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1F67 text28 CODE >57:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1F68 text28 CODE >58:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1F6D text28 CODE >61:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1F75 text28 CODE >62:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1D3C text27 CODE >64:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1D3C text27 CODE >66:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1D48 text27 CODE >67:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1DBF text26 CODE >141:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1DBF text26 CODE >143:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1DC4 text26 CODE >143:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1DC6 text26 CODE >143:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1DCA text26 CODE >144:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1DCC text26 CODE >145:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1DCF text26 CODE >145:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1DD1 text26 CODE >145:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1DD5 text26 CODE >146:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1DD7 text26 CODE >147:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1DD8 text26 CODE >148:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1EFF text25 CODE >351:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1EFF text25 CODE >355:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1F10 text25 CODE >356:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1F11 text25 CODE >356:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1F19 text25 CODE >358:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1F2B text25 CODE >359:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1F2F text25 CODE >359:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1F33 text25 CODE >360:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1F39 text25 CODE >361:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1D49 text24 CODE >74:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1D49 text24 CODE >76:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1D55 text24 CODE >77:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1D56 text23 CODE >69:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1D56 text23 CODE >71:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1D62 text23 CODE >72:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/adc_manager.c
+1099 text22 CODE >5:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+1099 text22 CODE >13:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10A3 text22 CODE >14:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10A7 text22 CODE >14:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10AB text22 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10AD text22 CODE >16:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10AE text22 CODE >17:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10B0 text22 CODE >17:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10B7 text22 CODE >18:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10B9 text22 CODE >16:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10BD text22 CODE >21:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10BF text22 CODE >21:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10C6 text22 CODE >22:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10C8 text22 CODE >22:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10CC text22 CODE >22:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10D0 text22 CODE >22:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10D4 text22 CODE >22:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10D8 text22 CODE >23:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10DB text22 CODE >23:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10DF text22 CODE >23:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10E3 text22 CODE >23:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10E6 text22 CODE >24:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10E7 text22 CODE >26:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10E8 text22 CODE >26:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10EE text22 CODE >26:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10F0 text22 CODE >27:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10F6 text22 CODE >29:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+10FE text22 CODE >30:/opt/microchip/xc8/v4.00/pic/sources/c99/common/__lldiv.c
+1FB8 text21 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FB8 text21 CODE >119:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FC2 text21 CODE >121:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FC6 text21 CODE >122:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FC9 text21 CODE >122:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FCA text21 CODE >122:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FCC text21 CODE >122:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FD0 text21 CODE >122:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FD1 text21 CODE >122:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FD3 text21 CODE >122:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FD7 text21 CODE >122:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FD8 text21 CODE >122:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FDA text21 CODE >122:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FDD text21 CODE >123:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FDF text21 CODE >123:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FE6 text21 CODE >124:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FE7 text21 CODE >124:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FED text21 CODE >124:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FEF text21 CODE >125:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FF3 text21 CODE >125:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FF7 text21 CODE >128:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+1FFF text21 CODE >129:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul32.c
+C22 text20 CODE >164:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+C22 text20 CODE >171:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+C27 text20 CODE >171:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+C29 text20 CODE >171:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+C30 text20 CODE >171:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+C32 text20 CODE >171:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+C36 text20 CODE >172:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+C3B text20 CODE >176:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+C5B text20 CODE >176:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+C61 text20 CODE >176:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+C67 text20 CODE >176:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+C72 text20 CODE >177:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+C7F text20 CODE >177:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+C85 text20 CODE >178:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+C8A text20 CODE >179:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+CB6 text20 CODE >179:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+CBC text20 CODE >179:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+CC2 text20 CODE >179:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+CDC text20 CODE >182:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+D13 text20 CODE >182:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+D19 text20 CODE >182:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+D1F text20 CODE >182:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+D2C text20 CODE >183:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+D3D text20 CODE >183:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+D43 text20 CODE >183:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+D5F text20 CODE >183:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+D65 text20 CODE >183:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+D6B text20 CODE >183:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+D85 text20 CODE >184:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+D90 text20 CODE >184:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+DAF text20 CODE >185:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+11E6 text19 CODE >151:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+11E6 text19 CODE >155:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+11EB text19 CODE >155:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+11ED text19 CODE >155:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+11F1 text19 CODE >156:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+11F8 text19 CODE >159:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1220 text19 CODE >159:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1226 text19 CODE >159:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+122C text19 CODE >159:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1246 text19 CODE >160:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1251 text19 CODE >160:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+125D text19 CODE >161:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+679 text18 CODE >177:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+679 text18 CODE >180:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+680 text18 CODE >181:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+687 text18 CODE >182:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+68D text18 CODE >183:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+68F text18 CODE >185:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+6C7 text18 CODE >185:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+6DE text18 CODE >186:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+6E1 text18 CODE >187:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+6E4 text18 CODE >188:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+710 text18 CODE >188:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+728 text18 CODE >189:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+72A text18 CODE >190:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+72E text18 CODE >191:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+73B text18 CODE >192:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+73E text18 CODE >193:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+741 text18 CODE >194:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+76D text18 CODE >194:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+785 text18 CODE >195:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+78A text18 CODE >196:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+78C text18 CODE >197:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+7A5 text18 CODE >198:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+125E text17 CODE >259:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+125E text17 CODE >267:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1264 text17 CODE >267:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1268 text17 CODE >268:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+126A text17 CODE >270:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1274 text17 CODE >270:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1283 text17 CODE >270:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1292 text17 CODE >270:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12A1 text17 CODE >270:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12B3 text17 CODE >274:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12BB text17 CODE >275:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12C6 text17 CODE >278:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12CA text17 CODE >279:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12D2 text17 CODE >281:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12DA text17 CODE >282:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12DB text17 CODE >283:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+DB0 text16 CODE >10:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DB0 text16 CODE >21:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DB6 text16 CODE >22:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DBA text16 CODE >23:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DBE text16 CODE >24:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DBF text16 CODE >28:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DC4 text16 CODE >30:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DC9 text16 CODE >32:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DD1 text16 CODE >35:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DD2 text16 CODE >37:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DD3 text16 CODE >38:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DD4 text16 CODE >41:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DDC text16 CODE >42:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DDC text16 CODE >44:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DE0 text16 CODE >46:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DE2 text16 CODE >46:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DE6 text16 CODE >47:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DE7 text16 CODE >49:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DEB text16 CODE >50:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DEF text16 CODE >51:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DF0 text16 CODE >55:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DF5 text16 CODE >57:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+DFA text16 CODE >59:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E02 text16 CODE >62:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E03 text16 CODE >64:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E04 text16 CODE >65:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E05 text16 CODE >68:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E0D text16 CODE >69:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E0D text16 CODE >75:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E0F text16 CODE >75:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E13 text16 CODE >77:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E17 text16 CODE >78:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E19 text16 CODE >81:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E1B text16 CODE >82:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E1D text16 CODE >83:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E1F text16 CODE >84:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E21 text16 CODE >85:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E23 text16 CODE >86:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E25 text16 CODE >87:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E27 text16 CODE >88:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E29 text16 CODE >89:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E2B text16 CODE >90:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E2D text16 CODE >91:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E2F text16 CODE >92:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E31 text16 CODE >93:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E33 text16 CODE >94:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E35 text16 CODE >95:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E37 text16 CODE >98:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E38 text16 CODE >100:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E40 text16 CODE >100:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E47 text16 CODE >100:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E4B text16 CODE >100:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E4F text16 CODE >101:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E55 text16 CODE >101:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E5C text16 CODE >102:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E64 text16 CODE >103:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E66 text16 CODE >104:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E67 text16 CODE >106:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E67 text16 CODE >109:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E6B text16 CODE >110:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E6D text16 CODE >110:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E71 text16 CODE >111:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E72 text16 CODE >113:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E74 text16 CODE >115:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E78 text16 CODE >116:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E79 text16 CODE >118:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E82 text16 CODE >119:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E84 text16 CODE >106:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E88 text16 CODE >106:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E8C text16 CODE >121:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E8C text16 CODE >124:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E90 text16 CODE >127:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E95 text16 CODE >128:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+E9E text16 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EA1 text16 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EA2 text16 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EA4 text16 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EA8 text16 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EA9 text16 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EAB text16 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EAF text16 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EB0 text16 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EB2 text16 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EB5 text16 CODE >134:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EB9 text16 CODE >135:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EBD text16 CODE >136:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EBF text16 CODE >136:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EC3 text16 CODE >137:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EC4 text16 CODE >139:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EC6 text16 CODE >141:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+ECA text16 CODE >142:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+ECB text16 CODE >144:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+ED4 text16 CODE >145:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+ED7 text16 CODE >153:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EDD text16 CODE >153:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EE1 text16 CODE >153:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EE5 text16 CODE >153:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EE9 text16 CODE >153:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+EED text16 CODE >154:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F00 text16 CODE >154:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F06 text16 CODE >154:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F0C text16 CODE >154:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F14 text16 CODE >154:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F1A text16 CODE >154:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F20 text16 CODE >154:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F2B text16 CODE >155:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F2D text16 CODE >156:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F30 text16 CODE >157:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F35 text16 CODE >158:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F38 text16 CODE >158:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F3C text16 CODE >158:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F40 text16 CODE >158:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F44 text16 CODE >162:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F47 text16 CODE >162:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F4B text16 CODE >162:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F4F text16 CODE >162:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F52 text16 CODE >163:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F52 text16 CODE >166:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F56 text16 CODE >166:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F5F text16 CODE >167:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F68 text16 CODE >172:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F6A text16 CODE >172:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F71 text16 CODE >173:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F75 text16 CODE >174:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F76 text16 CODE >175:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F76 text16 CODE >176:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F7A text16 CODE >177:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F7D text16 CODE >178:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F7E text16 CODE >180:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F80 text16 CODE >182:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F85 text16 CODE >183:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F87 text16 CODE >171:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F8B text16 CODE >192:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F8C text16 CODE >193:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F90 text16 CODE >194:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F96 text16 CODE >195:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F98 text16 CODE >196:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F99 text16 CODE >197:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F99 text16 CODE >198:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+F9E text16 CODE >203:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FA3 text16 CODE >204:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FA6 text16 CODE >204:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FAA text16 CODE >204:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FAE text16 CODE >204:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FB1 text16 CODE >205:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FB5 text16 CODE >206:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FCE text16 CODE >207:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FD3 text16 CODE >208:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FD5 text16 CODE >211:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FD5 text16 CODE >215:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FDF text16 CODE >216:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FE7 text16 CODE >218:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FEC text16 CODE >219:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FED text16 CODE >225:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FF1 text16 CODE >226:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FF2 text16 CODE >227:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FF3 text16 CODE >230:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FF5 text16 CODE >231:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FF5 text16 CODE >232:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FF7 text16 CODE >232:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FFA text16 CODE >233:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FFE text16 CODE >234:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FFF text16 CODE >235:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+FFF text16 CODE >237:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcadd.c
+1538 text15 CODE >4:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+1538 text15 CODE >7:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+154A text15 CODE >7:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+154E text15 CODE >8:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+1556 text15 CODE >9:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+1566 text15 CODE >9:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+156A text15 CODE >10:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+1572 text15 CODE >12:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+1576 text15 CODE >13:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+1581 text15 CODE >13:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+1587 text15 CODE >13:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+158D text15 CODE >13:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+159A text15 CODE >14:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+159E text15 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+15A9 text15 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+15AF text15 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+15B5 text15 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+15C2 text15 CODE >16:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+15C4 text15 CODE >17:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+15C6 text15 CODE >18:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+15C8 text15 CODE >18:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+15CC text15 CODE >18:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+15D0 text15 CODE >18:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+15D4 text15 CODE >18:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+15D8 text15 CODE >18:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+15DA text15 CODE >18:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+15DB text15 CODE >19:/opt/microchip/xc8/v4.00/pic/sources/c99/common/flge.c
+1E9E text14 CODE >4:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
+1EA1 text14 CODE >5:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
+1EA3 text14 CODE >6:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
+1EAA text14 CODE >51:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
+1EAE text14 CODE >52:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
+1EB0 text14 CODE >52:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
+1EB4 text14 CODE >53:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
+1EB4 text14 CODE >54:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
+1EB5 text14 CODE >54:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
+1EB9 text14 CODE >54:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
+1EBB text14 CODE >55:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
+1EBD text14 CODE >56:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
+1EC2 text14 CODE >59:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
+1EC6 text14 CODE >60:/opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
+32 text13 CODE >8:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+32 text13 CODE >17:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+38 text13 CODE >18:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+3C text13 CODE >19:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+40 text13 CODE >20:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+41 text13 CODE >24:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+46 text13 CODE >26:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+4B text13 CODE >28:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+53 text13 CODE >31:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+54 text13 CODE >33:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+55 text13 CODE >36:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+5D text13 CODE >39:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+60 text13 CODE >40:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+64 text13 CODE >41:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+68 text13 CODE >42:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+69 text13 CODE >45:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+6E text13 CODE >48:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+73 text13 CODE >50:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+7B text13 CODE >53:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+7C text13 CODE >54:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+7D text13 CODE >57:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+85 text13 CODE >65:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+8F text13 CODE >66:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+98 text13 CODE >119:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+A6 text13 CODE >120:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+B3 text13 CODE >121:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+C0 text13 CODE >122:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+CE text13 CODE >123:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+D6 text13 CODE >123:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+D7 text13 CODE >123:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+D9 text13 CODE >123:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+DD text13 CODE >123:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+DE text13 CODE >123:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+E0 text13 CODE >123:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+E4 text13 CODE >123:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+E5 text13 CODE >123:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+E7 text13 CODE >123:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+EA text13 CODE >124:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+F2 text13 CODE >124:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+F3 text13 CODE >124:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+F5 text13 CODE >124:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+F9 text13 CODE >124:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+FA text13 CODE >124:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+FC text13 CODE >124:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+100 text13 CODE >124:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+101 text13 CODE >124:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+103 text13 CODE >124:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+106 text13 CODE >125:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+114 text13 CODE >126:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+11C text13 CODE >126:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+11D text13 CODE >126:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+11F text13 CODE >126:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+123 text13 CODE >126:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+124 text13 CODE >126:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+126 text13 CODE >126:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+12A text13 CODE >126:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+12B text13 CODE >126:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+12D text13 CODE >126:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+130 text13 CODE >127:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+138 text13 CODE >127:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+139 text13 CODE >127:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+13B text13 CODE >127:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+13F text13 CODE >127:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+140 text13 CODE >127:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+142 text13 CODE >127:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+146 text13 CODE >127:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+147 text13 CODE >127:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+149 text13 CODE >127:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+14C text13 CODE >128:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+14E text13 CODE >128:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+155 text13 CODE >129:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+163 text13 CODE >130:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+16C text13 CODE >130:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+16D text13 CODE >130:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+16F text13 CODE >130:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+173 text13 CODE >130:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+174 text13 CODE >130:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+176 text13 CODE >130:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+17A text13 CODE >130:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+17B text13 CODE >130:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+17D text13 CODE >130:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+180 text13 CODE >131:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+18E text13 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+197 text13 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+198 text13 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+19A text13 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+19E text13 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+19F text13 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1A1 text13 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1A5 text13 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1A6 text13 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1A8 text13 CODE >132:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1AB text13 CODE >133:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1AD text13 CODE >133:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1B4 text13 CODE >134:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1C2 text13 CODE >135:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1CB text13 CODE >135:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1CC text13 CODE >135:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1CE text13 CODE >135:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1D2 text13 CODE >135:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1D3 text13 CODE >135:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1D5 text13 CODE >135:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1D9 text13 CODE >135:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1DA text13 CODE >135:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1DC text13 CODE >135:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1DF text13 CODE >136:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1ED text13 CODE >137:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1F6 text13 CODE >137:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1F7 text13 CODE >137:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1F9 text13 CODE >137:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1FD text13 CODE >137:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1FE text13 CODE >137:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+200 text13 CODE >137:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+204 text13 CODE >137:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+205 text13 CODE >137:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+207 text13 CODE >137:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+20A text13 CODE >138:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+218 text13 CODE >139:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+221 text13 CODE >139:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+222 text13 CODE >139:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+224 text13 CODE >139:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+228 text13 CODE >139:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+229 text13 CODE >139:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+22B text13 CODE >139:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+22F text13 CODE >139:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+230 text13 CODE >139:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+232 text13 CODE >139:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+235 text13 CODE >140:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+243 text13 CODE >141:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+24A text13 CODE >141:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+250 text13 CODE >141:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+255 text13 CODE >141:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+256 text13 CODE >141:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+258 text13 CODE >141:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+25C text13 CODE >141:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+25D text13 CODE >141:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+25F text13 CODE >141:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+263 text13 CODE >141:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+264 text13 CODE >141:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+266 text13 CODE >141:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+269 text13 CODE >145:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+272 text13 CODE >145:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+278 text13 CODE >145:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+27D text13 CODE >145:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+27E text13 CODE >145:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+280 text13 CODE >145:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+284 text13 CODE >145:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+285 text13 CODE >145:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+287 text13 CODE >145:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+28B text13 CODE >145:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+28C text13 CODE >145:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+28E text13 CODE >145:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+291 text13 CODE >146:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+293 text13 CODE >146:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+29A text13 CODE >149:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2A3 text13 CODE >149:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2A7 text13 CODE >152:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2A8 text13 CODE >153:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2AA text13 CODE >153:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2B1 text13 CODE >154:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2B5 text13 CODE >155:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2B6 text13 CODE >157:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2B8 text13 CODE >157:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2BF text13 CODE >158:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2C1 text13 CODE >158:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2C5 text13 CODE >152:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2C9 text13 CODE >163:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2CA text13 CODE >164:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2CE text13 CODE >165:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2DE text13 CODE >165:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2E2 text13 CODE >166:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2E4 text13 CODE >167:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2E5 text13 CODE >168:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2E5 text13 CODE >169:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2EA text13 CODE >174:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2EF text13 CODE >175:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2F2 text13 CODE >175:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2F6 text13 CODE >175:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2FA text13 CODE >175:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+2FD text13 CODE >176:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+301 text13 CODE >177:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+31A text13 CODE >178:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+31C text13 CODE >178:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+320 text13 CODE >183:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+325 text13 CODE >183:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+329 text13 CODE >183:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+32D text13 CODE >184:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+337 text13 CODE >185:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+338 text13 CODE >187:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+33F text13 CODE >187:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+343 text13 CODE >187:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+347 text13 CODE >188:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+351 text13 CODE >190:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+352 text13 CODE >191:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+353 text13 CODE >194:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+357 text13 CODE >195:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+35F text13 CODE >196:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+363 text13 CODE >197:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+364 text13 CODE >199:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+366 text13 CODE >199:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+369 text13 CODE >200:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+369 text13 CODE >201:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+36B text13 CODE >203:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+373 text13 CODE >205:/opt/microchip/xc8/v4.00/pic/sources/c99/common/sprcmul.c
+1170 text12 CODE >43:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+1170 text12 CODE >47:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+117B text12 CODE >48:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+1184 text12 CODE >49:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+118D text12 CODE >49:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+1193 text12 CODE >49:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+1197 text12 CODE >50:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+1198 text12 CODE >51:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11A0 text12 CODE >52:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11A2 text12 CODE >53:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11A6 text12 CODE >54:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11A9 text12 CODE >54:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11AE text12 CODE >57:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11AF text12 CODE >57:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11B5 text12 CODE >57:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11B7 text12 CODE >58:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11BE text12 CODE >60:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11C0 text12 CODE >60:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11C5 text12 CODE >63:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11C7 text12 CODE >63:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11CE text12 CODE >64:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11D0 text12 CODE >62:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11D0 text12 CODE >65:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11D5 text12 CODE >67:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11DA text12 CODE >68:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11DF text12 CODE >68:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11E1 text12 CODE >68:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11E3 text12 CODE >68:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+11E5 text12 CODE >70:/opt/microchip/xc8/v4.00/pic/sources/c99/common/fltol.c
+15DC text11 CODE >10:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+15DC text11 CODE >15:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+15E8 text11 CODE >16:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+15F1 text11 CODE >16:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+15F3 text11 CODE >16:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+15F5 text11 CODE >16:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+15F7 text11 CODE >17:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+15F8 text11 CODE >19:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1600 text11 CODE >20:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1600 text11 CODE >21:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1604 text11 CODE >21:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1608 text11 CODE >22:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1611 text11 CODE >23:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1613 text11 CODE >24:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1614 text11 CODE >25:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1616 text11 CODE >26:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1617 text11 CODE >26:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+161D text11 CODE >26:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+161F text11 CODE >24:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1626 text11 CODE >29:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1628 text11 CODE >30:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+162B text11 CODE >30:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+162F text11 CODE >30:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1633 text11 CODE >30:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1636 text11 CODE >31:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1637 text11 CODE >31:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+163D text11 CODE >31:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+163F text11 CODE >28:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+163F text11 CODE >32:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1646 text11 CODE >34:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1648 text11 CODE >35:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+164A text11 CODE >35:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1651 text11 CODE >33:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1657 text11 CODE >33:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+165B text11 CODE >37:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+165F text11 CODE >38:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1667 text11 CODE >39:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1669 text11 CODE >40:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+166F text11 CODE >40:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1675 text11 CODE >40:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+167F text11 CODE >41:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1688 text11 CODE >42:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1689 text11 CODE >43:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1691 text11 CODE >44:/opt/microchip/xc8/v4.00/pic/sources/c99/common/xxtofl.c
+1749 text10 CODE >149:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1749 text10 CODE >151:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+174D text10 CODE >152:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+1783 text10 CODE >152:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+179A text10 CODE >153:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+179D text10 CODE >154:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+17A0 text10 CODE >155:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+17CC text10 CODE >155:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+17E4 text10 CODE >156:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+17E6 text10 CODE >157:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+17FF text10 CODE >158:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/i2c_control.c
+374 text9 CODE >219:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+374 text9 CODE >228:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+381 text9 CODE >228:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+385 text9 CODE >229:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+387 text9 CODE >230:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+38D text9 CODE >230:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+391 text9 CODE >232:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+395 text9 CODE >235:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+39F text9 CODE >235:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+3AA text9 CODE >235:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+3B4 text9 CODE >235:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+3BF text9 CODE >235:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+3CE text9 CODE >235:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+3DD text9 CODE >235:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+3EF text9 CODE >238:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+3F7 text9 CODE >239:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+402 text9 CODE >244:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+415 text9 CODE >245:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+416 text9 CODE >245:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+41E text9 CODE >249:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+463 text9 CODE >250:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+48E text9 CODE >252:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+5FB text9 CODE >255:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+677 text9 CODE >256:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+678 text9 CODE >257:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+136A text8 CODE >364:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+136A text8 CODE >368:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1374 text8 CODE >368:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+138B text8 CODE >370:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+13A7 text8 CODE >371:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+13A8 text8 CODE >371:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+13AF text8 CODE >372:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+13D8 text8 CODE >374:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+13DC text8 CODE >376:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+13E6 text8 CODE >376:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+13FD text8 CODE >377:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1D32 text7 CODE >39:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1D35 text7 CODE >41:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1D39 text7 CODE >42:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1D3B text7 CODE >43:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/usart_manager.c
+1005 text6 CODE >320:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1005 text6 CODE >322:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+100E text6 CODE >323:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1016 text6 CODE >324:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+101E text6 CODE >325:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1026 text6 CODE >326:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+102C text6 CODE >327:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1034 text6 CODE >328:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+103A text6 CODE >329:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1040 text6 CODE >330:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+10FF text5 CODE >380:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+10FF text5 CODE >382:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1102 text5 CODE >382:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1109 text5 CODE >383:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+111B text5 CODE >384:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+111E text5 CODE >384:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1125 text5 CODE >385:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1137 text5 CODE >386:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+113A text5 CODE >386:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1141 text5 CODE >387:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1153 text5 CODE >388:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1156 text5 CODE >388:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+115D text5 CODE >389:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+116F text5 CODE >390:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+13FE text4 CODE >44:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+13FE text4 CODE >47:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+140B text4 CODE >47:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1422 text4 CODE >48:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+142D text4 CODE >48:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1431 text4 CODE >49:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1433 text4 CODE >51:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1437 text4 CODE >52:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+143D text4 CODE >53:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1440 text4 CODE >54:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1441 text4 CODE >55:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1444 text4 CODE >56:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1448 text4 CODE >57:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1449 text4 CODE >58:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+144C text4 CODE >59:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+144E text4 CODE >60:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1450 text4 CODE >61:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1451 text4 CODE >63:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1452 text4 CODE >64:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1455 text4 CODE >64:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1457 text4 CODE >64:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1459 text4 CODE >66:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1463 text4 CODE >66:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1479 text4 CODE >67:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+147C text4 CODE >68:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1483 text4 CODE >70:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+148E text4 CODE >70:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1494 text4 CODE >71:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B16 text3 CODE >154:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B16 text3 CODE >159:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B1A text3 CODE >162:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B25 text3 CODE >162:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B2B text3 CODE >162:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B2F text3 CODE >163:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B31 text3 CODE >164:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B3C text3 CODE >164:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B46 text3 CODE >164:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B50 text3 CODE >164:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B5A text3 CODE >164:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B64 text3 CODE >164:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B68 text3 CODE >167:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B6A text3 CODE >169:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B7D text3 CODE >170:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B8F text3 CODE >170:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B95 text3 CODE >171:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B97 text3 CODE >172:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B99 text3 CODE >173:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B9B text3 CODE >174:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B9D text3 CODE >175:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+B9F text3 CODE >176:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BA1 text3 CODE >177:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BA3 text3 CODE >178:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BA5 text3 CODE >179:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BA7 text3 CODE >180:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BA9 text3 CODE >181:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BB0 text3 CODE >180:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BB4 text3 CODE >180:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BB8 text3 CODE >182:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BBB text3 CODE >187:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BC3 text3 CODE >187:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BC8 text3 CODE >188:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BC8 text3 CODE >189:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BCC text3 CODE >190:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BDA text3 CODE >190:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BDF text3 CODE >189:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BE5 text3 CODE >189:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BE9 text3 CODE >193:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BF2 text3 CODE >193:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BF7 text3 CODE >196:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+BFA text3 CODE >197:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+C06 text3 CODE >196:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+C0A text3 CODE >196:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+C0E text3 CODE >198:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+C12 text3 CODE >199:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+C1E text3 CODE >200:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+C20 text3 CODE >201:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+C21 text3 CODE >202:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1D94 text2 CODE >204:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1D94 text2 CODE >207:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1DA7 text2 CODE >208:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1E58 text1 CODE >210:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1E58 text1 CODE >212:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+1E79 text1 CODE >214:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
+12DC maintext CODE >425:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12DC maintext CODE >430:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12E1 maintext CODE >433:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12E2 maintext CODE >434:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12E3 maintext CODE >437:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12F7 maintext CODE >439:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12FC maintext CODE >442:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12FD maintext CODE >443:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+12FF maintext CODE >444:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1301 maintext CODE >445:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1303 maintext CODE >446:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1305 maintext CODE >447:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1311 maintext CODE >448:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1319 maintext CODE >451:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1327 maintext CODE >452:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+132F maintext CODE >462:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1334 maintext CODE >465:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1339 maintext CODE >466:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+133A maintext CODE >468:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+133F maintext CODE >471:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1352 maintext CODE >472:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1355 maintext CODE >473:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1356 maintext CODE >475:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+135B maintext CODE >478:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1360 maintext CODE >479:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+1361 maintext CODE >480:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma_lamp.c
+800 clrtext CODE >1721:/tmp/xcXfPcEcP/driver_tmp_1.s
+800 clrtext CODE >1722:/tmp/xcXfPcEcP/driver_tmp_1.s
+801 clrtext CODE >1723:/tmp/xcXfPcEcP/driver_tmp_1.s
+801 clrtext CODE >1724:/tmp/xcXfPcEcP/driver_tmp_1.s
+802 clrtext CODE >1725:/tmp/xcXfPcEcP/driver_tmp_1.s
+803 clrtext CODE >1726:/tmp/xcXfPcEcP/driver_tmp_1.s
+804 clrtext CODE >1727:/tmp/xcXfPcEcP/driver_tmp_1.s
+805 clrtext CODE >1728:/tmp/xcXfPcEcP/driver_tmp_1.s
+806 clrtext CODE >1729:/tmp/xcXfPcEcP/driver_tmp_1.s
+807 clrtext CODE >1730:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D81 inittext CODE >1680:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D81 inittext CODE >1681:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D82 inittext CODE >1682:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D83 inittext CODE >1683:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D84 inittext CODE >1684:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D85 inittext CODE >1691:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D85 inittext CODE >1692:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D8A inittext CODE >1693:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D8B inittext CODE >1694:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D8C inittext CODE >1695:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D8D inittext CODE >1696:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D8E inittext CODE >1697:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D8F inittext CODE >1698:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D90 inittext CODE >1699:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D91 inittext CODE >1700:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D92 inittext CODE >1701:/tmp/xcXfPcEcP/driver_tmp_1.s
+1D93 inittext CODE >1702:/tmp/xcXfPcEcP/driver_tmp_1.s
 # %SYMTAB Section
 # An enumeration of all symbols in the program.
 # The beginning of the section is indicated by %SYMTAB.
@@ -246,78 +1327,211 @@ FD maintext CODE >85:/home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/sma
 # is the name of the object file in which the symbol was defined.
 %SYMTAB
 ___latbits 2 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
-___lwmod@counter 74 0 COMMON 1 cstackCOMMON dist/default/debug/SMA-LAMP.X.debug.o
-__Hspace_0 207 0 ABS 0 - -
-__Hspace_1 7D 0 ABS 0 - -
+i2c_read@master_ack 29 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___lwmod@counter 7B 0 COMMON 1 cstackCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+__LdataBANK1 0 0 ABS 0 dataBANK1 -
+__Hspace_0 2000 0 ABS 0 - -
+__Hspace_1 DD 0 ABS 0 - -
 __Hspace_2 0 0 ABS 0 - -
 __Hspace_3 0 0 ABS 0 - -
 __Hspace_4 4010 0 ABS 0 - -
-_counter_TMR0 77 0 COMMON 1 bssCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+__HidataBANK1 0 0 ABS 0 idataBANK1 -
+_counter_TMR0 A9 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+read_co2@stopped 2E 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_i2c_fault_phase B1 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+_i2c_fault_portc AF 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+save_config@pwm 3A 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+save_config@red 29 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+save_config@sum 39 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+save_config@sequence 3B 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+read_co2@success 2D 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 __Heeprom_data 0 0 EEDATA 3 eeprom_data -
+_i2c_init 3BEC 0 CODE 0 text40 dist/default/debug/SMA-LAMP.X.debug.o
+_i2c_read CF2 0 CODE 0 text18 dist/default/debug/SMA-LAMP.X.debug.o
+_i2c_stop 2D24 0 CODE 0 text43 dist/default/debug/SMA-LAMP.X.debug.o
+update_LEDs@blue 40 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 __L__absolute__ 0 0 ABS 0 __absolute__ -
 __Hstrings 0 0 ABS 0 strings -
-?_vfprintf 53 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+spi_write_read@one_byte 20 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 _TMR0 1 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
-___sp 0 0 STACK 2 stack /tmp/xcXCNnGNC/driver_tmp_15.o
-_main 1DC 0 CODE 0 maintext dist/default/debug/SMA-LAMP.X.debug.o
-_prec 42 0 BANK0 1 bssBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___sp 0 0 STACK 2 stack /tmp/xcXfPcEcP/driver_tmp_10.o
+_main 25B8 0 CODE 0 maintext dist/default/debug/SMA-LAMP.X.debug.o
 btemp 7E 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
-___stack_hi 0 0 STACK 2 stack /tmp/xcXCNnGNC/driver_tmp_15.o
-___stack_lo 0 0 STACK 2 stack /tmp/xcXCNnGNC/driver_tmp_15.o
-start 18 0 CODE 0 init /tmp/xcXCNnGNC/driver_tmp_15.o
+___stack_hi 0 0 STACK 2 stack /tmp/xcXfPcEcP/driver_tmp_10.o
+___stack_lo 0 0 STACK 2 stack /tmp/xcXfPcEcP/driver_tmp_10.o
+start 18 0 CODE 0 init /tmp/xcXfPcEcP/driver_tmp_10.o
+_convert_noise 3B7E 0 CODE 0 text26 dist/default/debug/SMA-LAMP.X.debug.o
+___flmul@aexp 40 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___flmul@bexp 41 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___flmul@prod 42 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___flmul@sign 3B 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___flmul@temp 46 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_i2c_init 3C2C 0 CODE 0 text40 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_i2c_read F4C 0 CODE 0 text18 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_i2c_stop 2E92 0 CODE 0 text43 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_read_luminosity CF2 0 CODE 0 text9 dist/default/debug/SMA-LAMP.X.debug.o
 __HbssCOMMON 0 0 ABS 0 bssCOMMON -
+_update_LEDs 3B28 0 CODE 0 text2 dist/default/debug/SMA-LAMP.X.debug.o
+_light_configured B6 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+_active_tx B3 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+?___lmul 20 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 _OPTION_REGbits 81 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+_last_pwm 6F 0 BANK0 1 bssBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_stop@discarded 26 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__LidataBANK1 0 0 ABS 0 idataBANK1 -
 __Hpowerup 0 0 CODE 0 powerup -
-__end_of_vfpfcnvrt 16C 0 CODE 0 text3 dist/default/debug/SMA-LAMP.X.debug.o
-intlevel0 0 0 ENTRY 0 functab /tmp/xcXCNnGNC/driver_tmp_15.o
-intlevel1 0 0 ENTRY 0 functab /tmp/xcXCNnGNC/driver_tmp_15.o
-intlevel2 0 0 ENTRY 0 functab /tmp/xcXCNnGNC/driver_tmp_15.o
-intlevel3 0 0 ENTRY 0 functab /tmp/xcXCNnGNC/driver_tmp_15.o
-intlevel4 0 0 ENTRY 0 functab /tmp/xcXCNnGNC/driver_tmp_15.o
-intlevel5 0 0 ENTRY 0 functab /tmp/xcXCNnGNC/driver_tmp_15.o
+_active_operation B5 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_write_byte_verified 292A 0 CODE 0 text4 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_write@discarded 26 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+intlevel0 0 0 ENTRY 0 functab /tmp/xcXfPcEcP/driver_tmp_10.o
+intlevel1 0 0 ENTRY 0 functab /tmp/xcXfPcEcP/driver_tmp_10.o
+intlevel2 0 0 ENTRY 0 functab /tmp/xcXfPcEcP/driver_tmp_10.o
+intlevel3 0 0 ENTRY 0 functab /tmp/xcXfPcEcP/driver_tmp_10.o
+intlevel4 0 0 ENTRY 0 functab /tmp/xcXfPcEcP/driver_tmp_10.o
+intlevel5 0 0 ENTRY 0 functab /tmp/xcXfPcEcP/driver_tmp_10.o
+_iaq_status DB 0 BANK1 1 dataBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+_save_config$1225 37 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 __LbssCOMMON 0 0 ABS 0 bssCOMMON -
+i2c_read@remaining 23 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 wtemp0 7E 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+_flag_command_LEDs B8 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
 __Hfunctab 0 0 ENTRY 0 functab -
+_last_error DC 0 BANK1 1 nvBANK1 dist/default/debug/SMA-LAMP.X.debug.o
 __Hclrtext 0 0 ABS 0 clrtext -
-_vfpfcnvrt F2 0 CODE 0 text3 dist/default/debug/SMA-LAMP.X.debug.o
+load_last_config@difference 48 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+configure_light@stopped 2C 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+configure_light@success 2B 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+read_record@record 21 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_read_luminosity 6E8 0 CODE 0 text9 dist/default/debug/SMA-LAMP.X.debug.o
+_convert_humidity$288 47 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 _ADRESH 1E 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
 _ADRESL 9E 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
-__end_of_send_data 3CE 0 CODE 0 text6 dist/default/debug/SMA-LAMP.X.debug.o
+_i2c_fault_tx B0 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+_ANSELH 189 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+__end_of__Umul8_16 3D8E 0 CODE 0 text14 dist/default/debug/SMA-LAMP.X.debug.o
+_load_last_config 1418 0 CODE 0 text30 dist/default/debug/SMA-LAMP.X.debug.o
+_SSPCONbits 14 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_send_data 3A78 0 CODE 0 text7 dist/default/debug/SMA-LAMP.X.debug.o
+_EECON1bits 18C 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+i2c_rstart@remaining 22 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of___flge 2BB8 0 CODE 0 text15 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of___lmul 4000 0 CODE 0 text21 dist/default/debug/SMA-LAMP.X.debug.o
+_EECON2 18D 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+load_last_config@green 28 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_CM1CON0bits 107 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
 __Lmaintext 0 0 ABS 0 maintext -
-?_printf 57 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
-___lwmod@divisor 70 0 COMMON 1 cstackCOMMON dist/default/debug/SMA-LAMP.X.debug.o
-__end_of___lwmod 1DC 0 CODE 0 text12 dist/default/debug/SMA-LAMP.X.debug.o
-_send_data 3B2 0 CODE 0 text6 dist/default/debug/SMA-LAMP.X.debug.o
-___stackhi 0 0 ABS 0 - /tmp/xcXCNnGNC/driver_tmp_15.o
-___stacklo 0 0 ABS 0 - /tmp/xcXCNnGNC/driver_tmp_15.o
+__end_of_i2c_start 1418 0 CODE 0 text44 dist/default/debug/SMA-LAMP.X.debug.o
+load_last_config@polls 41 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_i2c_write 1210 0 CODE 0 text42 dist/default/debug/SMA-LAMP.X.debug.o
+__LnvBANK1 0 0 ABS 0 nvBANK1 -
+load_last_config@sequence_a 44 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+load_last_config@sequence_b 46 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+convert_noise@adc_value 20 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___lwmod@divisor 77 0 COMMON 1 cstackCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+__Umul8_16 3D3C 0 CODE 0 text14 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of___fladd 2000 0 CODE 0 text16 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of___flmul 6E8 0 CODE 0 text13 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of___fltol 23CC 0 CODE 0 text12 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of___lldiv 21FE 0 CODE 0 text22 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of___lwmod 3DFE 0 CODE 0 text50 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_adc_read_humidity 3AAC 0 CODE 0 text24 dist/default/debug/SMA-LAMP.X.debug.o
+read_co2@low 31 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+read_co2@ppm 2C 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_send_data 3A64 0 CODE 0 text7 dist/default/debug/SMA-LAMP.X.debug.o
+__Umul8_16@multiplicand 20 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___stackhi 0 0 ABS 0 - /tmp/xcXfPcEcP/driver_tmp_10.o
+___stacklo 0 0 ABS 0 - /tmp/xcXfPcEcP/driver_tmp_10.o
+i2c_start@remaining_1039 24 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_start@remaining_1048 26 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_read@discarded 2B 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 _BAUDCTLbits 187 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
-___lwmod@dividend 72 0 COMMON 1 cstackCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+___fladd@a 4C 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___fladd@b 48 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___flmul@a 32 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___flmul@b 2E 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_i2c_start 1210 0 CODE 0 text44 dist/default/debug/SMA-LAMP.X.debug.o
+_i2c_write 106E 0 CODE 0 text42 dist/default/debug/SMA-LAMP.X.debug.o
+_adc_read_noise 3A78 0 CODE 0 text27 dist/default/debug/SMA-LAMP.X.debug.o
+___lwmod@dividend 79 0 COMMON 1 cstackCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+___lldiv@counter 3A 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+write_byte_verified@polls 23 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+write_byte_verified@value 21 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+convert_humidity@sensor_rh_centi 43 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 start_initialization 1E 0 CODE 0 cinit dist/default/debug/SMA-LAMP.X.debug.o
+update_LEDs@bright 41 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 _TRISAbits 85 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
-clear_ram0 3FC 0 CODE 0 clrtext dist/default/debug/SMA-LAMP.X.debug.o
+_TRISCbits 87 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+___lldiv@dividend 31 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_pwm_init 2008 0 CODE 0 text35 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_convert_noise 3BB2 0 CODE 0 text26 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_rstart@discarded 26 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_adc_read_temperature 3AAC 0 CODE 0 text23 dist/default/debug/SMA-LAMP.X.debug.o
+_save_config 162C 0 CODE 0 text3 dist/default/debug/SMA-LAMP.X.debug.o
+_humidity D7 0 BANK1 1 dataBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+_read_luminosity$1850 BA 0 BANK1 1 cstackBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+_read_luminosity$1851 BE 0 BANK1 1 cstackBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+_read_luminosity$1852 C2 0 BANK1 1 cstackBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+clear_ram0 1000 0 CODE 0 clrtext dist/default/debug/SMA-LAMP.X.debug.o
 _SPBRGH 9A 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
-__pcstackBANK0 44 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
-__end_of_printf 3B2 0 CODE 0 text1 dist/default/debug/SMA-LAMP.X.debug.o
-fputc@fp 48 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
-___int_sp 0 0 STACK 2 stack /tmp/xcXCNnGNC/driver_tmp_15.o
+__pcstackBANK0 20 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__pcstackBANK1 BA 0 BANK1 1 cstackBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+_SSPADD 93 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+_SSPBUF 13 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+_SSPCON 14 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+convert_temp@celsius 41 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_pwm_init 200A 0 CODE 0 text35 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_rstart@remaining_1056 24 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_load_last_config 162C 0 CODE 0 text30 dist/default/debug/SMA-LAMP.X.debug.o
+load_last_config@record_a 2D 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+load_last_config@record_b 37 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_read_noise_and_update_max 3E74 0 CODE 0 text25 dist/default/debug/SMA-LAMP.X.debug.o
+write_byte_verified@previous_gie 27 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+load_last_config@selected 43 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+adc_read@remaining 24 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_init_EEPROM 3B7E 0 CODE 0 text39 dist/default/debug/SMA-LAMP.X.debug.o
+___int_sp 0 0 STACK 2 stack /tmp/xcXfPcEcP/driver_tmp_10.o
+load_last_config@blue 29 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+convert_humidity@correction 4F 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 __Hbank0 0 0 ABS 0 bank0 -
 __Hbank1 0 0 ABS 0 bank1 -
 __Hbank2 0 0 ABS 0 bank2 -
 __Hbank3 0 0 ABS 0 bank3 -
-__Hcinit 44 0 CODE 0 cinit -
+__Hcinit 64 0 CODE 0 cinit -
+_cached_values A0 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
 __Hstack 0 0 STACK 2 stack -
-send_data@data 44 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
-__stringbase 33C 0 STRING 0 strings dist/default/debug/SMA-LAMP.X.debug.o
+send_data@data 20 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_i2c_fault_sspcon2 AD 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+_i2c_fault_sspstat AE 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+_configure_LEDs 2082 0 CODE 0 text47 dist/default/debug/SMA-LAMP.X.debug.o
 __Hmaintext 0 0 ABS 0 maintext -
+___xxtofl@arg 2A 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___xxtofl@exp 29 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___xxtofl@val 20 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_adc_read_noise 3A92 0 CODE 0 text27 dist/default/debug/SMA-LAMP.X.debug.o
+_init_system 1010 0 CODE 0 text33 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_pwm_update_duty_cycle 8 0 CODE 0 text29 dist/default/debug/SMA-LAMP.X.debug.o
 __Hcommon 0 0 ABS 0 common -
 __Hconfig 4012 0 CONFIG 4 config -
+read_luminosity@converted CF 0 BANK1 1 cstackBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+_i2c_fault_operation B2 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
 __Lbank0 0 0 ABS 0 bank0 -
 __Lbank1 0 0 ABS 0 bank1 -
 __Lbank2 0 0 ABS 0 bank2 -
 __Lbank3 0 0 ABS 0 bank3 -
+_adc_read_humidity 3A92 0 CODE 0 text24 dist/default/debug/SMA-LAMP.X.debug.o
 __Lcinit 1E 0 CODE 0 cinit -
 __Lstack 0 0 STACK 2 stack -
+?_adc_read_noise 25 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___flmul@grs 3C 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_read@remaining_1069 25 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_read@remaining_1070 27 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__Linittext 0 0 ABS 0 inittext -
+_PORTCbits 7 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
 _INTCONbits B 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+update_LEDs@green 3F 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_convert_humidity 1844 0 CODE 0 text20 dist/default/debug/SMA-LAMP.X.debug.o
+load_last_config@pwm 26 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+load_last_config@red 27 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 __Habs1 0 0 ABS 0 abs1 -
 __Hcode 0 0 ABS 0 code -
 __Hheap 0 0 HEAP 7 heap -
@@ -338,116 +1552,307 @@ __Lsfr2 0 0 ABS 0 sfr2 -
 __Lsfr3 0 0 ABS 0 sfr3 -
 __Lsivt 18 0 CODE 0 sivt -
 __Ltext 0 0 ABS 0 text -
+__pnvBANK1 DC 0 BANK1 1 nvBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+___flge 2A70 0 CODE 0 text15 dist/default/debug/SMA-LAMP.X.debug.o
+___lmul 3F70 0 CODE 0 text21 dist/default/debug/SMA-LAMP.X.debug.o
 __LcstackBANK0 0 0 ABS 0 cstackBANK0 -
+__LcstackBANK1 0 0 ABS 0 cstackBANK1 -
+__end_of_update_LEDs 3B50 0 CODE 0 text2 dist/default/debug/SMA-LAMP.X.debug.o
+_pwm_update_duty_cycle 6 0 CODE 0 text29 dist/default/debug/SMA-LAMP.X.debug.o
 __HcstackCOMMON 0 0 ABS 0 cstackCOMMON -
-__S0 207 0 ABS 0 - -
-__S1 7D 0 ABS 0 - -
+update_LEDs@red 42 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__S0 2000 0 ABS 0 - -
+__S1 DD 0 ABS 0 - -
 __S3 0 0 ABS 0 - -
+_co2 D3 0 BANK1 1 dataBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+send_frame@length 23 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_send_measurements_USART 21FE 0 CODE 0 text5 dist/default/debug/SMA-LAMP.X.debug.o
+?_adc_read_temperature 25 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_send_measurements_USART 22E0 0 CODE 0 text5 dist/default/debug/SMA-LAMP.X.debug.o
 saved_w 7E 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+convert_humidity@numerator 4B 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_read_sensors 26D4 0 CODE 0 text8 dist/default/debug/SMA-LAMP.X.debug.o
+_max_noise_cat B7 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_configure_LEDs 2132 0 CODE 0 text47 dist/default/debug/SMA-LAMP.X.debug.o
+_record_error 3C6E 0 CODE 0 text45 dist/default/debug/SMA-LAMP.X.debug.o
+___xxtofl 2BB8 0 CODE 0 text11 dist/default/debug/SMA-LAMP.X.debug.o
+save_config@green 2A 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_read_record F4C 0 CODE 0 text31 dist/default/debug/SMA-LAMP.X.debug.o
+_luminosity D5 0 BANK1 1 dataBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+__HnvBANK1 0 0 ABS 0 nvBANK1 -
 __Lintentry 8 0 CODE 0 intentry -
-__stringtab 332 0 STRING 0 strings dist/default/debug/SMA-LAMP.X.debug.o
-reset_vec 0 0 CODE 0 reset_vec /tmp/xcXCNnGNC/driver_tmp_15.o
+___lldiv@divisor 2D 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+reset_vec 0 0 CODE 0 reset_vec /tmp/xcXfPcEcP/driver_tmp_10.o
+configure_LEDs@blue 24 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+read_luminosity@high CE 0 BANK1 1 cstackBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+configure_LEDs@green 23 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+configure_LEDs@index 28 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of___xxtofl 2D24 0 CODE 0 text11 dist/default/debug/SMA-LAMP.X.debug.o
+_last_LED_blue 75 0 COMMON 1 bssCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+__pdataBANK1 D3 0 BANK1 1 dataBANK1 dist/default/debug/SMA-LAMP.X.debug.o
 ltemp0a 80 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+record_error@code 20 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 __LbssBANK0 0 0 ABS 0 bssBANK0 -
-vfpfcnvrt@fmt 4F 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__LbssBANK1 0 0 ABS 0 bssBANK1 -
+_spi_write_read 3CF4 0 CODE 0 text48 dist/default/debug/SMA-LAMP.X.debug.o
+read_luminosity@stopped C9 0 BANK1 1 cstackBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+read_luminosity@success C8 0 BANK1 1 cstackBANK1 dist/default/debug/SMA-LAMP.X.debug.o
 _RCSTAbits 18 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
 _PIE1bits 8C 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
-__end_of_init_TMR0 3E8 0 CODE 0 text9 dist/default/debug/SMA-LAMP.X.debug.o
-__ptext10 2F8 0 CODE 0 text10 dist/default/debug/SMA-LAMP.X.debug.o
-__ptext11 24A 0 CODE 0 text11 dist/default/debug/SMA-LAMP.X.debug.o
-__ptext12 16C 0 CODE 0 text12 dist/default/debug/SMA-LAMP.X.debug.o
-___lwmod 16C 0 CODE 0 text12 dist/default/debug/SMA-LAMP.X.debug.o
-__pmaintext 1DC 0 CODE 0 maintext dist/default/debug/SMA-LAMP.X.debug.o
+_PIE2bits 8D 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_init_TMR0 3AE4 0 CODE 0 text38 dist/default/debug/SMA-LAMP.X.debug.o
+___fladd@signs 58 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext10 2E92 0 CODE 0 text10 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext11 2BB8 0 CODE 0 text11 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext12 22E0 0 CODE 0 text12 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext13 64 0 CODE 0 text13 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext14 3D3C 0 CODE 0 text14 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext15 2A70 0 CODE 0 text15 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext16 1B60 0 CODE 0 text16 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext17 24BC 0 CODE 0 text17 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext18 CF2 0 CODE 0 text18 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext19 23CC 0 CODE 0 text19 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext20 1844 0 CODE 0 text20 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext21 3F70 0 CODE 0 text21 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext22 2132 0 CODE 0 text22 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext23 3AAC 0 CODE 0 text23 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext24 3A92 0 CODE 0 text24 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext25 3DFE 0 CODE 0 text25 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext26 3B7E 0 CODE 0 text26 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext27 3A78 0 CODE 0 text27 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext28 3E74 0 CODE 0 text28 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext29 6 0 CODE 0 text29 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext30 1418 0 CODE 0 text30 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext31 F4C 0 CODE 0 text31 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext32 3AE4 0 CODE 0 text32 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext33 1010 0 CODE 0 text33 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext34 3A40 0 CODE 0 text34 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext35 2008 0 CODE 0 text35 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext36 3A32 0 CODE 0 text36 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext37 3BB2 0 CODE 0 text37 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext38 3AC6 0 CODE 0 text38 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext39 3B50 0 CODE 0 text39 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext40 3BEC 0 CODE 0 text40 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext41 292A 0 CODE 0 text41 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext42 106E 0 CODE 0 text42 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext43 2D24 0 CODE 0 text43 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext44 1210 0 CODE 0 text44 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext45 3C6E 0 CODE 0 text45 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext46 3C2C 0 CODE 0 text46 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext47 2082 0 CODE 0 text47 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext48 3CF4 0 CODE 0 text48 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext49 3EEC 0 CODE 0 text49 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext50 3D8E 0 CODE 0 text50 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_read@received 2A 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___fladd 1B60 0 CODE 0 text16 dist/default/debug/SMA-LAMP.X.debug.o
+___flmul 64 0 CODE 0 text13 dist/default/debug/SMA-LAMP.X.debug.o
+___fltol 22E0 0 CODE 0 text12 dist/default/debug/SMA-LAMP.X.debug.o
+___lldiv 2132 0 CODE 0 text22 dist/default/debug/SMA-LAMP.X.debug.o
+___lwmod 3D8E 0 CODE 0 text50 dist/default/debug/SMA-LAMP.X.debug.o
+__pmaintext 25B8 0 CODE 0 maintext dist/default/debug/SMA-LAMP.X.debug.o
+___lmul@multiplier 20 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__Umul8_16@multiplier 28 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 __Lcommon 0 0 ABS 0 common -
 __Lconfig 0 0 CONFIG 4 config -
-_printf 394 0 CODE 0 text1 dist/default/debug/SMA-LAMP.X.debug.o
-_init_TMR0 3CE 0 CODE 0 text9 dist/default/debug/SMA-LAMP.X.debug.o
+_cache_scanned AC 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_configure_light 2A70 0 CODE 0 text41 dist/default/debug/SMA-LAMP.X.debug.o
+read_co2@high 30 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_convert_temp 23CC 0 CODE 0 text19 dist/default/debug/SMA-LAMP.X.debug.o
+__Hinittext 0 0 ABS 0 inittext -
+__end_of_convert_humidity 1B60 0 CODE 0 text20 dist/default/debug/SMA-LAMP.X.debug.o
+configure_LEDs@bright 25 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+load_last_config@i 4C 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_init_TMR0 3AC6 0 CODE 0 text38 dist/default/debug/SMA-LAMP.X.debug.o
+_send_frame 200A 0 CODE 0 text6 dist/default/debug/SMA-LAMP.X.debug.o
+_read_co2 24BC 0 CODE 0 text17 dist/default/debug/SMA-LAMP.X.debug.o
 _ADCON0bits 1F 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
 _ADCON1bits 9F 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
-_adc_init 2F8 0 CODE 0 text10 dist/default/debug/SMA-LAMP.X.debug.o
-__end_of__stringtab 33E 0 STRING 0 strings dist/default/debug/SMA-LAMP.X.debug.o
+_adc_init 3C2C 0 CODE 0 text46 dist/default/debug/SMA-LAMP.X.debug.o
+_adc_read 3E74 0 CODE 0 text28 dist/default/debug/SMA-LAMP.X.debug.o
+___fladd@grs 5B 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_read_co2 25B8 0 CODE 0 text17 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_read_sensors 27FC 0 CODE 0 text8 dist/default/debug/SMA-LAMP.X.debug.o
+_CM2CON0bits 108 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+save_config@i 3E 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_record_error 3CB0 0 CODE 0 text45 dist/default/debug/SMA-LAMP.X.debug.o
+configure_LEDs@header 27 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_spi_write_read 3D3C 0 CODE 0 text48 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_stop@remaining_1052 24 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_configure_light$1843 2D 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 __Lspace_0 0 0 ABS 0 - -
 __Lspace_1 0 0 ABS 0 - -
 __Lspace_2 0 0 ABS 0 - -
 __Lspace_3 0 0 ABS 0 - -
 __Lspace_4 0 0 ABS 0 - -
-__pbssCOMMON 77 0 COMMON 1 bssCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+__pbssCOMMON 70 0 COMMON 1 bssCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+main@config 6D 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+init_fetch0 3B02 0 CODE 0 inittext dist/default/debug/SMA-LAMP.X.debug.o
 __HcstackBANK0 0 0 ABS 0 cstackBANK0 -
+__HcstackBANK1 0 0 ABS 0 cstackBANK1 -
+__Umul8_16@product 24 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___flge@ff1 20 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___flge@ff2 24 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 _PIR1bits C 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+_PIR2bits D 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
 __Lend_init 18 0 CODE 0 end_init -
-__end_of_adc_init 332 0 CODE 0 text10 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_adc_init 3C6E 0 CODE 0 text46 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_adc_read 3EEC 0 CODE 0 text28 dist/default/debug/SMA-LAMP.X.debug.o
+_active_slot AB 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
 __LcstackCOMMON 0 0 ABS 0 cstackCOMMON -
-printf@ap 58 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
-end_of_initialization 3C 0 CODE 0 cinit dist/default/debug/SMA-LAMP.X.debug.o
+___fltol@exp1 65 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+read_sensors@value 69 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+load_last_config@valid_a 4A 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+load_last_config@valid_b 4B 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+end_of_initialization 5C 0 CODE 0 cinit dist/default/debug/SMA-LAMP.X.debug.o
 __Hintentry 18 0 CODE 0 intentry -
-fputc@c 46 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+read_luminosity@low CD 0 BANK1 1 cstackBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+read_luminosity@lux 66 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+read_luminosity@raw CB 0 BANK1 1 cstackBANK1 dist/default/debug/SMA-LAMP.X.debug.o
 __Lstrings 0 0 ABS 0 strings -
-?___lwmod 70 0 COMMON 1 cstackCOMMON dist/default/debug/SMA-LAMP.X.debug.o
-vfprintf@fmt 54 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_write@data 27 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+?___fladd 48 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+?___flmul 2E 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+?___fltol 5C 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+?___lldiv 2D 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+?___lwmod 77 0 COMMON 1 cstackCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+_configure_light 292A 0 CODE 0 text41 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_save_config 1844 0 CODE 0 text3 dist/default/debug/SMA-LAMP.X.debug.o
 __Hreset_vec 6 0 CODE 0 reset_vec -
+_read_noise_and_update_max 3DFE 0 CODE 0 text25 dist/default/debug/SMA-LAMP.X.debug.o
 __HbssBANK0 0 0 ABS 0 bssBANK0 -
-vfpfcnvrt@ap 50 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
-vfpfcnvrt@fp 4E 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
-__ptext1 394 0 CODE 0 text1 dist/default/debug/SMA-LAMP.X.debug.o
-__ptext2 2B6 0 CODE 0 text2 dist/default/debug/SMA-LAMP.X.debug.o
-__ptext3 F2 0 CODE 0 text3 dist/default/debug/SMA-LAMP.X.debug.o
-__ptext4 44 0 CODE 0 text4 dist/default/debug/SMA-LAMP.X.debug.o
-__ptext5 3E8 0 CODE 0 text5 dist/default/debug/SMA-LAMP.X.debug.o
-__ptext6 3B2 0 CODE 0 text6 dist/default/debug/SMA-LAMP.X.debug.o
-__ptext7 40C 0 CODE 0 text7 dist/default/debug/SMA-LAMP.X.debug.o
-__ptext8 366 0 CODE 0 text8 dist/default/debug/SMA-LAMP.X.debug.o
-__ptext9 3CE 0 CODE 0 text9 dist/default/debug/SMA-LAMP.X.debug.o
-vfprintf@ap 55 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
-vfprintf@fp 53 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
-vfprintf@cfmt 56 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
-_INT_TMR0 24A 0 CODE 0 text11 dist/default/debug/SMA-LAMP.X.debug.o
-putch@c 45 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
-_init_USART 366 0 CODE 0 text8 dist/default/debug/SMA-LAMP.X.debug.o
-_vfprintf 2B6 0 CODE 0 text2 dist/default/debug/SMA-LAMP.X.debug.o
+__HbssBANK1 0 0 ABS 0 bssBANK1 -
+_update_PWM 3CB0 0 CODE 0 text1 dist/default/debug/SMA-LAMP.X.debug.o
+write_byte_verified@polls_1190 25 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+adc_read@channel 23 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_last_LED_bright 74 0 COMMON 1 bssCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+configure_LEDs@red 26 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_SSPCON2bits 91 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+__ptext1 3CB0 0 CODE 0 text1 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext2 3B28 0 CODE 0 text2 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext3 162C 0 CODE 0 text3 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext4 27FC 0 CODE 0 text4 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext5 21FE 0 CODE 0 text5 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext6 200A 0 CODE 0 text6 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext7 3A64 0 CODE 0 text7 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext8 26D4 0 CODE 0 text8 dist/default/debug/SMA-LAMP.X.debug.o
+__ptext9 6E8 0 CODE 0 text9 dist/default/debug/SMA-LAMP.X.debug.o
+_active_phase B4 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+send_frame@command 24 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_last_LED_green 76 0 COMMON 1 bssCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+?__Umul8_16 20 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_INT_TMR0 3EEC 0 CODE 0 text49 dist/default/debug/SMA-LAMP.X.debug.o
+_init_USART 3BB2 0 CODE 0 text37 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_read@data 21 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_read_co2$312 2F 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_send_frame 2082 0 CODE 0 text6 dist/default/debug/SMA-LAMP.X.debug.o
+?_adc_read_humidity 25 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_convert_temp 24BC 0 CODE 0 text19 dist/default/debug/SMA-LAMP.X.debug.o
 __Lpowerup 0 0 CODE 0 powerup -
-_init_ports 40C 0 CODE 0 text7 dist/default/debug/SMA-LAMP.X.debug.o
+?___xxtofl 20 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_init_ports 3A32 0 CODE 0 text36 dist/default/debug/SMA-LAMP.X.debug.o
 __Leeprom_data 0 0 EEDATA 3 eeprom_data -
 __H__absolute__ 0 0 ABS 0 __absolute__ -
+___fladd@aexp 59 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___fladd@bexp 5A 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__Umul8_16@word_mpld 26 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___fltol@sign1 64 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 __Lreset_vec 0 0 CODE 0 reset_vec -
-__end_of_INT_TMR0 2B6 0 CODE 0 text11 dist/default/debug/SMA-LAMP.X.debug.o
-__end_of_vfprintf 2F8 0 CODE 0 text2 dist/default/debug/SMA-LAMP.X.debug.o
-___heap_hi 0 0 ABS 0 - /tmp/xcXCNnGNC/driver_tmp_15.o
-___heap_lo 0 0 ABS 0 - /tmp/xcXCNnGNC/driver_tmp_15.o
-_flag_1s 7B 0 COMMON 1 bssCOMMON dist/default/debug/SMA-LAMP.X.debug.o
-_flag_5s 7A 0 COMMON 1 bssCOMMON dist/default/debug/SMA-LAMP.X.debug.o
-__end_of__initialization 3C 0 CODE 0 cinit dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_INT_TMR0 3F70 0 CODE 0 text49 dist/default/debug/SMA-LAMP.X.debug.o
+write_byte_verified@address 28 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_i2c_rstart 2E92 0 CODE 0 text10 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_init_system 106E 0 CODE 0 text33 dist/default/debug/SMA-LAMP.X.debug.o
+___heap_hi 0 0 ABS 0 - /tmp/xcXfPcEcP/driver_tmp_10.o
+___heap_lo 0 0 ABS 0 - /tmp/xcXfPcEcP/driver_tmp_10.o
+___fltol@f1 5C 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_last_LED_red 6E 0 BANK0 1 bssBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+save_config@bright 2C 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+update_PWM@pwm 3F 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_flag_1s 72 0 COMMON 1 bssCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+_flag_5s 71 0 COMMON 1 bssCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+__end_of__initialization 5C 0 CODE 0 cinit dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_read_byte 3B02 0 CODE 0 text32 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_start@remaining 22 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+?_convert_temp 3B 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 __Lfunctab 0 0 ENTRY 0 functab -
+load_last_config@bright 2A 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+convert_humidity@adc_value 3B 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__pidataBANK1 3A52 0 CODE 0 idataBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_init@discarded 20 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 __Lclrtext 0 0 ABS 0 clrtext -
-_ANSELbits 188 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
-__pcstackCOMMON 70 0 COMMON 1 cstackCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+___lmul@product 29 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+spi_write_read@bit 22 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+read_byte@address 20 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___lmul@multiplicand 24 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___lldiv@quotient 36 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__pcstackCOMMON 77 0 COMMON 1 cstackCOMMON dist/default/debug/SMA-LAMP.X.debug.o
 wtemp0a 7F 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
 _TXSTAbits 98 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+spi_write_read@data 21 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_SSPCON2 91 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_update_PWM 3CF4 0 CODE 0 text1 dist/default/debug/SMA-LAMP.X.debug.o
+_SSPSTAT 94 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+read_record@base 23 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 __Hend_init 1E 0 CODE 0 end_init -
-__end_of_main 24A 0 CODE 0 maintext dist/default/debug/SMA-LAMP.X.debug.o
-printf@fmt 57 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
-__end_of_fputc F2 0 CODE 0 text4 dist/default/debug/SMA-LAMP.X.debug.o
+init_ram0 3B0A 0 CODE 0 inittext dist/default/debug/SMA-LAMP.X.debug.o
+_read_byte 3AE4 0 CODE 0 text32 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_main 26D4 0 CODE 0 maintext dist/default/debug/SMA-LAMP.X.debug.o
+configure_light@step 2F 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+read_co2@status 32 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_cache_valid 70 0 COMMON 1 bssCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+_ANSEL 188 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+_EEADR 10D 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+_EEDAT 10C 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+read_noise_and_update_max@category 27 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_PORTC 7 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
 _SPBRG 99 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+_write_byte_verified 27FC 0 CODE 0 text4 dist/default/debug/SMA-LAMP.X.debug.o
 _TXREG 19 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
-__end_of_putch 3FC 0 CODE 0 text5 dist/default/debug/SMA-LAMP.X.debug.o
 __Hram 0 0 ABS 0 ram -
 __Lram 0 0 ABS 0 ram -
 interrupt_function 8 0 CODE 0 intentry dist/default/debug/SMA-LAMP.X.debug.o
-_flag_10ms 7C 0 COMMON 1 bssCOMMON dist/default/debug/SMA-LAMP.X.debug.o
-_flags 79 0 COMMON 1 bssCOMMON dist/default/debug/SMA-LAMP.X.debug.o
-__end_of_init_USART 394 0 CODE 0 text8 dist/default/debug/SMA-LAMP.X.debug.o
-_fputc 44 0 CODE 0 text4 dist/default/debug/SMA-LAMP.X.debug.o
-_putch 3E8 0 CODE 0 text5 dist/default/debug/SMA-LAMP.X.debug.o
-_width 40 0 BANK0 1 bssBANK0 dist/default/debug/SMA-LAMP.X.debug.o
-__end_of_init_ports 40E 0 CODE 0 text7 dist/default/debug/SMA-LAMP.X.debug.o
+_flag_10ms 73 0 COMMON 1 bssCOMMON dist/default/debug/SMA-LAMP.X.debug.o
+save_config@blue 2B 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_init_USART 3BEC 0 CODE 0 text37 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_adc_read_temperature 3AC6 0 CODE 0 text23 dist/default/debug/SMA-LAMP.X.debug.o
+send_frame@value 21 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_noise A7 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+_temperature D9 0 BANK1 1 dataBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+read_record@i 25 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_init_ports 3A40 0 CODE 0 text36 dist/default/debug/SMA-LAMP.X.debug.o
+convert_humidity@result 53 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_SSPSTATbits 94 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
+read_record@sum 24 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 __pintentry 8 0 CODE 0 intentry dist/default/debug/SMA-LAMP.X.debug.o
+__HdataBANK1 0 0 ABS 0 dataBANK1 -
+convert_temp@adc_value 3B 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+?_adc_read 20 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_read_luminosity$303 CA 0 BANK1 1 cstackBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+_read_luminosity$304 C6 0 BANK1 1 cstackBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_read_record 1000 0 CODE 0 text31 dist/default/debug/SMA-LAMP.X.debug.o
+_active_sequence A5 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_stop@remaining 22 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+convert_humidity@temp_c 3D 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_i2c_rstart 3000 0 CODE 0 text10 dist/default/debug/SMA-LAMP.X.debug.o
 __initialization 1E 0 CODE 0 cinit dist/default/debug/SMA-LAMP.X.debug.o
 btemp0 7E 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
 btemp1 7F 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
-__pbssBANK0 20 0 BANK0 1 bssBANK0 dist/default/debug/SMA-LAMP.X.debug.o
-__pstrings 332 0 STRING 0 strings dist/default/debug/SMA-LAMP.X.debug.o
+___xxtofl@sign 28 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__pbssBANK0 6E 0 BANK0 1 bssBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+__pbssBANK1 A0 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+?_convert_humidity 3B 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_write@remaining_1061 24 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_spi_init 3A40 0 CODE 0 text34 dist/default/debug/SMA-LAMP.X.debug.o
+_flag_command_pwm B9 0 BANK1 1 bssBANK1 dist/default/debug/SMA-LAMP.X.debug.o
+save_config@record 2D 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+i2c_write@remaining 22 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
 ttemp0a 7F 0 ABS 0 - dist/default/debug/SMA-LAMP.X.debug.o
-___int_stack_hi 0 0 STACK 2 stack /tmp/xcXCNnGNC/driver_tmp_15.o
-___int_stack_lo 0 0 STACK 2 stack /tmp/xcXCNnGNC/driver_tmp_15.o
+i2c_start@discarded 28 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_configure_light$293 2E 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+_init_EEPROM 3B50 0 CODE 0 text39 dist/default/debug/SMA-LAMP.X.debug.o
+__end_of_spi_init 3A52 0 CODE 0 text34 dist/default/debug/SMA-LAMP.X.debug.o
+save_config@target 3D 0 BANK0 1 cstackBANK0 dist/default/debug/SMA-LAMP.X.debug.o
+___int_stack_hi 0 0 STACK 2 stack /tmp/xcXfPcEcP/driver_tmp_10.o
+___int_stack_lo 0 0 STACK 2 stack /tmp/xcXfPcEcP/driver_tmp_10.o
 # %SPLITSTAB Section
 # This section enumerates all the psect splits performed by the assembler.
 # The beginning of the section is indicated by %SPLITSTAB.
@@ -473,12 +1878,59 @@ ___int_stack_lo 0 0 STACK 2 stack /tmp/xcXCNnGNC/driver_tmp_15.o
 # and size are in units of delta. The file address is in units of bytes.
 # All other numeric quantities are in decimal.
 %SEGMENTS
-text8 0 1B3 366 54 2
-cstackCOMMON 1 70 70 D 1
-intentry 0 4 8 195 2
-reset_vec 0 0 0 3 2
-bssBANK0 1 20 20 39 1
-strings 0 199 332 1A 2
+text1 0 1E58 3CB0 22 2
+text2 0 1D94 3B28 14 2
+text3 0 B16 162C 10C 2
+text4 0 13FE 27FC 97 2
+text5 0 10FF 21FE 71 2
+text6 0 1005 200A 3C 2
+text7 0 1D32 3A64 A 2
+text8 0 136A 26D4 94 2
+text10 0 1749 2E92 B7 2
+text11 0 15DC 2BB8 B6 2
+text12 0 1170 22E0 76 2
+text14 0 1E9E 3D3C 29 2
+text15 0 1538 2A70 A4 2
+text16 0 DB0 1B60 250 2
+text17 0 125E 24BC 7E 2
+text19 0 11E6 23CC 78 2
+text20 0 C22 1844 18E 2
+text21 0 1FB8 3F70 48 2
+text22 0 1099 2132 66 2
+text23 0 1D56 3AAC D 2
+text24 0 1D49 3A92 D 2
+text25 0 1EFF 3DFE 3B 2
+text26 0 1DBF 3B7E 1A 2
+text27 0 1D3C 3A78 D 2
+text28 0 1F3A 3E74 3C 2
+text30 0 A0C 1418 10A 2
+text32 0 1D72 3AE4 F 2
+text33 0 808 1010 2F 2
+text34 0 1D20 3A40 9 2
+text35 0 1004 2008 1 2
+text36 0 1D19 3A32 7 2
+text37 0 1DD9 3BB2 1D 2
+text38 0 1D63 3AC6 F 2
+text39 0 1DA8 3B50 17 2
+text40 0 1DF6 3BEC 20 2
+text41 0 1495 292A A3 2
+text42 0 837 106E D1 2
+text43 0 1692 2D24 B7 2
+text44 0 908 1210 104 2
+text45 0 1E37 3C6E 21 2
+text46 0 1E16 3C2C 21 2
+text47 0 1041 2082 58 2
+text48 0 1E7A 3CF4 24 2
+text49 0 1F76 3EEC 42 2
+text50 0 1EC7 3D8E 38 2
+maintext 0 12DC 25B8 8E 2
+cstackBANK0 1 20 20 50 1
+inittext 0 1D81 3B02 13 2
+intentry 0 4 8 804 2
+reset_vec 0 0 0 4 2
+bssBANK1 1 A0 A0 3D 1
+idataBANK1 0 1D29 3A52 9 2
+bssCOMMON 1 70 70 E 1
 # %NOTES Section
 # This section contains data of all the note-psects.  The beginning of the section
 # is indicated by %NOTES. The first line indicates the name and decimal

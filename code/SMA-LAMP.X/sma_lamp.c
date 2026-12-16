@@ -26,29 +26,70 @@
 #include "system.h"
 #include <stdbool.h>
 #include <stdint.h>
-#include <stdio.h>
 
 #include "usart_manager.h"
 #include "adc_manager.h"
-#include "sensor_values.h"
 #include "i2c_control.h"
-#include "i2c_sensors.h"
 #include "spi_manager.h"
 #include "pwm_manager.h"
 #include "eeprom_manager.h"
 
-// Noise categories (Main-Control constraints)
-#define NOISE_LOW   0       // 0 <= noise <= 400
-#define NOISE_MID   1       // 401 <= noise <= 900
-#define NOISE_HIGH  2       // 900 < noise
+// ---------------------------------------------------------------------------
+// Constants
+// ---------------------------------------------------------------------------
+
+// Noise categories (Main-Control constraints, MO-10, PC-30)
+#define NOISE_LOW   0u      // 0 <= noise <= 400
+#define NOISE_MID   1u      // 401 <= noise <= 900
+#define NOISE_HIGH  2u      // 900 < noise
+
+// Marks a reading that is not available; no frame is sent for it
+#define VALUE_INVALID 0xFFFFu
 
 // TMR0 tick = 10 ms: Fcy = 7.3728 MHz / 4 = 1.8432 MHz, prescaler 1:128 -> 144 counts * 128 = 18432 cycles = 10 ms (exact)
-#define TMR0_PRELOAD 112    // 256 - 144
+#define TMR0_PRELOAD 112u   // 256 - 144
 
-#define TICKS_1S  100       // 100 ticks of 10 ms = 1 s
-#define TICKS_5S  500       // 500 ticks of 10 ms = 5 s
+#define TICKS_1S  100u      // 100 ticks of 10 ms = 1 s
+#define TICKS_5S  500u      // 500 ticks of 10 ms = 5 s
 
-// Main-Control attributes (only used inside this module)
+// Communication protocol with SMA-COMP (PC-10, PC-20)
+// Frame: header | length (data bytes) | command | data (MSB first) | CRC (2 bytes)
+#define FRAME_HEADER     0xAAu
+#define FRAME_CRC        0x0000u
+#define CMD_NOISE        0x00u   // 1 byte
+#define CMD_LUMINOSITY   0x01u   // 2 bytes
+#define CMD_CO2          0x02u   // 2 bytes
+#define CMD_HUMIDITY     0x03u   // 2 bytes
+#define CMD_FAN          0x04u   // 1 byte  (received)
+#define CMD_LEDS         0x05u   // 4 bytes (received)
+#define CMD_TEMPERATURE  0x06u   // 1 byte
+
+// Analog sensors. Vref = Vdd: set the measured supply voltage of the board.
+#define ADC_REFERENCE_MV 5000UL
+#define ADC_MAX_CODE     1023u
+#define LM35_MAX_C       150u    // LM35 family maximum
+#define HIH_MAX_C        85u     // HIH-4000 temperature compensation limit
+
+// VEML7700 luminosity sensor (7-bit address 0x10)
+#define VEML_WRITE_ADDRESS 0x20u
+#define VEML_READ_ADDRESS  0x21u
+#define VEML_REG_CONFIG    0x00u
+#define VEML_REG_PSM       0x03u
+#define VEML_REG_ALS       0x04u
+#define VEML_CONFIG_HIGH   0x10u   // Gain 1/8, integration 100 ms
+#define LUX_MAX            65534u  // Highest value sent; 0xFFFF marks invalid
+
+// iAQ-Core CO2 sensor (7-bit address 0x5A, read only)
+#define IAQ_READ_ADDRESS   0xB5u
+#define IAQ_STATUS_OK      0x00u
+
+// SK9822 LED strip: number of LEDs written with the same color (1..255)
+#define LED_COUNT 255u
+
+// ---------------------------------------------------------------------------
+// Main-Control attributes
+// ---------------------------------------------------------------------------
+
 static volatile bool flag_10ms = false;
 static volatile bool flag_1s = false;
 static volatile bool flag_5s = false;
@@ -56,338 +97,389 @@ static unsigned int counter_TMR0 = 0;
 static volatile bool flag_command_pwm = false;
 static volatile bool flag_command_LEDs = false;
 
-static unsigned char temperature = 0;   // ºC
-static unsigned int noise = 0;          // ADC reading
+static unsigned int temperature = VALUE_INVALID;   // ºC
+static unsigned int noise = 0;                     // Last ADC reading
 static unsigned char max_noise_cat = NOISE_LOW;
-static unsigned int humidity = 0;       // %
-static unsigned int luminosity = 0;     // lx
-static unsigned int co2 = 0;            // ppm
+static unsigned int humidity = VALUE_INVALID;      // %
+static unsigned int luminosity = VALUE_INVALID;    // lx
+static unsigned int co2 = VALUE_INVALID;           // ppm
 
-static unsigned char last_pwm = 0;      // 0 - 100 %
-static unsigned char last_LED_red = 0;  // 0 - 255
+static unsigned char last_pwm = 0;          // 0 - 100 %
+static unsigned char last_LED_red = 0;      // 0 - 255
 static unsigned char last_LED_green = 0;
 static unsigned char last_LED_blue = 0;
-static unsigned char last_LED_bright = 0; // 0 - 31
+static unsigned char last_LED_bright = 0;   // 0 - 31
 
-// Inspect these flags in the debugger when checking startup persistence.
-volatile bool config_restored;
-volatile bool config_saved;
-volatile bool leds_applied;
+static bool light_configured = false;
+static unsigned char iaq_status = 0xFFu;    // Last iAQ-Core status (0x10 warming up, 0x01 busy)
+
+// ---------------------------------------------------------------------------
+// Initialization
+// ---------------------------------------------------------------------------
 
 void init_ports(void)
 {
-    // Keep the fan off; full PWM control is a separate, unfinished module.
+    // Fan output off until the PWM module takes over RC2
     PORTCbits.RC2 = 0;
     TRISCbits.TRISC2 = 0;
 }
-// 144 * 128 instruction cycles = 10 ms nominal at Fosc = 7.3728 MHz.
-// Interrupt entry/reload latency adds a small measured timing error.
-#define TMR0_PRELOAD 112u
-#define TICKS_PER_SECOND 100u
 
-static volatile bool noise_report_pending;
-static volatile bool sensors_report_pending;
-static volatile uint8_t noise_report_category;
-static volatile bool noise_report_valid;
-static uint8_t ticks_in_second;
-static uint8_t seconds_in_period;
-static uint8_t noise_window_max;
-static bool noise_window_valid;
-
-// Inspect these in the debugger; invalid readings are printed as unavailable.
-volatile uint16_t last_adc_noise;
-volatile uint16_t last_adc_temperature;
-volatile uint16_t last_adc_humidity;
-volatile uint8_t sensor_valid_mask;
-volatile uint16_t noise_adc_errors;
-volatile uint16_t noise_windows_merged;
-#define VALID_TEMPERATURE 0x01u
-#define VALID_HUMIDITY    0x02u
-#define VALID_LIGHT       0x04u
-#define VALID_AIR         0x08u
-
-static void init_TMR0(void)
+void init_TMR0(void)
 {
-    OPTION_REGbits.T0CS = 0;
-    OPTION_REGbits.PSA = 0;
-    OPTION_REGbits.PS = 0b110;
+    OPTION_REGbits.T0CS = 0;        // Timer mode (FOSC/4)
+    OPTION_REGbits.PSA = 0;         // Prescaler assigned to TMR0
+    OPTION_REGbits.PS = 0b110;      // Prescaler 1:128
     TMR0 = TMR0_PRELOAD;
     INTCONbits.T0IF = 0;
-    INTCONbits.T0IE = 1;
+    INTCONbits.T0IE = 1;            // Starts counting once GIE is set
 }
 
-static void init_system(void)
+// ---------------------------------------------------------------------------
+// Conversions
+// ---------------------------------------------------------------------------
+
+unsigned char convert_noise(unsigned int adc_value)
+{
+    if (adc_value <= 400u)
+        return NOISE_LOW;
+    if (adc_value <= 900u)
+        return NOISE_MID;
+    return NOISE_HIGH;
+}
+
+// Returns ºC with no decimals, or VALUE_INVALID
+unsigned int convert_temp(unsigned int adc_value)
+{
+    uint32_t celsius;
+
+    if (adc_value > ADC_MAX_CODE)
+        return VALUE_INVALID;
+
+    // LM35: 10 mV/ºC -> ºC = raw * Vref_mV / (1024 * 10), rounded
+    celsius = ((uint32_t)adc_value * ADC_REFERENCE_MV + 5120UL) / 10240UL;
+    return celsius > LM35_MAX_C ? VALUE_INVALID : (unsigned int)celsius;
+}
+
+// Returns %RH compensated with the temperature in ºC, or VALUE_INVALID
+unsigned int convert_humidity(unsigned int adc_value, unsigned int temp_c)
+{
+    int32_t numerator;
+    uint32_t sensor_rh_centi;
+    uint32_t correction;
+    uint32_t result;
+
+    if (adc_value > ADC_MAX_CODE || temp_c > HIH_MAX_C)
+        return VALUE_INVALID;
+
+    // HIH-4000 (supplied from Vref): sensor_RH = (Vout/Vsupply - 0.16) / 0.0062
+    // In ADC codes: (raw * 10000 - 1638400) / 63488, here in 0.01 % units
+    numerator = (int32_t)((uint32_t)adc_value * 10000UL) - 1638400L;
+    if (numerator <= 0L)
+        return 0u;
+    sensor_rh_centi = ((uint32_t)numerator * 100UL + 31744UL) / 63488UL;
+
+    // true_RH = sensor_RH / (1.0546 - 0.00216 * T), denominator scaled by 10000
+    correction = 10546UL - ((uint32_t)temp_c * 216UL) / 10UL;
+    result = (sensor_rh_centi * 100UL + correction / 2UL) / correction;
+    return (unsigned int)(result > 100UL ? 100UL : result);
+}
+
+// ---------------------------------------------------------------------------
+// I2C sensors (VEML7700 application note 2019, iAQ-Core datasheet)
+// ---------------------------------------------------------------------------
+
+static bool configure_light(void)
+{
+    uint8_t step;
+    bool success;
+    bool stopped;
+
+    light_configured = false;
+    // 0: shutdown 0x1001; 1: power saving off 0x0000; 2: active 0x1000.
+    // Register data is sent low byte first.
+    for (step = 0u; step < 3u; ++step)
+    {
+        if (!i2c_start())
+            return false;
+        success = i2c_write(VEML_WRITE_ADDRESS)
+               && i2c_write(step == 1u ? VEML_REG_PSM : VEML_REG_CONFIG)
+               && i2c_write(step == 0u ? 1u : 0u)
+               && i2c_write(step == 1u ? 0u : VEML_CONFIG_HIGH);
+        stopped = i2c_stop();       // STOP even after a NACK
+        if (!success || !stopped)
+            return false;
+    }
+    // Start-up (2.5 ms) plus one full integration time
+    __delay_ms(3);
+    __delay_ms(100);
+    light_configured = true;
+    return true;
+}
+
+static bool read_luminosity(uint16_t *lux)
+{
+    uint8_t low;
+    uint8_t high;
+    uint16_t raw;
+    bool success;
+    bool stopped;
+    float converted;
+
+    if (!light_configured && !configure_light())
+        return false;
+    if (!i2c_start())
+    {
+        light_configured = false;
+        return false;
+    }
+    success = i2c_write(VEML_WRITE_ADDRESS) && i2c_write(VEML_REG_ALS)
+           && i2c_rstart() && i2c_write(VEML_READ_ADDRESS)
+           && i2c_read(i2c_ack, &low) && i2c_read(i2c_nack, &high);
+    stopped = i2c_stop();
+    if (!success || !stopped)
+    {
+        light_configured = false;   // Reconfigure on the next attempt
+        return false;
+    }
+    raw = (uint16_t)low | ((uint16_t)high << 8);
+    if (raw == 0xFFFFu)
+        return false;               // Saturated
+
+    // Gain 1/8 and 100 ms -> 0.4608 lx/count; correction above 1000 lx
+    converted = (float)raw * 0.4608f;
+    if (converted > 1000.0f)
+    {
+        converted = converted * (1.0023f + converted * (8.1488e-5f
+                  + converted * (-9.3924e-9f + converted * 6.0135e-13f)));
+    }
+    *lux = (converted >= (float)LUX_MAX) ? LUX_MAX : (uint16_t)(converted + 0.5f);
+    return true;
+}
+
+static bool read_co2(uint16_t *ppm)
+{
+    uint8_t high;
+    uint8_t low;
+    uint8_t status;
+    bool success;
+    bool stopped;
+
+    if (!i2c_start())
+        return false;
+    // Direct read: CO2 prediction (MSB first) and status
+    success = i2c_write(IAQ_READ_ADDRESS)
+           && i2c_read(i2c_ack, &high)
+           && i2c_read(i2c_ack, &low)
+           && i2c_read(i2c_nack, &status);
+    stopped = i2c_stop();
+    if (!success || !stopped)
+        return false;
+
+    iaq_status = status;
+    if (status != IAQ_STATUS_OK)
+        return false;               // Warming up, busy or error
+    *ppm = ((uint16_t)high << 8) | low;
+    return true;
+}
+
+// ---------------------------------------------------------------------------
+// Actuators
+// ---------------------------------------------------------------------------
+
+// configurarLED(R, G, B, brillo): same color for the whole SK9822 strip
+static bool configure_LEDs(uint8_t red, uint8_t green, uint8_t blue, uint8_t bright)
+{
+    uint8_t index;
+    uint8_t header;
+
+    if (bright > 31u)
+        return false;
+    header = 0xE0u | bright;
+
+    for (index = 0u; index < 4u; ++index)       // Start frame: 32 zero bits
+        spi_write_read(0);
+
+    for (index = 0u; index < LED_COUNT; ++index)
+    {
+        spi_write_read((char)header);
+        spi_write_read((char)blue);
+        spi_write_read((char)green);
+        spi_write_read((char)red);
+    }
+
+    // Reset frame plus at least LED_COUNT/2 extra clocks to latch the whole strip
+    for (index = 0u; index < (4u + (LED_COUNT + 15u) / 16u); ++index)
+        spi_write_read(0);
+    return true;
+}
+
+// ---------------------------------------------------------------------------
+// USART frames
+// ---------------------------------------------------------------------------
+
+static void send_frame(uint8_t command, uint16_t value, uint8_t length)
+{
+    send_data(FRAME_HEADER);
+    send_data(length);
+    send_data(command);
+    if (length == 2u)
+        send_data((uint8_t)(value >> 8));
+    send_data((uint8_t)value);
+    send_data((uint8_t)(FRAME_CRC >> 8));
+    send_data((uint8_t)FRAME_CRC);
+}
+
+// ---------------------------------------------------------------------------
+// State diagram behaviors
+// ---------------------------------------------------------------------------
+
+void init_system(void)
 {
     INTCONbits.GIE = 0;
-    INTCONbits.PEIE = 0;
     init_ports();
-    init_USART();
-    adc_init();
+    init_USART();           // establecerUSART()
+    init_TMR0();            // configurarTMR0_reg()
+    adc_init();             // inicializarHardware()
     i2c_init();
     spi_init();
     pwm_init();
     init_EEPROM();
-    // Timer0 starts after EEPROM restoration and the first LED frame.
-    init_TMR0();
-    INTCONbits.GIE = 1;
-    // Timer0 continues sampling noise during the light sensor's integration wait.
-    sensors_i2c_init();
+    (void)configure_light();
 }
+
+// MedirRuido: leerRuidoYActualizarMaximo()
+static void read_noise_and_update_max(void)
+{
+    unsigned char category;
+
+    noise = adc_read_noise();
+    if (noise == ADC_READ_ERROR)
+        return;
+    category = convert_noise(noise);
+    if (category > max_noise_cat)
+        max_noise_cat = category;
+}
+
+// MedirSensores: LeerCO2-Humedad-Temperatura-Iluminacion()
+static void read_sensors(void)
+{
+    uint16_t value;
+
+    co2 = read_co2(&value) ? value : VALUE_INVALID;
+
+    temperature = convert_temp(adc_read_temperature());
+    if (temperature != VALUE_INVALID)
+        humidity = convert_humidity(adc_read_humidity(), temperature);
+    else
+        humidity = VALUE_INVALID;   // Compensation needs the temperature
+
+    luminosity = read_luminosity(&value) ? value : VALUE_INVALID;
+}
+
+// EnviarMedicionesUSART(): only valid readings are sent
+static void send_measurements_USART(void)
+{
+    if (co2 != VALUE_INVALID)
+        send_frame(CMD_CO2, co2, 2u);
+    if (humidity != VALUE_INVALID)
+        send_frame(CMD_HUMIDITY, humidity, 2u);
+    if (temperature != VALUE_INVALID)
+        send_frame(CMD_TEMPERATURE, temperature, 1u);
+    if (luminosity != VALUE_INVALID)
+        send_frame(CMD_LUMINOSITY, luminosity, 2u);
+}
+
+// ---------------------------------------------------------------------------
+// Timer0 interrupt (Contador / ActualizandoFlags)
+// ---------------------------------------------------------------------------
 
 void __interrupt() INT_TMR0(void)
 {
-    uint16_t raw;
-    uint8_t category;
-    if (!INTCONbits.T0IE || !INTCONbits.T0IF)
-        return;
+    if (INTCONbits.T0IE && INTCONbits.T0IF)
+    {
+        TMR0 = TMR0_PRELOAD;        // entry: ResetTMR0
 
-    TMR0 = TMR0_PRELOAD;
-    INTCONbits.T0IF = 0;
+        // do: ActualizarFlagsSensores
+        flag_10ms = true;
+        counter_TMR0++;
 
-    // Sampling here prevents USART traffic and I2C clock stretching from
-    // silently losing 10 ms samples. The main ADC reads protect the shared ADC.
-    ADC_READ_NOISE_ISR(raw);
-    last_adc_noise = raw;
-    if (raw != ADC_READ_ERROR) {
-        category = (raw <= 400u) ? 0u : ((raw <= 900u) ? 1u : 2u);
-        if (category > noise_window_max)
-            noise_window_max = category;
-        noise_window_valid = true;
-    } else {
-        noise_adc_errors++;
-    }
-
-    if (++ticks_in_second >= TICKS_PER_SECOND) {
-        ticks_in_second = 0;
-        if (noise_report_pending) {
-            // Should not occur with bounded I2C waits; retain the highest
-            // category and expose an overrun instead of silently losing it.
-            noise_windows_merged++;
-            if (noise_window_max > noise_report_category)
-                noise_report_category = noise_window_max;
-            noise_report_valid = noise_report_valid || noise_window_valid;
-        } else {
-            noise_report_category = noise_window_max;
-            noise_report_valid = noise_window_valid;
+        if (counter_TMR0 % TICKS_1S == 0u)
+        {
+            flag_1s = true;
         }
-        noise_report_pending = true;
-        noise_window_max = 0;
-        noise_window_valid = false;
-        if (++seconds_in_period >= 5u) {
-            seconds_in_period = 0;
-            sensors_report_pending = true;
+
+        if (counter_TMR0 >= TICKS_5S)
+        {
+            flag_5s = true;
+            counter_TMR0 = 0;
         }
+
+        INTCONbits.T0IF = 0;        // exit: T0IF = 0
     }
 }
 
-/* Format integers before printf. The full numeric formatter in XC8's C99
- * library exceeds this PIC's eight-level stack when interrupts are enabled.
- * Passing only %s keeps the standard printf implementation and fits the stack.
- * Buffers passed here must provide at least 8 bytes (including the terminator).
- */
-static void format_unsigned(uint16_t value, char *text)
-{
-    char reversed[5];
-    uint8_t count = 0;
-    uint8_t pos = 0;
-    do {
-        reversed[count++] = (char)('0' + value % 10u);
-        value /= 10u;
-    } while (value != 0u);
-    while (count != 0u)
-        text[pos++] = reversed[--count];
-    text[pos] = '\0';
-}
-
-static void format_temperature(uint16_t centi_c, char *text)
-{
-    uint8_t pos = 0;
-    uint8_t fraction = (uint8_t)(centi_c % 100u);
-    format_unsigned(centi_c / 100u, text);
-    while (text[pos] != '\0')
-        ++pos;
-    text[pos++] = '.';
-    text[pos++] = (char)('0' + fraction / 10u);
-    text[pos++] = (char)('0' + fraction % 10u);
-    text[pos] = '\0';
-}
-
-static void format_hex_byte(uint8_t value, char *text)
-{
-    uint8_t high = value >> 4;
-    uint8_t low = value & 15u;
-    text[0] = (char)(high < 10u ? '0' + high : 'A' + high - 10u);
-    text[1] = (char)(low < 10u ? '0' + low : 'A' + low - 10u);
-    text[2] = '\0';
-}
-
-/* Print immediately after the failed sensor, before another START clears the
- * snapshot. Keep printf on %s so its stack usage remains bounded. */
-static void print_i2c_fault(void)
-{
-    char text[8];
-    const char *name;
-    switch (i2c_get_error()) {
-    case I2C_ERROR_NACK:      name = "NACK"; break;
-    case I2C_ERROR_TIMEOUT:   name = "TIMEOUT"; break;
-    case I2C_ERROR_COLLISION: name = "COLLISION"; break;
-    case I2C_ERROR_OVERFLOW:  name = "OVERFLOW"; break;
-    default:                 name = "ARGUMENT"; break;
-    }
-    printf("  I2C error=%s", name);
-    switch (i2c_fault_operation) {
-    case I2C_OP_START:   name = "START"; break;
-    case I2C_OP_RESTART: name = "RESTART"; break;
-    case I2C_OP_WRITE:   name = "WRITE"; break;
-    case I2C_OP_RECEIVE: name = "READ"; break;
-    case I2C_OP_ACK:     name = "ACK"; break;
-    default:            name = "STOP"; break;
-    }
-    printf(" op=%s", name);
-    switch (i2c_fault_phase) {
-    case I2C_PHASE_IDLE:  name = "IDLE"; break;
-    case I2C_PHASE_LINES: name = "LINES"; break;
-    case I2C_PHASE_EVENT: name = "EVENT"; break;
-    default:             name = "ACK"; break;
-    }
-    printf(" phase=%s", name);
-    format_hex_byte(i2c_fault_tx, text);
-    printf(" tx=0x%s", text);
-    printf(" SCL=%s", (i2c_fault_portc & 8u) ? "1" : "0");
-    printf(" SDA=%s", (i2c_fault_portc & 16u) ? "1" : "0");
-    format_hex_byte(i2c_fault_sspstat, text);
-    printf(" SSPSTAT=0x%s", text);
-    format_hex_byte(i2c_fault_sspcon2, text);
-    printf(" SSPCON2=0x%s\r\n", text);
-}
-
-static void report_sensors(void)
-{
-    uint16_t temp_centi;
-    uint16_t value;
-    char value_text[8];
-    sensor_valid_mask = 0;
-
-    last_adc_temperature = adc_read_temperature();
-    temp_centi = sensor_temperature_centi_c(last_adc_temperature);
-    if (temp_centi != SENSOR_VALUE_INVALID) {
-        format_temperature(temp_centi, value_text);
-        printf("temperature: %s C\r\n", value_text);
-        sensor_valid_mask |= VALID_TEMPERATURE;
-    } else {
-        printf("temperature: unavailable\r\n");
-    }
-
-    last_adc_humidity = adc_read_humidity();
-    value = SENSOR_VALUE_INVALID;
-    if (temp_centi != SENSOR_VALUE_INVALID)
-        value = sensor_humidity_percent(last_adc_humidity, temp_centi);
-    if (value != SENSOR_VALUE_INVALID) {
-        format_unsigned(value, value_text);
-        printf("humidity: %s %%RH\r\n", value_text);
-        sensor_valid_mask |= VALID_HUMIDITY;
-    } else {
-        printf("humidity: unavailable\r\n");
-    }
-
-    if (sensor_light_read(&value)) {
-        format_unsigned(value, value_text);
-        if (light_status == SENSOR_CLIPPED)
-            printf("luminosity: %s lx (clipped)\r\n", value_text);
-        else
-            printf("luminosity: %s lx\r\n", value_text);
-        sensor_valid_mask |= VALID_LIGHT;
-    } else {
-        format_unsigned(light_status, value_text);
-        printf("luminosity: unavailable (status=%s)\r\n", value_text);
-        if (light_status == SENSOR_BUS_ERROR)
-            print_i2c_fault();
-    }
-
-    if (sensor_air_read(&value)) {
-        format_unsigned(value, value_text);
-        printf("co2_eq: %s ppm\r\n", value_text);
-        sensor_valid_mask |= VALID_AIR;
-    } else if (air_status == SENSOR_NOT_READY && iaq_status == 0x10u) {
-        printf("co2_eq: warming up\r\n");
-    } else if (air_status == SENSOR_NOT_READY && iaq_status == 0x01u) {
-        printf("co2_eq: busy\r\n");
-    } else {
-        format_unsigned(air_status, value_text);
-        printf("co2_eq: unavailable (status=%s)\r\n", value_text);
-        if (air_status == SENSOR_BUS_ERROR)
-            print_i2c_fault();
-    }
-}
+// ---------------------------------------------------------------------------
+// Main state machine
+// ---------------------------------------------------------------------------
 
 void main(void)
 {
+    bool config;
+
+    // Inicializando
     init_system();
 
-    config_restored = load_last_config(&last_pwm, &last_LED_red,
-                                      &last_LED_green, &last_LED_blue,
-                                      &last_LED_bright);
-    config_saved = false;
-    if (!config_restored) {
+    // configurarGIE(); configurarPIE()
+    INTCONbits.PEIE = 1;    // Peripheral interrupts (USART RX when reception is implemented)
+    INTCONbits.GIE = 1;
+
+    // CargandoConfiguracion: leerConfiguracion()
+    config = load_last_config(&last_pwm, &last_LED_red, &last_LED_green,
+                              &last_LED_blue, &last_LED_bright);
+    if (!config)
+    {
+        // configuracionInicial() (ENC-30): white light, fan off; saved for the next start
         last_pwm = EEPROM_DEFAULT_PWM;
         last_LED_red = EEPROM_DEFAULT_RED;
         last_LED_green = EEPROM_DEFAULT_GREEN;
         last_LED_blue = EEPROM_DEFAULT_BLUE;
         last_LED_bright = EEPROM_DEFAULT_BRIGHTNESS;
-        config_saved = save_config(last_pwm, last_LED_red, last_LED_green,
-                                   last_LED_blue, last_LED_bright);
+        (void)update_LEDs(last_LED_red, last_LED_green, last_LED_blue, last_LED_bright);
+        (void)update_PWM(last_pwm);
     }
-    leds_applied = spi_set_all_leds(last_LED_red, last_LED_green,
-                                   last_LED_blue, last_LED_bright);
-    // Strings only: avoid deep numeric printf calls on the eight-level stack.
-    if (config_restored)
-        printf("LEDs: restored EEPROM configuration\r\n");
-    else if (config_saved)
-        printf("LEDs: default white, brightness 16; saved to EEPROM\r\n");
-    else
-        printf("LEDs: default white, brightness 16; EEPROM save failed\r\n");
-    if (!leds_applied)
-        printf("LEDs: invalid brightness, frame not sent\r\n");
+    // aplicarConfiguracion() (or the initial one)
+    (void)configure_LEDs(last_LED_red, last_LED_green, last_LED_blue, last_LED_bright);
+    pwm_update_duty_cycle(last_pwm);
 
-    init_TMR0();
-    INTCONbits.GIE = 1;
-
-    while(1)
+    // EnEjecucion
+    while (1)
     {
-        // TODO: Comandos -> flag_command_pwm / flag_command_LEDs
+        // Comandos region
+        // TODO: EsperandoComandos -> DecodificandoComando (flag_command_pwm / flag_command_LEDs)
+        //       -> configurarVentilador / configurarLED -> GuardarEEPROM
 
-        // TODO: MedirRuido -> on flag_10ms
-    bool report_noise;
-    bool noise_valid;
-    bool report_slow;
-    uint8_t noise_category;
-    char noise_text[8];
+        // Muestreo region
+        if (flag_10ms)
+        {
+            // MedirRuido
+            read_noise_and_update_max();
+            flag_10ms = false;
 
-    init_system();
-    report_sensors(); // Report available readings at startup, then every 5 s.
-    while (1) {
-        // Atomically consume ISR-produced flags; never clear a newly arrived
-        // timer event after a potentially slow I2C/UART operation.
-        INTCONbits.GIE = 0;
-        report_noise = noise_report_pending;
-        noise_valid = noise_report_valid;
-        noise_category = noise_report_category;
-        report_slow = sensors_report_pending;
-        noise_report_pending = false;
-        sensors_report_pending = false;
-        INTCONbits.GIE = 1;
+            if (flag_1s)
+            {
+                // EnviarRuido
+                send_frame(CMD_NOISE, max_noise_cat, 1u);   // EnviarMaxRuidoUSART()
+                max_noise_cat = NOISE_LOW;
+                flag_1s = false;
 
-        if (report_noise) {
-            if (noise_valid) {
-                format_unsigned(noise_category, noise_text);
-                printf("noise: %s (category, max 1 s)\r\n", noise_text);
-            } else
-                printf("noise: unavailable\r\n");
+                if (flag_5s)
+                {
+                    // MedirSensores
+                    read_sensors();
+                    flag_5s = false;
+                    send_measurements_USART();
+                }
+            }
         }
-        if (report_slow)
-            report_sensors();
-
-        // This branch prints readings for the serial monitor only.
-        // Actuator control and EEPROM remain outside this acquisition task.
     }
 }

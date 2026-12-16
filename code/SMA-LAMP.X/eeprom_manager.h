@@ -4,7 +4,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-/* ENC-30 defaults as specified in the design report, section 5.8. */
+/* ENC-30 initial configuration: intermediate white light, fan off. */
 #define EEPROM_DEFAULT_RED        255u
 #define EEPROM_DEFAULT_GREEN      255u
 #define EEPROM_DEFAULT_BLUE       255u
@@ -15,23 +15,18 @@
 void init_EEPROM(void);
 
 /* Scan both records. On false, output parameters remain unchanged.
- * Call after init_EEPROM(), before save_config() or the update functions.
+ * Call after init_EEPROM() and before the update functions.
  * A valid record is restored without writing to EEPROM.
  */
 bool load_last_config(unsigned char *pwm,
                       unsigned char *red, unsigned char *green,
                       unsigned char *blue, unsigned char *bright);
 
-/* Save a full configuration after load_last_config() has completed its scan.
- * Brightness must be 0..31 and PWM 0..100. False reports invalid arguments,
- * an incomplete initial scan, timeout, or failed write verification.
- * An unchanged valid configuration succeeds without any EEPROM write.
- */
-bool save_config(unsigned char pwm, unsigned char red, unsigned char green,
-                 unsigned char blue, unsigned char bright);
-
-/* These functions only persist values; applying SPI/PWM is the caller's job.
- * They require a valid configuration loaded or saved earlier this boot.
+/* Persist the values only; applying them to SPI/PWM is the caller's job.
+ * The values not passed are kept from the last loaded or saved configuration,
+ * or the defaults above if none exists. Brightness 0..31, PWM 0..100.
+ * False reports invalid arguments, no completed scan, timeout or a failed
+ * write verification. An unchanged configuration is not written again.
  */
 bool update_LEDs(unsigned char red, unsigned char green,
                  unsigned char blue, unsigned char bright);

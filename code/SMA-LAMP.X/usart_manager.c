@@ -1,10 +1,11 @@
+// USART-Manager module
+
 #include "system.h"
 #include "usart_manager.h"
 
 void init_USART(void)
 {
-    // Keep the existing serial console as the backend for printf.
-    TRISCbits.TRISC6 = 1; // EUSART controls TX when SPEN/TXEN are enabled.
+    TRISCbits.TRISC6 = 1;   // EUSART takes over TX when SPEN/TXEN are set
     TRISCbits.TRISC7 = 1;
     TXSTAbits.BRGH = 1;
     BAUDCTLbits.BRG16 = 1;
@@ -20,19 +21,13 @@ void init_USART(void)
     TXSTAbits.TX9 = 0;      // TX 8 data bit
 
     PIE1bits.TXIE = 0;      // Disable TX interrupt
-    PIE1bits.RCIE = 0;
-    RCSTAbits.CREN = 0;     // Console output only.
+    PIE1bits.RCIE = 0;      // Reception not implemented yet
+    RCSTAbits.CREN = 0;
 
     RCSTAbits.SPEN = 1;     // Serial port enable
 
     TXSTAbits.TXEN = 0;     // Reset transmitter
     TXSTAbits.TXEN = 1;     // Enable transmitter
-}
-
-void send_data(unsigned char data)
-{
-    while(!PIR1bits.TXIF);
-    TXREG = data;
 }
 
 unsigned char read_data(void)
@@ -41,11 +36,8 @@ unsigned char read_data(void)
     return 0;
 }
 
-/* It is needed for printf */
-void putch(char c)
+void send_data(unsigned char data)
 {
-    // Leaf function: printf and the ISR share the PIC's eight-level stack.
-    // Waiting for TXREG space leaves Timer0 interrupts enabled.
-    while(!PIR1bits.TXIF);
-    TXREG = (unsigned char)c;
+    while(!PIR1bits.TXIF);  // Wait until TXREG is empty
+    TXREG = data;
 }

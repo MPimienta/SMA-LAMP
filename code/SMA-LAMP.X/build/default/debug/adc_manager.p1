@@ -10,17 +10,42 @@ Version 4.0 HI-TECH Software Intermediate Code
 "1354
 [; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1354: extern volatile TRISAbits_t TRISAbits __attribute__((address(0x085)));
 [v _TRISAbits `VS54 ~T0 @X0 0 e@133 ]
-"3235
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3235:     struct {
-[s S133 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S133 . ANS0 ANS1 ANS2 ANS3 ANS4 ]
-"3234
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3234: typedef union {
-[u S132 `S133 1 ]
-[n S132 . . ]
-"3243
-[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3243: extern volatile ANSELbits_t ANSELbits __attribute__((address(0x188)));
-[v _ANSELbits `VS132 ~T0 @X0 0 e@392 ]
+"3229
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3229: extern volatile unsigned char ANSEL __attribute__((address(0x188)));
+[v _ANSEL `Vuc ~T0 @X0 0 e@392 ]
+"3273
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3273: extern volatile unsigned char ANSELH __attribute__((address(0x189)));
+[v _ANSELH `Vuc ~T0 @X0 0 e@393 ]
+"2912
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2912:     struct {
+[s S121 :2 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S121 . C1CH C1R . C1POL C1OE C1OUT C1ON ]
+"2921
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2921:     struct {
+[s S122 :1 `uc 1 :1 `uc 1 ]
+[n S122 . C1CH0 C1CH1 ]
+"2911
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2911: typedef union {
+[u S120 `S121 1 `S122 1 ]
+[n S120 . . . ]
+"2926
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2926: extern volatile CM1CON0bits_t CM1CON0bits __attribute__((address(0x107)));
+[v _CM1CON0bits `VS120 ~T0 @X0 0 e@263 ]
+"2977
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2977:     struct {
+[s S124 :2 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S124 . C2CH C2R . C2POL C2OE C2OUT C2ON ]
+"2986
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2986:     struct {
+[s S125 :1 `uc 1 :1 `uc 1 ]
+[n S125 . C2CH0 C2CH1 ]
+"2976
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2976: typedef union {
+[u S123 `S124 1 `S125 1 ]
+[n S123 . . . ]
+"2991
+[; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 2991: extern volatile CM2CON0bits_t CM2CON0bits __attribute__((address(0x108)));
+[v _CM2CON0bits `VS123 ~T0 @X0 0 e@264 ]
 "1172
 [; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 1172:     struct {
 [s S47 :1 `uc 1 :1 `uc 1 :4 `uc 1 :2 `uc 1 ]
@@ -315,145 +340,183 @@ Version 4.0 HI-TECH Software Intermediate Code
 "3370
 [; ;/opt/microchip/mplabx/v6.20/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8/pic/include/proc/pic16f886.h: 3370: __asm("EECON2 equ 018Dh");
 [; <" EECON2 equ 018Dh ;# ">
-"12 adc_manager.c
-[; ;adc_manager.c: 12: void adc_init(void)
+"17 adc_manager.c
+[; ;adc_manager.c: 17: void adc_init(void)
 [v _adc_init `(v ~T0 @X0 1 ef ]
-"13
-[; ;adc_manager.c: 13: {
+"18
+[; ;adc_manager.c: 18: {
 {
 [e :U _adc_init ]
 [f ]
-"14
-[; ;adc_manager.c: 14:     TRISAbits.TRISA0 = 1;
-[e = . . _TRISAbits 0 0 -> -> 1 `i `uc ]
-"15
-[; ;adc_manager.c: 15:     TRISAbits.TRISA1 = 1;
-[e = . . _TRISAbits 0 1 -> -> 1 `i `uc ]
-"16
-[; ;adc_manager.c: 16:     TRISAbits.TRISA2 = 1;
-[e = . . _TRISAbits 0 2 -> -> 1 `i `uc ]
-"17
-[; ;adc_manager.c: 17:     ANSELbits.ANS0 = 1;
-[e = . . _ANSELbits 0 0 -> -> 1 `i `uc ]
-"18
-[; ;adc_manager.c: 18:     ANSELbits.ANS1 = 1;
-[e = . . _ANSELbits 0 1 -> -> 1 `i `uc ]
 "19
-[; ;adc_manager.c: 19:     ANSELbits.ANS2 = 1;
-[e = . . _ANSELbits 0 2 -> -> 1 `i `uc ]
+[; ;adc_manager.c: 19:     TRISAbits.TRISA0 = 1;
+[e = . . _TRISAbits 0 0 -> -> 1 `i `uc ]
+"20
+[; ;adc_manager.c: 20:     TRISAbits.TRISA1 = 1;
+[e = . . _TRISAbits 0 1 -> -> 1 `i `uc ]
 "21
-[; ;adc_manager.c: 21:     ADCON0bits.ADCS = 0b10;
-[e = . . _ADCON0bits 0 3 -> -> 2 `i `uc ]
+[; ;adc_manager.c: 21:     TRISAbits.TRISA2 = 1;
+[e = . . _TRISAbits 0 2 -> -> 1 `i `uc ]
+"22
+[; ;adc_manager.c: 22:     ANSEL = 0x07;
+[e = _ANSEL -> -> 7 `i `uc ]
 "23
-[; ;adc_manager.c: 23:     ADCON1bits.VCFG1 = 0;
-[e = . . _ADCON1bits 0 2 -> -> 0 `i `uc ]
+[; ;adc_manager.c: 23:     ANSELH = 0x00;
+[e = _ANSELH -> -> 0 `i `uc ]
 "24
-[; ;adc_manager.c: 24:     ADCON1bits.VCFG0 = 0;
-[e = . . _ADCON1bits 0 1 -> -> 0 `i `uc ]
-"26
-[; ;adc_manager.c: 26:     ADCON1bits.ADFM = 1;
-[e = . . _ADCON1bits 0 4 -> -> 1 `i `uc ]
-"28
-[; ;adc_manager.c: 28:     PIE1bits.ADIE = 0;
-[e = . . _PIE1bits 0 6 -> -> 0 `i `uc ]
+[; ;adc_manager.c: 24:     CM1CON0bits.C1ON = 0;
+[e = . . _CM1CON0bits 0 6 -> -> 0 `i `uc ]
+"25
+[; ;adc_manager.c: 25:     CM2CON0bits.C2ON = 0;
+[e = . . _CM2CON0bits 0 6 -> -> 0 `i `uc ]
+"27
+[; ;adc_manager.c: 27:     ADCON0bits.ADCS = 0b10;
+[e = . . _ADCON0bits 0 3 -> -> 2 `i `uc ]
 "29
-[; ;adc_manager.c: 29:     PIR1bits.ADIF = 0;
-[e = . . _PIR1bits 0 6 -> -> 0 `i `uc ]
-"31
-[; ;adc_manager.c: 31:     ADCON0bits.CHS = 0;
-[e = . . _ADCON0bits 0 2 -> -> 0 `i `uc ]
+[; ;adc_manager.c: 29:     ADCON1bits.VCFG1 = 0;
+[e = . . _ADCON1bits 0 2 -> -> 0 `i `uc ]
+"30
+[; ;adc_manager.c: 30:     ADCON1bits.VCFG0 = 0;
+[e = . . _ADCON1bits 0 1 -> -> 0 `i `uc ]
 "32
-[; ;adc_manager.c: 32:     ADCON0bits.ADON = 1;
+[; ;adc_manager.c: 32:     ADCON1bits.ADFM = 1;
+[e = . . _ADCON1bits 0 4 -> -> 1 `i `uc ]
+"34
+[; ;adc_manager.c: 34:     PIE1bits.ADIE = 0;
+[e = . . _PIE1bits 0 6 -> -> 0 `i `uc ]
+"35
+[; ;adc_manager.c: 35:     PIR1bits.ADIF = 0;
+[e = . . _PIR1bits 0 6 -> -> 0 `i `uc ]
+"37
+[; ;adc_manager.c: 37:     ADCON0bits.CHS = 0;
+[e = . . _ADCON0bits 0 2 -> -> 0 `i `uc ]
+"38
+[; ;adc_manager.c: 38:     ADCON0bits.ADON = 1;
 [e = . . _ADCON0bits 0 0 -> -> 1 `i `uc ]
-"33
-[; ;adc_manager.c: 33: }
+"39
+[; ;adc_manager.c: 39: }
 [e :UE 138 ]
 }
-"35
-[; ;adc_manager.c: 35: static unsigned int adc_read(unsigned char channel)
+"41
+[; ;adc_manager.c: 41: static unsigned int adc_read(unsigned char channel)
 [v _adc_read `(ui ~T0 @X0 1 sf1`uc ]
-"36
-[; ;adc_manager.c: 36: {
+"42
+[; ;adc_manager.c: 42: {
 {
 [e :U _adc_read ]
-"35
-[; ;adc_manager.c: 35: static unsigned int adc_read(unsigned char channel)
-[v _channel `uc ~T0 @X0 1 r1 ]
-"36
-[; ;adc_manager.c: 36: {
-[f ]
-"37
-[; ;adc_manager.c: 37:     ADCON0bits.CHS = channel;
-[e = . . _ADCON0bits 0 2 _channel ]
-"38
-[; ;adc_manager.c: 38:     _delay((unsigned long)((12)*(20000000/4000000.0)));
-[e ( __delay (1 -> * -> -> 12 `i `d / -> -> 20000000 `l `d .4000000.0 `ul ]
-"40
-[; ;adc_manager.c: 40:     ADCON0bits.GO = 1;
-[e = . . _ADCON0bits 1 1 -> -> 1 `i `uc ]
 "41
-[; ;adc_manager.c: 41:     while (ADCON0bits.GO);
+[; ;adc_manager.c: 41: static unsigned int adc_read(unsigned char channel)
+[v _channel `uc ~T0 @X0 1 r1 ]
+"42
+[; ;adc_manager.c: 42: {
+[f ]
+"43
+[; ;adc_manager.c: 43:     unsigned char remaining = 100u;
+[v _remaining `uc ~T0 @X0 1 a ]
+[e = _remaining -> -> 100 `ui `uc ]
+"45
+[; ;adc_manager.c: 45:     ADCON0bits.CHS = channel;
+[e = . . _ADCON0bits 0 2 _channel ]
+"46
+[; ;adc_manager.c: 46:     _delay((unsigned long)((12)*(7372800/4000000.0)));
+[e ( __delay (1 -> * -> -> 12 `i `d / -> -> 7372800 `l `d .4000000.0 `ul ]
+"48
+[; ;adc_manager.c: 48:     ADCON0bits.GO = 1;
+[e = . . _ADCON0bits 1 1 -> -> 1 `i `uc ]
+"49
+[; ;adc_manager.c: 49:     while (ADCON0bits.GO && remaining != 0u)
 [e $U 140  ]
 [e :U 141 ]
+"50
+[; ;adc_manager.c: 50:     {
+{
+"51
+[; ;adc_manager.c: 51:         _delay((unsigned long)((2)*(7372800/4000000.0)));
+[e ( __delay (1 -> * -> -> 2 `i `d / -> -> 7372800 `l `d .4000000.0 `ul ]
+"52
+[; ;adc_manager.c: 52:         --remaining;
+[e =- _remaining -> -> 1 `i `uc ]
+"53
+[; ;adc_manager.c: 53:     }
+}
 [e :U 140 ]
-[e $ != -> . . _ADCON0bits 1 1 `i -> 0 `i 141  ]
+"49
+[; ;adc_manager.c: 49:     while (ADCON0bits.GO && remaining != 0u)
+[e $ && != -> . . _ADCON0bits 1 1 `i -> 0 `i != -> _remaining `ui -> 0 `ui 141  ]
 [e :U 142 ]
-"42
-[; ;adc_manager.c: 42:     PIR1bits.ADIF = 0;
+"54
+[; ;adc_manager.c: 54:     PIR1bits.ADIF = 0;
 [e = . . _PIR1bits 0 6 -> -> 0 `i `uc ]
-"44
-[; ;adc_manager.c: 44:     return ((unsigned int)ADRESH << 8) | ADRESL;
+"55
+[; ;adc_manager.c: 55:     if (ADCON0bits.GO)
+[e $ ! != -> . . _ADCON0bits 1 1 `i -> 0 `i 143  ]
+"56
+[; ;adc_manager.c: 56:     {
+{
+"57
+[; ;adc_manager.c: 57:         ADCON0bits.GO = 0;
+[e = . . _ADCON0bits 1 1 -> -> 0 `i `uc ]
+"58
+[; ;adc_manager.c: 58:         return 0xFFFFu;
+[e ) -> 65535 `ui ]
+[e $UE 139  ]
+"59
+[; ;adc_manager.c: 59:     }
+}
+[e :U 143 ]
+"61
+[; ;adc_manager.c: 61:     return ((unsigned int)ADRESH << 8) | ADRESL;
 [e ) | << -> _ADRESH `ui -> 8 `i -> _ADRESL `ui ]
 [e $UE 139  ]
-"45
-[; ;adc_manager.c: 45: }
+"62
+[; ;adc_manager.c: 62: }
 [e :UE 139 ]
 }
-"47
-[; ;adc_manager.c: 47: unsigned int adc_read_noise(void)
+"64
+[; ;adc_manager.c: 64: unsigned int adc_read_noise(void)
 [v _adc_read_noise `(ui ~T0 @X0 1 ef ]
-"48
-[; ;adc_manager.c: 48: {
+"65
+[; ;adc_manager.c: 65: {
 {
 [e :U _adc_read_noise ]
 [f ]
-"49
-[; ;adc_manager.c: 49:     return adc_read(0);
+"66
+[; ;adc_manager.c: 66:     return adc_read(0);
 [e ) ( _adc_read (1 -> -> 0 `i `uc ]
-[e $UE 143  ]
-"50
-[; ;adc_manager.c: 50: }
-[e :UE 143 ]
+[e $UE 144  ]
+"67
+[; ;adc_manager.c: 67: }
+[e :UE 144 ]
 }
-"52
-[; ;adc_manager.c: 52: unsigned int adc_read_temperature(void)
+"69
+[; ;adc_manager.c: 69: unsigned int adc_read_temperature(void)
 [v _adc_read_temperature `(ui ~T0 @X0 1 ef ]
-"53
-[; ;adc_manager.c: 53: {
+"70
+[; ;adc_manager.c: 70: {
 {
 [e :U _adc_read_temperature ]
 [f ]
-"54
-[; ;adc_manager.c: 54:     return adc_read(1);
+"71
+[; ;adc_manager.c: 71:     return adc_read(1);
 [e ) ( _adc_read (1 -> -> 1 `i `uc ]
-[e $UE 144  ]
-"55
-[; ;adc_manager.c: 55: }
-[e :UE 144 ]
+[e $UE 145  ]
+"72
+[; ;adc_manager.c: 72: }
+[e :UE 145 ]
 }
-"57
-[; ;adc_manager.c: 57: unsigned int adc_read_humidity(void)
+"74
+[; ;adc_manager.c: 74: unsigned int adc_read_humidity(void)
 [v _adc_read_humidity `(ui ~T0 @X0 1 ef ]
-"58
-[; ;adc_manager.c: 58: {
+"75
+[; ;adc_manager.c: 75: {
 {
 [e :U _adc_read_humidity ]
 [f ]
-"59
-[; ;adc_manager.c: 59:     return adc_read(2);
+"76
+[; ;adc_manager.c: 76:     return adc_read(2);
 [e ) ( _adc_read (1 -> -> 2 `i `uc ]
-[e $UE 145  ]
-"60
-[; ;adc_manager.c: 60: }
-[e :UE 145 ]
+[e $UE 146  ]
+"77
+[; ;adc_manager.c: 77: }
+[e :UE 146 ]
 }

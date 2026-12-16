@@ -5,11 +5,9 @@
                    displayName="Header Files"
                    projectFiles="true">
       <itemPath>adc_manager.h</itemPath>
-      <itemPath>sensor_values.h</itemPath>
       <itemPath>usart_manager.h</itemPath>
       <itemPath>system.h</itemPath>
       <itemPath>i2c_control.h</itemPath>
-      <itemPath>i2c_sensors.h</itemPath>
       <itemPath>spi_manager.h</itemPath>
       <itemPath>pwm_manager.h</itemPath>
       <itemPath>eeprom_manager.h</itemPath>
@@ -29,9 +27,7 @@
       <itemPath>sma_lamp.c</itemPath>
       <itemPath>usart_manager.c</itemPath>
       <itemPath>adc_manager.c</itemPath>
-      <itemPath>sensor_values.c</itemPath>
       <itemPath>i2c_control.c</itemPath>
-      <itemPath>i2c_sensors.c</itemPath>
       <itemPath>spi_manager.c</itemPath>
       <itemPath>pwm_manager.c</itemPath>
       <itemPath>eeprom_manager.c</itemPath>
@@ -173,7 +169,7 @@
         <property key="lastid" value=""/>
         <property key="oscillator.auxfrequency" value="120"/>
         <property key="oscillator.auxfrequencyunit" value="Mega"/>
-        <property key="oscillator.frequency" value="7.3728"/>
+        <property key="oscillator.frequency" value="1.8432"/>
         <property key="oscillator.frequencyunit" value="Mega"/>
         <property key="oscillator.rcfrequency" value="250"/>
         <property key="oscillator.rcfrequencyunit" value="Kilo"/>
@@ -205,8 +201,8 @@
         <property key="uart0io.output" value="window"/>
         <property key="uart0io.outputfile" value=""/>
         <property key="uart0io.uartioenabled" value="false"/>
-        <property key="uart1io.output" value="window"/>
-        <property key="uart1io.outputfile" value=""/>
+        <property key="uart1io.output" value="file"/>
+        <property key="uart1io.outputfile" value="usart_output.txt"/>
         <property key="uart1io.uartioenabled" value="true"/>
         <property key="uart2io.output" value="window"/>
         <property key="uart2io.outputfile" value=""/>
@@ -648,7 +644,7 @@
         <property key="lastid" value=""/>
         <property key="oscillator.auxfrequency" value="120"/>
         <property key="oscillator.auxfrequencyunit" value="Mega"/>
-        <property key="oscillator.frequency" value="7.3728"/>
+        <property key="oscillator.frequency" value="1.8432"/>
         <property key="oscillator.frequencyunit" value="Mega"/>
         <property key="oscillator.rcfrequency" value="250"/>
         <property key="oscillator.rcfrequencyunit" value="Kilo"/>
@@ -680,8 +676,8 @@
         <property key="uart0io.output" value="window"/>
         <property key="uart0io.outputfile" value=""/>
         <property key="uart0io.uartioenabled" value="false"/>
-        <property key="uart1io.output" value="window"/>
-        <property key="uart1io.outputfile" value=""/>
+        <property key="uart1io.output" value="file"/>
+        <property key="uart1io.outputfile" value="usart_output.txt"/>
         <property key="uart1io.uartioenabled" value="true"/>
         <property key="uart2io.output" value="window"/>
         <property key="uart2io.outputfile" value=""/>
