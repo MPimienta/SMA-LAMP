@@ -529,6 +529,9 @@ void __interrupt() INT_SMA_LAMP(void)
 void main(void)
 {
     bool config;
+    unsigned char power;
+    unsigned char leds[4];
+    unsigned char i;
 
     // Inicializando
     init_system();
@@ -559,10 +562,52 @@ void main(void)
     // EnEjecucion
     while (1)
     {
-        // Comandos region
-        // TODO: EsperandoComandos -> DecodificandoComando on flag_command_pwm /
-        //       flag_command_LEDs (data in command_pwm / command_LEDs)
-        //       -> configurarVentilador / configurarLED -> GuardarEEPROM
+        // Comandos region (EsperandoComandos)
+        if (flag_command_pwm)
+        {
+            // DecodificandoComando: decodificarTrama(). The RX interrupt is held
+            // off while copying, so a new frame cannot change the data halfway.
+            PIE1bits.RCIE = 0;
+            power = command_pwm;
+            flag_command_pwm = false;               // exit: flag_cmd = false
+            PIE1bits.RCIE = 1;
+
+            if (power <= 100u)
+            {
+                // configurarVentilador(potencia)
+                last_pwm = power;
+                pwm_update_duty_cycle(last_pwm);
+                // GuardarEEPROM
+                (void)update_PWM(last_pwm);
+            }
+            // else: cmd_invalido, back to EsperandoComandos
+        }
+
+        if (flag_command_LEDs)
+        {
+            // DecodificandoComando: decodificarTrama()
+            PIE1bits.RCIE = 0;
+            for (i = 0u; i < 4u; ++i)
+                leds[i] = command_LEDs[i];
+            flag_command_LEDs = false;              // exit: flag_cmd = false
+            PIE1bits.RCIE = 1;
+
+            // R, G and B always fit 0..255 in one byte; only brightness is checked
+            if (leds[3] <= 31u)
+            {
+                // configurarLED(R, G, B, brillo)
+                last_LED_red = leds[0];
+                last_LED_green = leds[1];
+                last_LED_blue = leds[2];
+                last_LED_bright = leds[3];
+                (void)configure_LEDs(last_LED_red, last_LED_green,
+                                     last_LED_blue, last_LED_bright);
+                // GuardarEEPROM
+                (void)update_LEDs(last_LED_red, last_LED_green,
+                                  last_LED_blue, last_LED_bright);
+            }
+            // else: cmd_invalido, back to EsperandoComandos
+        }
 
         // Muestreo region
         if (flag_10ms)

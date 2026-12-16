@@ -159,7 +159,7 @@
 "474
 [u S225 . 1 `S217 1 . 1 0 ]
 [v _PIR1bits PIR1bits `VES225  1 e 1 @12 ]
-[s S1000 . 1 `uc 1 CCP2IF 1 0 :1:0 
+[s S1003 . 1 `uc 1 CCP2IF 1 0 :1:0 
 `uc 1 . 1 0 :1:1 
 `uc 1 ULPWUIF 1 0 :1:2 
 `uc 1 BCLIF 1 0 :1:3 
@@ -169,14 +169,14 @@
 `uc 1 OSFIF 1 0 :1:7 
 ]
 "531
-[u S1009 . 1 `S1000 1 . 1 0 ]
-[v _PIR2bits PIR2bits `VES1009  1 e 1 @13 ]
-[s S1231 . 1 `uc 1 T2CKPS 1 0 :2:0 
+[u S1012 . 1 `S1003 1 . 1 0 ]
+[v _PIR2bits PIR2bits `VES1012  1 e 1 @13 ]
+[s S1234 . 1 `uc 1 T2CKPS 1 0 :2:0 
 `uc 1 TMR2ON 1 0 :1:2 
 `uc 1 TOUTPS 1 0 :4:3 
 ]
 "714
-[s S1235 . 1 `uc 1 T2CKPS0 1 0 :1:0 
+[s S1238 . 1 `uc 1 T2CKPS0 1 0 :1:0 
 `uc 1 T2CKPS1 1 0 :1:1 
 `uc 1 . 1 0 :1:2 
 `uc 1 TOUTPS0 1 0 :1:3 
@@ -184,34 +184,34 @@
 `uc 1 TOUTPS2 1 0 :1:5 
 `uc 1 TOUTPS3 1 0 :1:6 
 ]
-[u S1243 . 1 `S1231 1 . 1 0 `S1235 1 . 1 0 ]
-[v _T2CONbits T2CONbits `VES1243  1 e 1 @18 ]
+[u S1246 . 1 `S1234 1 . 1 0 `S1238 1 . 1 0 ]
+[v _T2CONbits T2CONbits `VES1246  1 e 1 @18 ]
 "764
 [v _SSPBUF SSPBUF `VEuc  1 e 1 @19 ]
 "771
 [v _SSPCON SSPCON `VEuc  1 e 1 @20 ]
-[s S859 . 1 `uc 1 SSPM 1 0 :4:0 
+[s S862 . 1 `uc 1 SSPM 1 0 :4:0 
 `uc 1 CKP 1 0 :1:4 
 `uc 1 SSPEN 1 0 :1:5 
 `uc 1 SSPOV 1 0 :1:6 
 `uc 1 WCOL 1 0 :1:7 
 ]
 "791
-[s S865 . 1 `uc 1 SSPM0 1 0 :1:0 
+[s S868 . 1 `uc 1 SSPM0 1 0 :1:0 
 `uc 1 SSPM1 1 0 :1:1 
 `uc 1 SSPM2 1 0 :1:2 
 `uc 1 SSPM3 1 0 :1:3 
 ]
-[u S870 . 1 `S859 1 . 1 0 `S865 1 . 1 0 ]
-[v _SSPCONbits SSPCONbits `VES870  1 e 1 @20 ]
+[u S873 . 1 `S862 1 . 1 0 `S868 1 . 1 0 ]
+[v _SSPCONbits SSPCONbits `VES873  1 e 1 @20 ]
 "848
 [v _CCPR1L CCPR1L `VEuc  1 e 1 @21 ]
-[s S1170 . 1 `uc 1 CCP1M 1 0 :4:0 
+[s S1173 . 1 `uc 1 CCP1M 1 0 :4:0 
 `uc 1 DC1B 1 0 :2:4 
 `uc 1 P1M 1 0 :2:6 
 ]
 "889
-[s S1174 . 1 `uc 1 CCP1M0 1 0 :1:0 
+[s S1177 . 1 `uc 1 CCP1M0 1 0 :1:0 
 `uc 1 CCP1M1 1 0 :1:1 
 `uc 1 CCP1M2 1 0 :1:2 
 `uc 1 CCP1M3 1 0 :1:3 
@@ -220,12 +220,12 @@
 `uc 1 P1M0 1 0 :1:6 
 `uc 1 P1M1 1 0 :1:7 
 ]
-[s S1183 . 1 `uc 1 . 1 0 :4:0 
+[s S1186 . 1 `uc 1 . 1 0 :4:0 
 `uc 1 CCP1Y 1 0 :1:4 
 `uc 1 CCP1X 1 0 :1:5 
 ]
-[u S1187 . 1 `S1170 1 . 1 0 `S1174 1 . 1 0 `S1183 1 . 1 0 ]
-[v _CCP1CONbits CCP1CONbits `VES1187  1 e 1 @23 ]
+[u S1190 . 1 `S1173 1 . 1 0 `S1177 1 . 1 0 `S1186 1 . 1 0 ]
+[v _CCP1CONbits CCP1CONbits `VES1190  1 e 1 @23 ]
 [s S236 . 1 `uc 1 RX9D 1 0 :1:0 
 `uc 1 OERR 1 0 :1:1 
 `uc 1 FERR 1 0 :1:2 
@@ -254,13 +254,13 @@
 [v _RCREG RCREG `VEuc  1 e 1 @26 ]
 "1159
 [v _ADRESH ADRESH `VEuc  1 e 1 @30 ]
-[s S690 . 1 `uc 1 ADON 1 0 :1:0 
+[s S693 . 1 `uc 1 ADON 1 0 :1:0 
 `uc 1 GO_nDONE 1 0 :1:1 
 `uc 1 CHS 1 0 :4:2 
 `uc 1 ADCS 1 0 :2:6 
 ]
 "1197
-[s S695 . 1 `uc 1 . 1 0 :1:0 
+[s S698 . 1 `uc 1 . 1 0 :1:0 
 `uc 1 GO 1 0 :1:1 
 `uc 1 CHS0 1 0 :1:2 
 `uc 1 CHS1 1 0 :1:3 
@@ -269,14 +269,14 @@
 `uc 1 ADCS0 1 0 :1:6 
 `uc 1 ADCS1 1 0 :1:7 
 ]
-[s S704 . 1 `uc 1 . 1 0 :1:0 
+[s S707 . 1 `uc 1 . 1 0 :1:0 
 `uc 1 nDONE 1 0 :1:1 
 ]
-[s S707 . 1 `uc 1 . 1 0 :1:0 
+[s S710 . 1 `uc 1 . 1 0 :1:0 
 `uc 1 GO_DONE 1 0 :1:1 
 ]
-[u S710 . 1 `S690 1 . 1 0 `S695 1 . 1 0 `S704 1 . 1 0 `S707 1 . 1 0 ]
-[v _ADCON0bits ADCON0bits `VES710  1 e 1 @31 ]
+[u S713 . 1 `S693 1 . 1 0 `S698 1 . 1 0 `S707 1 . 1 0 `S710 1 . 1 0 ]
+[v _ADCON0bits ADCON0bits `VES713  1 e 1 @31 ]
 [s S64 . 1 `uc 1 PS 1 0 :3:0 
 `uc 1 PSA 1 0 :1:3 
 `uc 1 T0SE 1 0 :1:4 
@@ -291,7 +291,7 @@
 ]
 [u S75 . 1 `S64 1 . 1 0 `S71 1 . 1 0 ]
 [v _OPTION_REGbits OPTION_REGbits `VES75  1 e 1 @129 ]
-[s S615 . 1 `uc 1 TRISA0 1 0 :1:0 
+[s S618 . 1 `uc 1 TRISA0 1 0 :1:0 
 `uc 1 TRISA1 1 0 :1:1 
 `uc 1 TRISA2 1 0 :1:2 
 `uc 1 TRISA3 1 0 :1:3 
@@ -301,8 +301,8 @@
 `uc 1 TRISA7 1 0 :1:7 
 ]
 "1354
-[u S624 . 1 `S615 1 . 1 0 ]
-[v _TRISAbits TRISAbits `VES624  1 e 1 @133 ]
+[u S627 . 1 `S618 1 . 1 0 ]
+[v _TRISAbits TRISAbits `VES627  1 e 1 @133 ]
 [s S43 . 1 `uc 1 TRISC0 1 0 :1:0 
 `uc 1 TRISC1 1 0 :1:1 
 `uc 1 TRISC2 1 0 :1:2 
@@ -326,7 +326,7 @@
 "1560
 [u S206 . 1 `S198 1 . 1 0 ]
 [v _PIE1bits PIE1bits `VES206  1 e 1 @140 ]
-[s S838 . 1 `uc 1 CCP2IE 1 0 :1:0 
+[s S841 . 1 `uc 1 CCP2IE 1 0 :1:0 
 `uc 1 . 1 0 :1:1 
 `uc 1 ULPWUIE 1 0 :1:2 
 `uc 1 BCLIE 1 0 :1:3 
@@ -336,11 +336,11 @@
 `uc 1 OSFIE 1 0 :1:7 
 ]
 "1617
-[u S847 . 1 `S838 1 . 1 0 ]
-[v _PIE2bits PIE2bits `VES847  1 e 1 @141 ]
+[u S850 . 1 `S841 1 . 1 0 ]
+[v _PIE2bits PIE2bits `VES850  1 e 1 @141 ]
 "1821
 [v _SSPCON2 SSPCON2 `VEuc  1 e 1 @145 ]
-[s S1035 . 1 `uc 1 SEN 1 0 :1:0 
+[s S1038 . 1 `uc 1 SEN 1 0 :1:0 
 `uc 1 RSEN 1 0 :1:1 
 `uc 1 PEN 1 0 :1:2 
 `uc 1 RCEN 1 0 :1:3 
@@ -350,15 +350,15 @@
 `uc 1 GCEN 1 0 :1:7 
 ]
 "1838
-[u S1044 . 1 `S1035 1 . 1 0 ]
-[v _SSPCON2bits SSPCON2bits `VES1044  1 e 1 @145 ]
+[u S1047 . 1 `S1038 1 . 1 0 ]
+[v _SSPCON2bits SSPCON2bits `VES1047  1 e 1 @145 ]
 "1883
 [v _PR2 PR2 `VEuc  1 e 1 @146 ]
 "1890
 [v _SSPADD SSPADD `VEuc  1 e 1 @147 ]
 "2019
 [v _SSPSTAT SSPSTAT `VEuc  1 e 1 @148 ]
-[s S898 . 1 `uc 1 BF 1 0 :1:0 
+[s S901 . 1 `uc 1 BF 1 0 :1:0 
 `uc 1 UA 1 0 :1:1 
 `uc 1 R_nW 1 0 :1:2 
 `uc 1 S 1 0 :1:3 
@@ -368,40 +368,40 @@
 `uc 1 SMP 1 0 :1:7 
 ]
 "2073
-[s S907 . 1 `uc 1 . 1 0 :2:0 
+[s S910 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 R 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 D 1 0 :1:5 
 ]
-[s S912 . 1 `uc 1 . 1 0 :2:0 
+[s S915 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 I2C_READ 1 0 :1:2 
 `uc 1 I2C_START 1 0 :1:3 
 `uc 1 I2C_STOP 1 0 :1:4 
 `uc 1 I2C_DATA 1 0 :1:5 
 ]
-[s S918 . 1 `uc 1 . 1 0 :2:0 
+[s S921 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 nW 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 nA 1 0 :1:5 
 ]
-[s S923 . 1 `uc 1 . 1 0 :2:0 
+[s S926 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 nWRITE 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 nADDRESS 1 0 :1:5 
 ]
-[s S928 . 1 `uc 1 . 1 0 :2:0 
+[s S931 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 R_W 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 D_A 1 0 :1:5 
 ]
-[s S933 . 1 `uc 1 . 1 0 :2:0 
+[s S936 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 READ_WRITE 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 DATA_ADDRESS 1 0 :1:5 
 ]
-[u S938 . 1 `S898 1 . 1 0 `S907 1 . 1 0 `S912 1 . 1 0 `S918 1 . 1 0 `S923 1 . 1 0 `S928 1 . 1 0 `S933 1 . 1 0 ]
-[v _SSPSTATbits SSPSTATbits `VES938  1 e 1 @148 ]
-[s S486 . 1 `uc 1 TX9D 1 0 :1:0 
+[u S941 . 1 `S901 1 . 1 0 `S910 1 . 1 0 `S915 1 . 1 0 `S921 1 . 1 0 `S926 1 . 1 0 `S931 1 . 1 0 `S936 1 . 1 0 ]
+[v _SSPSTATbits SSPSTATbits `VES941  1 e 1 @148 ]
+[s S489 . 1 `uc 1 TX9D 1 0 :1:0 
 `uc 1 TRMT 1 0 :1:1 
 `uc 1 BRGH 1 0 :1:2 
 `uc 1 SENDB 1 0 :1:3 
@@ -411,31 +411,31 @@
 `uc 1 CSRC 1 0 :1:7 
 ]
 "2424
-[s S495 . 1 `uc 1 TXD8 1 0 :1:0 
+[s S498 . 1 `uc 1 TXD8 1 0 :1:0 
 `uc 1 . 1 0 :5:1 
 `uc 1 nTX8 1 0 :1:6 
 ]
-[s S499 . 1 `uc 1 . 1 0 :6:0 
+[s S502 . 1 `uc 1 . 1 0 :6:0 
 `uc 1 TX8_9 1 0 :1:6 
 ]
-[u S502 . 1 `S486 1 . 1 0 `S495 1 . 1 0 `S499 1 . 1 0 ]
-[v _TXSTAbits TXSTAbits `VES502  1 e 1 @152 ]
+[u S505 . 1 `S489 1 . 1 0 `S498 1 . 1 0 `S502 1 . 1 0 ]
+[v _TXSTAbits TXSTAbits `VES505  1 e 1 @152 ]
 "2484
 [v _SPBRG SPBRG `VEuc  1 e 1 @153 ]
 "2546
 [v _SPBRGH SPBRGH `VEuc  1 e 1 @154 ]
 "2812
 [v _ADRESL ADRESL `VEuc  1 e 1 @158 ]
-[s S736 . 1 `uc 1 . 1 0 :4:0 
+[s S739 . 1 `uc 1 . 1 0 :4:0 
 `uc 1 VCFG0 1 0 :1:4 
 `uc 1 VCFG1 1 0 :1:5 
 `uc 1 . 1 0 :1:6 
 `uc 1 ADFM 1 0 :1:7 
 ]
 "2833
-[u S742 . 1 `S736 1 . 1 0 ]
-[v _ADCON1bits ADCON1bits `VES742  1 e 1 @159 ]
-[s S638 . 1 `uc 1 C1CH 1 0 :2:0 
+[u S745 . 1 `S739 1 . 1 0 ]
+[v _ADCON1bits ADCON1bits `VES745  1 e 1 @159 ]
+[s S641 . 1 `uc 1 C1CH 1 0 :2:0 
 `uc 1 C1R 1 0 :1:2 
 `uc 1 . 1 0 :1:3 
 `uc 1 C1POL 1 0 :1:4 
@@ -444,12 +444,12 @@
 `uc 1 C1ON 1 0 :1:7 
 ]
 "2926
-[s S646 . 1 `uc 1 C1CH0 1 0 :1:0 
+[s S649 . 1 `uc 1 C1CH0 1 0 :1:0 
 `uc 1 C1CH1 1 0 :1:1 
 ]
-[u S649 . 1 `S638 1 . 1 0 `S646 1 . 1 0 ]
-[v _CM1CON0bits CM1CON0bits `VES649  1 e 1 @263 ]
-[s S664 . 1 `uc 1 C2CH 1 0 :2:0 
+[u S652 . 1 `S641 1 . 1 0 `S649 1 . 1 0 ]
+[v _CM1CON0bits CM1CON0bits `VES652  1 e 1 @263 ]
+[s S667 . 1 `uc 1 C2CH 1 0 :2:0 
 `uc 1 C2R 1 0 :1:2 
 `uc 1 . 1 0 :1:3 
 `uc 1 C2POL 1 0 :1:4 
@@ -458,16 +458,16 @@
 `uc 1 C2ON 1 0 :1:7 
 ]
 "2991
-[s S672 . 1 `uc 1 C2CH0 1 0 :1:0 
+[s S675 . 1 `uc 1 C2CH0 1 0 :1:0 
 `uc 1 C2CH1 1 0 :1:1 
 ]
-[u S675 . 1 `S664 1 . 1 0 `S672 1 . 1 0 ]
-[v _CM2CON0bits CM2CON0bits `VES675  1 e 1 @264 ]
+[u S678 . 1 `S667 1 . 1 0 `S675 1 . 1 0 ]
+[v _CM2CON0bits CM2CON0bits `VES678  1 e 1 @264 ]
 "3092
 [v _EEDAT EEDAT `VEuc  1 e 1 @268 ]
 "3099
 [v _EEADR EEADR `VEuc  1 e 1 @269 ]
-[s S523 . 1 `uc 1 ABDEN 1 0 :1:0 
+[s S526 . 1 `uc 1 ABDEN 1 0 :1:0 
 `uc 1 WUE 1 0 :1:1 
 `uc 1 . 1 0 :1:2 
 `uc 1 BRG16 1 0 :1:3 
@@ -477,13 +477,13 @@
 `uc 1 ABDOVF 1 0 :1:7 
 ]
 "3194
-[u S532 . 1 `S523 1 . 1 0 ]
-[v _BAUDCTLbits BAUDCTLbits `VES532  1 e 1 @391 ]
+[u S535 . 1 `S526 1 . 1 0 ]
+[v _BAUDCTLbits BAUDCTLbits `VES535  1 e 1 @391 ]
 "3229
 [v _ANSEL ANSEL `VEuc  1 e 1 @392 ]
 "3273
 [v _ANSELH ANSELH `VEuc  1 e 1 @393 ]
-[s S1270 . 1 `uc 1 RD 1 0 :1:0 
+[s S1273 . 1 `uc 1 RD 1 0 :1:0 
 `uc 1 WR 1 0 :1:1 
 `uc 1 WREN 1 0 :1:2 
 `uc 1 WRERR 1 0 :1:3 
@@ -491,8 +491,8 @@
 `uc 1 EEPGD 1 0 :1:7 
 ]
 "3338
-[u S1277 . 1 `S1270 1 . 1 0 ]
-[v _EECON1bits EECON1bits `VES1277  1 e 1 @396 ]
+[u S1280 . 1 `S1273 1 . 1 0 ]
+[v _EECON1bits EECON1bits `VES1280  1 e 1 @396 ]
 "3368
 [v _EECON2 EECON2 `VEuc  1 e 1 @397 ]
 "16 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
@@ -585,8 +585,14 @@
 [v _main main `(v  1 e 1 0 ]
 {
 "531
-[v main@config config `a  1 a 1 77 ]
-"591
+[v main@config config `a  1 a 1 25 ]
+"532
+[v main@power power `uc  1 a 1 30 ]
+"533
+[v main@leds leds `[4]uc  1 a 4 26 ]
+"534
+[v main@i i `uc  1 a 1 31 ]
+"636
 } 0
 "210 /home/mauro/Desktop/UNI/4to/SE/SMA-LAMP/code/SMA-LAMP.X/eeprom_manager.c
 [v _update_PWM update_PWM `(a  1 e 1 0 ]
@@ -647,7 +653,7 @@
 }
 "66
 {
-[v write_byte_verified@polls_1352 polls `us  1 a 2 5 ]
+[v write_byte_verified@polls_1355 polls `us  1 a 2 5 ]
 }
 "71
 } 1
@@ -707,7 +713,7 @@
 }
 "155
 {
-[v i2c_rstart@remaining_1120 remaining `us  1 a 2 4 ]
+[v i2c_rstart@remaining_1123 remaining `us  1 a 2 4 ]
 }
 "157
 {
@@ -754,14 +760,14 @@
 "12
 [v ___flmul@grs grs `ul  1 a 4 28 ]
 "13
-[s S1656 . 4 `uc 1 a 1 0 `uc 1 b 1 1 `uc 1 c 1 2 `uc 1 d 1 3 ]
-[s S1661 . 4 `s 1 wordA 2 0 `s 1 wordB 2 2 ]
-[u S1664 . 4 `l 1 i 4 0 `d 1 f 4 0 `S1656 1 fAsBytes 4 0 `S1661 1 fAsWords 4 0 ]
-[v ___flmul@prod prod `S1664  1 a 4 34 ]
+[s S1659 . 4 `uc 1 a 1 0 `uc 1 b 1 1 `uc 1 c 1 2 `uc 1 d 1 3 ]
+[s S1664 . 4 `s 1 wordA 2 0 `s 1 wordB 2 2 ]
+[u S1667 . 4 `l 1 i 4 0 `d 1 f 4 0 `S1659 1 fAsBytes 4 0 `S1664 1 fAsWords 4 0 ]
+[v ___flmul@prod prod `S1667  1 a 4 34 ]
 "14
-[s S1733 . 2 `uc 1 a 1 0 `uc 1 b 1 1 ]
-[u S1736 . 2 `s 1 i 2 0 `us 1 n 2 0 `S1733 1 nAsBytes 2 0 ]
-[v ___flmul@temp temp `S1736  1 a 2 38 ]
+[s S1736 . 2 `uc 1 a 1 0 `uc 1 b 1 1 ]
+[u S1739 . 2 `s 1 i 2 0 `us 1 n 2 0 `S1736 1 nAsBytes 2 0 ]
+[v ___flmul@temp temp `S1739  1 a 2 38 ]
 "205
 } 0
 "4 /opt/microchip/xc8/v4.00/pic/sources/c99/common/Umul8_16.c
@@ -830,11 +836,11 @@
 }
 "188
 {
-[v i2c_read@remaining_1133 remaining `us  1 a 2 5 ]
+[v i2c_read@remaining_1136 remaining `us  1 a 2 5 ]
 }
 "194
 {
-[v i2c_read@remaining_1134 remaining `us  1 a 2 7 ]
+[v i2c_read@remaining_1137 remaining `us  1 a 2 7 ]
 }
 "197
 {
@@ -958,7 +964,7 @@
 [v load_last_config@pwm pwm `*.4uc  1 p 1 6 ]
 [v load_last_config@red red `*.4uc  1 p 1 7 ]
 "104
-[v load_last_config@green green `*.30uc  1 p 1 8 ]
+[v load_last_config@green green `*.4uc  1 p 1 8 ]
 [v load_last_config@blue blue `*.4uc  1 p 1 9 ]
 "105
 [v load_last_config@bright bright `*.4uc  1 p 1 10 ]
@@ -1073,7 +1079,7 @@
 }
 "167
 {
-[v i2c_write@remaining_1125 remaining `us  1 a 2 4 ]
+[v i2c_write@remaining_1128 remaining `us  1 a 2 4 ]
 }
 "174
 {
@@ -1090,7 +1096,7 @@
 }
 "144
 {
-[v i2c_stop@remaining_1116 remaining `us  1 a 2 4 ]
+[v i2c_stop@remaining_1119 remaining `us  1 a 2 4 ]
 }
 "146
 {
@@ -1107,11 +1113,11 @@
 }
 "130
 {
-[v i2c_start@remaining_1103 remaining `us  1 a 2 4 ]
+[v i2c_start@remaining_1106 remaining `us  1 a 2 4 ]
 }
 "133
 {
-[v i2c_start@remaining_1112 remaining `us  1 a 2 6 ]
+[v i2c_start@remaining_1115 remaining `us  1 a 2 6 ]
 }
 "135
 {

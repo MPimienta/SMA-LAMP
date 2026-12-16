@@ -1627,127 +1627,242 @@ Version 4.0 HI-TECH Software Intermediate Code
 "531
 [; ;sma_lamp.c: 531:     _Bool config;
 [v _config `a ~T0 @X0 1 a ]
+"532
+[; ;sma_lamp.c: 532:     unsigned char power;
+[v _power `uc ~T0 @X0 1 a ]
+"533
+[; ;sma_lamp.c: 533:     unsigned char leds[4];
+[v _leds `uc ~T0 @X0 -> 4 `i a ]
 "534
-[; ;sma_lamp.c: 534:     init_system();
-[e ( _init_system ..  ]
+[; ;sma_lamp.c: 534:     unsigned char i;
+[v _i `uc ~T0 @X0 1 a ]
 "537
-[; ;sma_lamp.c: 537:     PIE1bits.RCIE = 1;
+[; ;sma_lamp.c: 537:     init_system();
+[e ( _init_system ..  ]
+"540
+[; ;sma_lamp.c: 540:     PIE1bits.RCIE = 1;
 [e = . . _PIE1bits 0 5 -> -> 1 `i `uc ]
-"538
-[; ;sma_lamp.c: 538:     INTCONbits.PEIE = 1;
+"541
+[; ;sma_lamp.c: 541:     INTCONbits.PEIE = 1;
 [e = . . _INTCONbits 0 6 -> -> 1 `i `uc ]
-"539
-[; ;sma_lamp.c: 539:     INTCONbits.GIE = 1;
-[e = . . _INTCONbits 0 7 -> -> 1 `i `uc ]
 "542
-[; ;sma_lamp.c: 542:     config = load_last_config(&last_pwm, &last_LED_red, &last_LED_green,
-[e = _config ( _load_last_config (4 , , , , &U _last_pwm &U _last_LED_red &U _last_LED_green &U _last_LED_blue &U _last_LED_bright ]
-"544
-[; ;sma_lamp.c: 544:     if (!config)
-[e $ ! ! != -> _config `i -> 0 `i 218  ]
+[; ;sma_lamp.c: 542:     INTCONbits.GIE = 1;
+[e = . . _INTCONbits 0 7 -> -> 1 `i `uc ]
 "545
-[; ;sma_lamp.c: 545:     {
-{
+[; ;sma_lamp.c: 545:     config = load_last_config(&last_pwm, &last_LED_red, &last_LED_green,
+[e = _config ( _load_last_config (4 , , , , &U _last_pwm &U _last_LED_red &U _last_LED_green &U _last_LED_blue &U _last_LED_bright ]
 "547
-[; ;sma_lamp.c: 547:         last_pwm = 0u;
-[e = _last_pwm -> -> 0 `ui `uc ]
+[; ;sma_lamp.c: 547:     if (!config)
+[e $ ! ! != -> _config `i -> 0 `i 218  ]
 "548
-[; ;sma_lamp.c: 548:         last_LED_red = 255u;
-[e = _last_LED_red -> -> 255 `ui `uc ]
-"549
-[; ;sma_lamp.c: 549:         last_LED_green = 255u;
-[e = _last_LED_green -> -> 255 `ui `uc ]
+[; ;sma_lamp.c: 548:     {
+{
 "550
-[; ;sma_lamp.c: 550:         last_LED_blue = 255u;
-[e = _last_LED_blue -> -> 255 `ui `uc ]
+[; ;sma_lamp.c: 550:         last_pwm = 0u;
+[e = _last_pwm -> -> 0 `ui `uc ]
 "551
-[; ;sma_lamp.c: 551:         last_LED_bright = 16u;
-[e = _last_LED_bright -> -> 16 `ui `uc ]
+[; ;sma_lamp.c: 551:         last_LED_red = 255u;
+[e = _last_LED_red -> -> 255 `ui `uc ]
 "552
-[; ;sma_lamp.c: 552:         (void)update_LEDs(last_LED_red, last_LED_green, last_LED_blue, last_LED_bright);
-[e ( _update_LEDs (4 , , , _last_LED_red _last_LED_green _last_LED_blue _last_LED_bright ]
+[; ;sma_lamp.c: 552:         last_LED_green = 255u;
+[e = _last_LED_green -> -> 255 `ui `uc ]
 "553
-[; ;sma_lamp.c: 553:         (void)update_PWM(last_pwm);
-[e ( _update_PWM (1 _last_pwm ]
+[; ;sma_lamp.c: 553:         last_LED_blue = 255u;
+[e = _last_LED_blue -> -> 255 `ui `uc ]
 "554
-[; ;sma_lamp.c: 554:     }
+[; ;sma_lamp.c: 554:         last_LED_bright = 16u;
+[e = _last_LED_bright -> -> 16 `ui `uc ]
+"555
+[; ;sma_lamp.c: 555:         (void)update_LEDs(last_LED_red, last_LED_green, last_LED_blue, last_LED_bright);
+[e ( _update_LEDs (4 , , , _last_LED_red _last_LED_green _last_LED_blue _last_LED_bright ]
+"556
+[; ;sma_lamp.c: 556:         (void)update_PWM(last_pwm);
+[e ( _update_PWM (1 _last_pwm ]
+"557
+[; ;sma_lamp.c: 557:     }
 }
 [e :U 218 ]
-"556
-[; ;sma_lamp.c: 556:     (void)configure_LEDs(last_LED_red, last_LED_green, last_LED_blue, last_LED_bright);
+"559
+[; ;sma_lamp.c: 559:     (void)configure_LEDs(last_LED_red, last_LED_green, last_LED_blue, last_LED_bright);
 [e ( _configure_LEDs (4 , , , _last_LED_red _last_LED_green _last_LED_blue _last_LED_bright ]
-"557
-[; ;sma_lamp.c: 557:     pwm_update_duty_cycle(last_pwm);
-[e ( _pwm_update_duty_cycle (1 _last_pwm ]
 "560
-[; ;sma_lamp.c: 560:     while (1)
+[; ;sma_lamp.c: 560:     pwm_update_duty_cycle(last_pwm);
+[e ( _pwm_update_duty_cycle (1 _last_pwm ]
+"563
+[; ;sma_lamp.c: 563:     while (1)
 [e :U 220 ]
-"561
-[; ;sma_lamp.c: 561:     {
+"564
+[; ;sma_lamp.c: 564:     {
 {
-"568
-[; ;sma_lamp.c: 568:         if (flag_10ms)
-[e $ ! != -> _flag_10ms `i -> 0 `i 222  ]
-"569
-[; ;sma_lamp.c: 569:         {
+"566
+[; ;sma_lamp.c: 566:         if (flag_command_pwm)
+[e $ ! != -> _flag_command_pwm `i -> 0 `i 222  ]
+"567
+[; ;sma_lamp.c: 567:         {
 {
+"570
+[; ;sma_lamp.c: 570:             PIE1bits.RCIE = 0;
+[e = . . _PIE1bits 0 5 -> -> 0 `i `uc ]
 "571
-[; ;sma_lamp.c: 571:             read_noise_and_update_max();
-[e ( _read_noise_and_update_max ..  ]
+[; ;sma_lamp.c: 571:             power = command_pwm;
+[e = _power _command_pwm ]
 "572
-[; ;sma_lamp.c: 572:             flag_10ms = 0;
-[e = _flag_10ms -> -> 0 `i `a ]
-"574
-[; ;sma_lamp.c: 574:             if (flag_1s)
-[e $ ! != -> _flag_1s `i -> 0 `i 223  ]
+[; ;sma_lamp.c: 572:             flag_command_pwm = 0;
+[e = _flag_command_pwm -> -> 0 `i `a ]
+"573
+[; ;sma_lamp.c: 573:             PIE1bits.RCIE = 1;
+[e = . . _PIE1bits 0 5 -> -> 1 `i `uc ]
 "575
-[; ;sma_lamp.c: 575:             {
+[; ;sma_lamp.c: 575:             if (power <= 100u)
+[e $ ! <= -> _power `ui -> 100 `ui 223  ]
+"576
+[; ;sma_lamp.c: 576:             {
 {
-"577
-[; ;sma_lamp.c: 577:                 send_frame(0x00u, max_noise_cat, 1u);
-[e ( _send_frame (3 , , -> -> 0 `ui `uc -> _max_noise_cat `us -> -> 1 `ui `uc ]
 "578
-[; ;sma_lamp.c: 578:                 max_noise_cat = 0u;
-[e = _max_noise_cat -> -> 0 `ui `uc ]
+[; ;sma_lamp.c: 578:                 last_pwm = power;
+[e = _last_pwm _power ]
 "579
-[; ;sma_lamp.c: 579:                 flag_1s = 0;
-[e = _flag_1s -> -> 0 `i `a ]
+[; ;sma_lamp.c: 579:                 pwm_update_duty_cycle(last_pwm);
+[e ( _pwm_update_duty_cycle (1 _last_pwm ]
 "581
-[; ;sma_lamp.c: 581:                 if (flag_5s)
-[e $ ! != -> _flag_5s `i -> 0 `i 224  ]
+[; ;sma_lamp.c: 581:                 (void)update_PWM(last_pwm);
+[e ( _update_PWM (1 _last_pwm ]
 "582
-[; ;sma_lamp.c: 582:                 {
-{
-"584
-[; ;sma_lamp.c: 584:                     read_sensors();
-[e ( _read_sensors ..  ]
-"585
-[; ;sma_lamp.c: 585:                     flag_5s = 0;
-[e = _flag_5s -> -> 0 `i `a ]
-"586
-[; ;sma_lamp.c: 586:                     send_measurements_USART();
-[e ( _send_measurements_USART ..  ]
-"587
-[; ;sma_lamp.c: 587:                 }
-}
-[e :U 224 ]
-"588
-[; ;sma_lamp.c: 588:             }
+[; ;sma_lamp.c: 582:             }
 }
 [e :U 223 ]
-"589
-[; ;sma_lamp.c: 589:         }
+"584
+[; ;sma_lamp.c: 584:         }
 }
 [e :U 222 ]
+"586
+[; ;sma_lamp.c: 586:         if (flag_command_LEDs)
+[e $ ! != -> _flag_command_LEDs `i -> 0 `i 224  ]
+"587
+[; ;sma_lamp.c: 587:         {
+{
+"589
+[; ;sma_lamp.c: 589:             PIE1bits.RCIE = 0;
+[e = . . _PIE1bits 0 5 -> -> 0 `i `uc ]
 "590
-[; ;sma_lamp.c: 590:     }
+[; ;sma_lamp.c: 590:             for (i = 0u; i < 4u; ++i)
+{
+[e = _i -> -> 0 `ui `uc ]
+[e $ < -> _i `ui -> 4 `ui 225  ]
+[e $U 226  ]
+[e :U 225 ]
+"591
+[; ;sma_lamp.c: 591:                 leds[i] = command_LEDs[i];
+[e = *U + &U _leds * -> _i `ux -> -> # *U &U _leds `ui `ux *U + &U _command_LEDs * -> _i `ux -> -> # *U &U _command_LEDs `ui `ux ]
+"590
+[; ;sma_lamp.c: 590:             for (i = 0u; i < 4u; ++i)
+[e =+ _i -> -> 1 `i `uc ]
+[e $ < -> _i `ui -> 4 `ui 225  ]
+[e :U 226 ]
+"591
+[; ;sma_lamp.c: 591:                 leds[i] = command_LEDs[i];
+}
+"592
+[; ;sma_lamp.c: 592:             flag_command_LEDs = 0;
+[e = _flag_command_LEDs -> -> 0 `i `a ]
+"593
+[; ;sma_lamp.c: 593:             PIE1bits.RCIE = 1;
+[e = . . _PIE1bits 0 5 -> -> 1 `i `uc ]
+"596
+[; ;sma_lamp.c: 596:             if (leds[3] <= 31u)
+[e $ ! <= -> *U + &U _leds * -> -> -> 3 `i `ui `ux -> -> # *U &U _leds `ui `ux `ui -> 31 `ui 228  ]
+"597
+[; ;sma_lamp.c: 597:             {
+{
+"599
+[; ;sma_lamp.c: 599:                 last_LED_red = leds[0];
+[e = _last_LED_red *U + &U _leds * -> -> -> 0 `i `ui `ux -> -> # *U &U _leds `ui `ux ]
+"600
+[; ;sma_lamp.c: 600:                 last_LED_green = leds[1];
+[e = _last_LED_green *U + &U _leds * -> -> -> 1 `i `ui `ux -> -> # *U &U _leds `ui `ux ]
+"601
+[; ;sma_lamp.c: 601:                 last_LED_blue = leds[2];
+[e = _last_LED_blue *U + &U _leds * -> -> -> 2 `i `ui `ux -> -> # *U &U _leds `ui `ux ]
+"602
+[; ;sma_lamp.c: 602:                 last_LED_bright = leds[3];
+[e = _last_LED_bright *U + &U _leds * -> -> -> 3 `i `ui `ux -> -> # *U &U _leds `ui `ux ]
+"603
+[; ;sma_lamp.c: 603:                 (void)configure_LEDs(last_LED_red, last_LED_green,
+[e ( _configure_LEDs (4 , , , _last_LED_red _last_LED_green _last_LED_blue _last_LED_bright ]
+"606
+[; ;sma_lamp.c: 606:                 (void)update_LEDs(last_LED_red, last_LED_green,
+[e ( _update_LEDs (4 , , , _last_LED_red _last_LED_green _last_LED_blue _last_LED_bright ]
+"608
+[; ;sma_lamp.c: 608:             }
+}
+[e :U 228 ]
+"610
+[; ;sma_lamp.c: 610:         }
+}
+[e :U 224 ]
+"613
+[; ;sma_lamp.c: 613:         if (flag_10ms)
+[e $ ! != -> _flag_10ms `i -> 0 `i 229  ]
+"614
+[; ;sma_lamp.c: 614:         {
+{
+"616
+[; ;sma_lamp.c: 616:             read_noise_and_update_max();
+[e ( _read_noise_and_update_max ..  ]
+"617
+[; ;sma_lamp.c: 617:             flag_10ms = 0;
+[e = _flag_10ms -> -> 0 `i `a ]
+"619
+[; ;sma_lamp.c: 619:             if (flag_1s)
+[e $ ! != -> _flag_1s `i -> 0 `i 230  ]
+"620
+[; ;sma_lamp.c: 620:             {
+{
+"622
+[; ;sma_lamp.c: 622:                 send_frame(0x00u, max_noise_cat, 1u);
+[e ( _send_frame (3 , , -> -> 0 `ui `uc -> _max_noise_cat `us -> -> 1 `ui `uc ]
+"623
+[; ;sma_lamp.c: 623:                 max_noise_cat = 0u;
+[e = _max_noise_cat -> -> 0 `ui `uc ]
+"624
+[; ;sma_lamp.c: 624:                 flag_1s = 0;
+[e = _flag_1s -> -> 0 `i `a ]
+"626
+[; ;sma_lamp.c: 626:                 if (flag_5s)
+[e $ ! != -> _flag_5s `i -> 0 `i 231  ]
+"627
+[; ;sma_lamp.c: 627:                 {
+{
+"629
+[; ;sma_lamp.c: 629:                     read_sensors();
+[e ( _read_sensors ..  ]
+"630
+[; ;sma_lamp.c: 630:                     flag_5s = 0;
+[e = _flag_5s -> -> 0 `i `a ]
+"631
+[; ;sma_lamp.c: 631:                     send_measurements_USART();
+[e ( _send_measurements_USART ..  ]
+"632
+[; ;sma_lamp.c: 632:                 }
+}
+[e :U 231 ]
+"633
+[; ;sma_lamp.c: 633:             }
+}
+[e :U 230 ]
+"634
+[; ;sma_lamp.c: 634:         }
+}
+[e :U 229 ]
+"635
+[; ;sma_lamp.c: 635:     }
 }
 [e :U 219 ]
-"560
-[; ;sma_lamp.c: 560:     while (1)
+"563
+[; ;sma_lamp.c: 563:     while (1)
 [e $U 220  ]
 [e :U 221 ]
-"591
-[; ;sma_lamp.c: 591: }
+"636
+[; ;sma_lamp.c: 636: }
 [e :UE 217 ]
 }

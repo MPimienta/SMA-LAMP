@@ -3093,6 +3093,9 @@ void __attribute__((picinterrupt(("")))) INT_SMA_LAMP(void)
 void main(void)
 {
     _Bool config;
+    unsigned char power;
+    unsigned char leds[4];
+    unsigned char i;
 
 
     init_system();
@@ -3124,9 +3127,51 @@ void main(void)
     while (1)
     {
 
+        if (flag_command_pwm)
+        {
 
 
+            PIE1bits.RCIE = 0;
+            power = command_pwm;
+            flag_command_pwm = 0;
+            PIE1bits.RCIE = 1;
 
+            if (power <= 100u)
+            {
+
+                last_pwm = power;
+                pwm_update_duty_cycle(last_pwm);
+
+                (void)update_PWM(last_pwm);
+            }
+
+        }
+
+        if (flag_command_LEDs)
+        {
+
+            PIE1bits.RCIE = 0;
+            for (i = 0u; i < 4u; ++i)
+                leds[i] = command_LEDs[i];
+            flag_command_LEDs = 0;
+            PIE1bits.RCIE = 1;
+
+
+            if (leds[3] <= 31u)
+            {
+
+                last_LED_red = leds[0];
+                last_LED_green = leds[1];
+                last_LED_blue = leds[2];
+                last_LED_bright = leds[3];
+                (void)configure_LEDs(last_LED_red, last_LED_green,
+                                     last_LED_blue, last_LED_bright);
+
+                (void)update_LEDs(last_LED_red, last_LED_green,
+                                  last_LED_blue, last_LED_bright);
+            }
+
+        }
 
 
         if (flag_10ms)
