@@ -53,10 +53,10 @@
 #define TICKS_5S  500u      // 500 ticks of 10 ms = 5 s
 
 // Communication protocol with SMA-COMP (PC-10, PC-20)
-// Frame: header | length (data bytes) | command | data (MSB first) | CRC (2 bytes)
+// Frame: header | length | command | data (MSB first) | CRC (low byte first)
+// Length and CRC follow the frames captured from SMA-COMP (17/12/2026).
 #define FRAME_HEADER     0xAAu
-#define FRAME_CRC        0x0000u
-#define CMD_NOISE        0x00u   // 1 byte
+#define CMD_NOISE       0x00u   // 1 byte
 #define CMD_LUMINOSITY   0x01u   // 2 bytes
 #define CMD_CO2          0x02u   // 2 bytes
 #define CMD_HUMIDITY     0x03u   // 2 bytes
@@ -65,13 +65,49 @@
 #define CMD_TEMPERATURE  0x06u   // 1 byte
 #define FRAME_MAX_DATA   4u
 
+// What the length byte counts. Select one option in FRAME_LENGTH_MODE.
+#define LENGTH_DATA       0u    // Data bytes only:  noise frame AA 01 00 nn 00 00
+#define LENGTH_CMD_DATA   1u    // Command + data:   noise frame AA 02 00 nn 00 00
+#define LENGTH_FRAME      2u    // Whole frame:      noise frame AA 06 00 nn 00 00
+#define FRAME_LENGTH_MODE LENGTH_CMD_DATA     // SMA-COMP: LED frame AA 05 05 ..., fan AA 02 04 ...
+
+#if FRAME_LENGTH_MODE == LENGTH_DATA
+#define LENGTH_OFFSET 0u
+#elif FRAME_LENGTH_MODE == LENGTH_CMD_DATA
+#define LENGTH_OFFSET 1u        // + command byte
+#elif FRAME_LENGTH_MODE == LENGTH_FRAME
+#define LENGTH_OFFSET 5u        // + header, length, command and 2 CRC bytes
+#else
+#error FRAME_LENGTH_MODE must be LENGTH_DATA, LENGTH_CMD_DATA or LENGTH_FRAME
+#endif
+
+// CRC-16/DNP (as used by SMA-COMP): reflected polynomial 0x3D65 (0xA6BC),
+// initial value 0x0000, final XOR 0xFFFF, check value 0xEA82 for "123456789".
+// Covers header, length, command and data. Sent low byte first.
+#define CRC_INIT    0x0000u
+#define CRC_POLY_R  0xA6BCu
+#define CRC_XOROUT  0xFFFFu
+
+// Adds one byte to a running CRC. A macro, so the interrupt routine does not
+// use another hardware stack level. bit_counter must be an unsigned char.
+#define CRC16_UPDATE(crc, byte, bit_counter) do {                   \
+    (crc) ^= (unsigned char)(byte);                                  \
+    for ((bit_counter) = 0u; (bit_counter) < 8u; ++(bit_counter))    \
+    {                                                                \
+        if ((crc) & 1u)                                              \
+            (crc) = ((crc) >> 1) ^ CRC_POLY_R;                       \
+        else                                                         \
+            (crc) >>= 1;                                             \
+    }                                                                \
+} while (0)
+
 // Receiver states (Recibiendo: LeerTrama)
 #define RX_HEADER    0u
 #define RX_LENGTH    1u
 #define RX_COMMAND   2u
 #define RX_DATA      3u
-#define RX_CRC_HIGH  4u
-#define RX_CRC_LOW   5u
+#define RX_CRC_LOW   4u
+#define RX_CRC_HIGH  5u
 // A frame interrupted for 50 ms is discarded (one byte takes about 1 ms at 9600 baud)
 #define RX_TIMEOUT_TICKS 5u
 
@@ -133,6 +169,8 @@ static unsigned char rx_index;
 static unsigned char rx_data[FRAME_MAX_DATA];
 static bool rx_error;
 static unsigned char rx_idle_ticks;
+static uint16_t rx_crc;         // Running CRC of the frame being received
+static unsigned char rx_crc_low;
 
 static bool light_configured = false;
 static unsigned char iaq_status = 0xFFu;    // Last iAQ-Core status (0x10 warming up, 0x01 busy)
@@ -343,14 +381,27 @@ static bool configure_LEDs(uint8_t red, uint8_t green, uint8_t blue, uint8_t bri
 
 static void send_frame(uint8_t command, uint16_t value, uint8_t length)
 {
-    send_data(FRAME_HEADER);
-    send_data(length);
-    send_data(command);
+    uint8_t frame[7];           // Longest frame sent: 2 data bytes + 5
+    uint8_t count = 0u;
+    uint8_t i;
+    uint8_t bit;
+    uint16_t crc = CRC_INIT;
+
+    frame[count++] = FRAME_HEADER;
+    frame[count++] = (uint8_t)(length + LENGTH_OFFSET);
+    frame[count++] = command;
     if (length == 2u)
-        send_data((uint8_t)(value >> 8));
-    send_data((uint8_t)value);
-    send_data((uint8_t)(FRAME_CRC >> 8));
-    send_data((uint8_t)FRAME_CRC);
+        frame[count++] = (uint8_t)(value >> 8);
+    frame[count++] = (uint8_t)value;
+
+    for (i = 0u; i < count; ++i)
+        CRC16_UPDATE(crc, frame[i], bit);
+    crc ^= CRC_XOROUT;
+    frame[count++] = (uint8_t)crc;          // CRC low byte first
+    frame[count++] = (uint8_t)(crc >> 8);
+
+    for (i = 0u; i < count; ++i)
+        send_data(frame[i]);
 }
 
 // ---------------------------------------------------------------------------
@@ -442,13 +493,18 @@ void __interrupt() INT_SMA_LAMP(void)
         {
         case RX_HEADER:
             if (data == FRAME_HEADER)
+            {
+                rx_crc = CRC_INIT;
+                CRC16_UPDATE(rx_crc, data, i);
                 rx_state = RX_LENGTH;
+            }
             break;
 
         case RX_LENGTH:
-            if (data >= 1u && data <= FRAME_MAX_DATA)
+            if (data >= (1u + LENGTH_OFFSET) && data <= (FRAME_MAX_DATA + LENGTH_OFFSET))
             {
-                rx_length = data;
+                CRC16_UPDATE(rx_crc, data, i);
+                rx_length = data - LENGTH_OFFSET;   // Number of data bytes
                 rx_state = RX_COMMAND;
             }
             else
@@ -456,26 +512,29 @@ void __interrupt() INT_SMA_LAMP(void)
             break;
 
         case RX_COMMAND:
+            CRC16_UPDATE(rx_crc, data, i);
             rx_command = data;
             rx_index = 0;
             rx_state = RX_DATA;
             break;
 
         case RX_DATA:
+            CRC16_UPDATE(rx_crc, data, i);
             rx_data[rx_index++] = data;
             if (rx_index >= rx_length)
-                rx_state = RX_CRC_HIGH;
+                rx_state = RX_CRC_LOW;
             break;
 
-        case RX_CRC_HIGH:
-            if (data != (unsigned char)(FRAME_CRC >> 8))
-                rx_error = true;
-            rx_state = RX_CRC_LOW;
+        case RX_CRC_LOW:
+            rx_crc_low = data;                      // CRC arrives low byte first
+            rx_state = RX_CRC_HIGH;
             break;
 
-        default:    // RX_CRC_LOW: frame complete
+        default:    // RX_CRC_HIGH: frame complete
+            rx_crc ^= CRC_XOROUT;
             // ActualizarFlagCMD: only well-formed commands for the lamp (PC-20)
-            if (!rx_error && data == (unsigned char)FRAME_CRC)
+            if (!rx_error && rx_crc_low == (unsigned char)rx_crc
+                && data == (unsigned char)(rx_crc >> 8))
             {
                 if (rx_command == CMD_FAN && rx_length == 1u)
                 {
